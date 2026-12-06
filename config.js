@@ -5,7 +5,9 @@ window.LEAGUE = {
   // Link for the private score entry form (leave blank until it exists)
   adminUrl: "",
   // Same person, different names across seasons. Nickname or old gamertag -> current gamertag.
-  aliases: {}
+  aliases: {
+    "THE_BlackMamba42": "THE_BlackMomba42"
+  }
 };
 
 // ===== Seasons: newest first. The first one is the season the site opens on. =====
