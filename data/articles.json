@@ -2,11 +2,15 @@
  {
   "week": 10,
   "file": "articles/s3-week10.md",
-  "date": "2026-12-06"
+  "date": "2026-12-06",
+  "image": "assets/news/s3-w10.jpg",
+  "label": "League Report"
  },
  {
   "week": 8,
   "file": "articles/s3-week08.md",
-  "date": "2026-12-01"
+  "date": "2026-12-01",
+  "image": "assets/news/s3-w8.jpg",
+  "label": "Weekly Recap"
  }
 ]

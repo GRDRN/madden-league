@@ -175,39 +175,23 @@
     });
     return h + '</tbody></table></div>';
   }
-  function gameOfWeek(w, Tb) {
-    const gs = G.filter(g => g.wk === w && g.final && !/forfeit|sim/i.test(g.type));
-    if (!gs.length) return null;
-    const val = g => (Tb[g.a].wp + Tb[g.b].wp) * 40 - Math.abs(g.sa - g.sb) + (g.sa + g.sb) / 10;
-    return gs.sort((x, y) => val(y) - val(x))[0];
-  }
   function home() {
     const w = latestWeek(), T = table(w), Tb = table(w - 1), nw = nextWeek(), art = ARTICLES[0];
-    const g = gameOfWeek(w, Tb);
     let h = '';
-    if (g) {
-      const side = (t, s, win) => `<a class="t ${win ? 'w' : 'l'}" href="${tlink(t)}">${logo(t, true)}<div class=n>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div><div class=s>${s}</div></a>`;
-      const winner = g.sa > g.sb ? g.a : g.b, loser = winner === g.a ? g.b : g.a;
-      const lead = art && art.week === w ? art.blurb : `${winner} beat ${loser} ${Math.max(g.sa, g.sb)}-${Math.min(g.sa, g.sb)} to move to ${recAt(T, winner)}.`;
-      const top = standingsOrder(T)[0];
-      const best = (k, desc) => TEAMS.filter(t => T[t].gpPts).sort((a, b) => desc ? T[b][k] - T[a][k] : T[a][k] - T[b][k])[0];
-      const off = best('ppg', true), def = best('papg', false);
-      const hot = TEAMS.filter(t => T[t].streak[0] === 'W').sort((a, b) => parseInt(T[b].streak.slice(1)) - parseInt(T[a].streak.slice(1)))[0];
-      const ld = (k, t, v, s) => `<a class=ld href="${tlink(t)}">${logo(t)}<div><div class=k>${k}</div><div class=nm>${esc(t)}</div></div><div class=v>${v}<small>${s}</small></div></a>`;
-      h += `<section class=hero><div class=main><div class=eyebrow>Week ${w} · Game of the Week</div>
-        <div class=gotw>${side(g.a, g.sa, g.sa > g.sb)}<div class=vs>FINAL</div>${side(g.b, g.sb, g.sb > g.sa)}</div>
-        <p class=blurb>${esc(lead)}</p></div>
-        <div class=side><div class=eyebrow>League Leaders</div><div class=leaders>
-          ${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}
-          ${ld('Top Offense', off, f1(T[off].ppg), 'points / game')}
-          ${ld('Top Defense', def, f1(T[def].papg), 'allowed / game')}
-          ${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}
-        </div></div></section>`;
+    const top = standingsOrder(T)[0];
+    const best = (k, desc) => TEAMS.filter(t => T[t].gpPts).sort((a, b) => desc ? T[b][k] - T[a][k] : T[a][k] - T[b][k])[0];
+    const off = best('ppg', true), def = best('papg', false);
+    const hot = TEAMS.filter(t => T[t].streak[0] === 'W').sort((a, b) => parseInt(T[b].streak.slice(1)) - parseInt(T[a].streak.slice(1)))[0];
+    const ld = (k, t, v, s) => `<a class=ldt href="${tlink(t)}"><div class=k>${k}</div><div class=row>${logo(t)}<div class=nm>${esc(t)}</div><div class=v>${v}</div></div><div class=s>${s}</div></a>`;
+    if (art) {
+      h += `<a class=feature href="#/news/${art.week}">${art.image ? `<div class=fimg style="background-image:url('${esc(art.image)}')"></div>` : `<div class="fimg noimg"></div>`}
+        <div class=fbody><div class=eyebrow>Week ${art.week} · ${esc(art.label || 'Weekly Recap')}</div><h1 class=ftitle>${esc(art.title)}</h1><p class=fblurb>${esc(art.blurb)}</p><span class=fbtn>Read the story ›</span></div></a>`;
     }
+    h += `<div class=leaders4>${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}${ld('Top Offense', off, f1(T[off].ppg), 'points per game')}${ld('Top Defense', def, f1(T[def].papg), 'allowed per game')}${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}</div>`;
     h += playoffStrip();
     h += `<h2 class=sec>Week ${w} Scoreboard <a href="#/scores/${w}">All scores ›</a></h2><div class=games>${G.filter(x => x.wk === w).map(x => gameCard(x, Tb)).join('')}</div>`;
     h += `<div class=grid2><div><h2 class=sec>Standings <a href="#/standings">Full table ›</a></h2>${standingsTable(T, true)}</div>
-      <div>${art ? `<h2 class=sec>Latest News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(0, 2).map(x => newsItem(x, true)).join('')}</div>` : ''}
+      <div>${ARTICLES.length > 1 ? `<h2 class=sec>More News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(1, 3).map(x => newsItem(x, true)).join('')}</div>` : ''}
       ${PO ? `<h2 class=sec>Playoff Seeds <a href="#/playoffs">Bracket ›</a></h2><div class="card gl">${PO.seeds.map((t, i) => t ? `<a class="seed flat" href="${tlink(t)}"><span class=n>${i + 1}</span>${logo(t)}<div><div class=t>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div></div></a>` : '').join('')}</div>` : ''}</div></div>`;
     if (nw && G.some(x => x.wk === nw)) h += `<h2 class=sec>Up Next · Week ${nw} <a href="#/schedule">Schedule ›</a></h2><div class=games>${G.filter(x => x.wk === nw).map(x => gameCard(x, table(nw - 1))).join('')}</div>`;
     return h;
@@ -229,11 +213,11 @@
     return head(w > C.regularSeasonWeeks ? 'Postseason' : 'Regular season', 'Schedule', `Week <b>${w}</b>`) + weekPicker('schedule', w) +
       (gs.length ? `<div class=games>${gs.map(g => gameCard(g, table(w - 1))).join('')}</div>` : `<div class="card loading">Matchups for week ${w} haven't been posted yet.</div>`);
   }
-  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}" href="#/news/${a.week}"><div class=wk><small>Week</small>${a.week}</div><div><div class=k>Weekly Recap${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>Read the recap ›</span></div></a>`;
+  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${a.week}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>Week ${a.week} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>Read the recap ›</span></div></a>`;
   function news(wk) {
     if (wk) {
       const a = ARTICLES.find(x => x.week === +wk); if (!a) return head('News', 'Not found') ;
-      return `<div class="card gl article">${md(a.text)}</div><p class=note><a href="#/news">‹ All news</a></p>`;
+      return `${a.image ? `<div class=artcover style="background-image:url('${esc(a.image)}')"></div>` : ''}<div class="card gl article">${md(a.text)}</div><p class=note><a href="#/news">‹ All news</a></p>`;
     }
     return head('The Wire', 'League News', 'Weekly recaps from around the league') + '<div class="card gl">' + (ARTICLES.map(a => newsItem(a)).join('') || '<div class=loading>No articles yet.</div>') + '</div>';
   }

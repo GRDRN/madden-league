@@ -11,6 +11,7 @@ window.LEAGUE = {
   playoffSpots: 8,
   // Extra teams that can't make the playoffs (the Playoffs tab in the sheet also lists them)
   ineligible: [],
+  // Article images: set "image" for each article in data/articles.json (files go in assets/news/)
   // Link for the private score entry form (leave blank until it exists)
   adminUrl: ""
 };
