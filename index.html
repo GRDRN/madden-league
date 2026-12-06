@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gridiron Madden League</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/logos/Chiefs.png">
+</head>
+<body>
+<header>
+  <a href="#/" class="bannerlink"><img src="assets/banner.png" alt="Gridiron Madden League Season 3" class="banner"></a>
+  <nav id="nav">
+    <a href="#/">Home</a>
+    <a href="#/scores">Scores</a>
+    <a href="#/standings">Standings</a>
+    <a href="#/power">Power Rankings</a>
+    <a href="#/schedule">Schedule</a>
+    <a href="#/news">News</a>
+    <a href="#/teams">Teams</a>
+  </nav>
+</header>
+<div id="ticker" class="ticker"></div>
+<main id="app"><div class="loading">Loading the latest from the league office…</div></main>
+<footer>
+  <span>GML · <span id="season"></span></span>
+  <span id="status"></span>
+  <a id="admin" class="admin" href="#" hidden>·</a>
+</footer>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
