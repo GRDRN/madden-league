@@ -1,250 +1,726 @@
 {
-"id": "s1",
-"name": "Season 1",
-"game": "Madden 26",
-"teamsCount": 18,
-"weeks": {},
-"standings": [
-{
-"team": "Eagles",
-"user": "XL",
-"w": 8,
-"l": 0,
-"finish": "Champion"
-},
-{
-"team": "Patriots",
-"user": "xSHEFFx",
-"w": 7,
-"l": 1,
-"finish": "Conference final"
-},
-{
-"team": "Chiefs",
-"user": "xShefxBoyardeeX",
-"w": 6,
-"l": 2,
-"finish": "Runner-up"
-},
-{
-"team": "Cowboys",
-"user": "BongR1P911",
-"w": 6,
-"l": 2,
-"finish": "Conference final"
-},
-{
-"team": "Dolphins",
-"user": "NWR_HellcatFin73",
-"w": 6,
-"l": 2,
-"finish": "Semifinal"
-},
-{
-"team": "Buccaneers",
-"user": "Lumpkins",
-"w": 6,
-"l": 2,
-"finish": "Semifinal"
-},
-{
-"team": "Raiders",
-"user": "JavierTheImpaler",
-"w": 5,
-"l": 3,
-"finish": "Semifinal"
-},
-{
-"team": "Giants",
-"user": "Tk_2Shiesty",
-"w": 5,
-"l": 3,
-"finish": "First round"
-},
-{
-"team": "Texans",
-"user": "MexicanFrog23",
-"w": 4,
-"l": 4,
-"finish": "First round"
-},
-{
-"team": "Lions",
-"user": "Ice cream",
-"w": 4,
-"l": 4,
-"finish": "First round"
-},
-{
-"team": "Packers",
-"user": "Timbo",
-"w": 3,
-"l": 5,
-"finish": "Semifinal"
-},
-{
-"team": "Steelers",
-"user": "Guns",
-"w": 3,
-"l": 5,
-"finish": ""
-},
-{
-"team": "Bengals",
-"user": "Zen",
-"w": 3,
-"l": 5,
-"finish": ""
-},
-{
-"team": "Saints",
-"user": "Taylor",
-"w": 3,
-"l": 5,
-"finish": ""
-},
-{
-"team": "49ers",
-"user": "sunshine542454",
-"w": 2,
-"l": 6,
-"finish": "First round"
-},
-{
-"team": "Rams",
-"user": "KnightTrain41",
-"w": 2,
-"l": 6,
-"finish": ""
-},
-{
-"team": "Commanders",
-"user": "bigkountry2040",
-"w": 2,
-"l": 6,
-"finish": ""
-},
-{
-"team": "Seahawks",
-"user": "Teej",
-"w": 1,
-"l": 7,
-"finish": ""
-}
-],
-"playoffs": {
-"rounds": [
-{
-"name": "First Round",
-"games": [
-{
-"a": "Dolphins",
-"b": "Texans",
-"sa": 41,
-"sb": 17,
-"winner": "Dolphins",
-"matchup": ""
-},
-{
-"a": "Raiders",
-"b": "Giants",
-"sa": 24,
-"sb": 19,
-"winner": "Raiders",
-"matchup": ""
-},
-{
-"a": "Buccaneers",
-"b": "49ers",
-"sa": 35,
-"sb": 27,
-"winner": "Buccaneers",
-"matchup": ""
-},
-{
-"a": "Packers",
-"b": "Lions",
-"sa": 30,
-"sb": 24,
-"winner": "Packers",
-"matchup": ""
-}
-]
-},
-{
-"name": "Semifinals",
-"games": [
-{
-"a": "Patriots",
-"b": "Raiders",
-"sa": 35,
-"sb": 7,
-"winner": "Patriots",
-"matchup": ""
-},
-{
-"a": "Chiefs",
-"b": "Dolphins",
-"sa": 29,
-"sb": 25,
-"winner": "Chiefs",
-"matchup": ""
-},
-{
-"a": "Eagles",
-"b": "Packers",
-"sa": 47,
-"sb": 31,
-"winner": "Eagles",
-"matchup": ""
-},
-{
-"a": "Cowboys",
-"b": "Buccaneers",
-"sa": 42,
-"sb": 29,
-"winner": "Cowboys",
-"matchup": ""
-}
-]
-},
-{
-"name": "Conference Finals",
-"games": [
-{
-"a": "Chiefs",
-"b": "Patriots",
-"sa": 21,
-"sb": 17,
-"winner": "Chiefs",
-"matchup": ""
-},
-{
-"a": "Eagles",
-"b": "Cowboys",
-"sa": 34,
-"sb": 23,
-"winner": "Eagles",
-"matchup": ""
-}
-]
-},
-{
-"name": "Championship",
-"games": [
-{
-"a": "Eagles",
-"b": "Chiefs",
-"sa": 34,
-"sb": 23,
-"winner": "Eagles",
-"matchup": "Title game"
-}
-]
-}
-],
-"champion": "Eagles",
-"note": "Six seeds per conference (Skill Issue and Couch Potato), top seeds on byes. Game-by-game regular season results weren't kept."
-},
-"recap": "XL and the Eagles went 8-0 and beat xShefxBoyardeeX's Chiefs 34-23 for the first GML title."
+ "id": "s1",
+ "name": "Season 1",
+ "game": "Madden 26",
+ "teamsCount": 18,
+ "weeks": {
+  "1": [
+   [
+    "Patriots",
+    "xSHEFFx",
+    41,
+    "49ers",
+    "sunshine542454",
+    0,
+    "Played",
+    "Patriots"
+   ],
+   [
+    "Chiefs",
+    "xShefxBoyardeeX",
+    10,
+    "Bengals",
+    "Zen",
+    17,
+    "Played",
+    "Bengals"
+   ],
+   [
+    "Steelers",
+    "Guns",
+    61,
+    "Rams",
+    "KnightTrain41",
+    21,
+    "Played",
+    "Steelers"
+   ],
+   [
+    "Giants",
+    "Tk_2Shiesty",
+    38,
+    "Cowboys",
+    "BongR1P911",
+    28,
+    "Played",
+    "Giants"
+   ],
+   [
+    "Eagles",
+    "XL",
+    79,
+    "Seahawks",
+    "Teej",
+    7,
+    "Played",
+    "Eagles"
+   ],
+   [
+    "Texans",
+    "MexicanFrog23",
+    13,
+    "Buccaneers",
+    "Lumpkins",
+    17,
+    "Played",
+    "Buccaneers"
+   ],
+   [
+    "Lions",
+    "Ice cream",
+    35,
+    "Commanders",
+    "bigkountry2040",
+    17,
+    "Played",
+    "Lions"
+   ]
+  ],
+  "2": [
+   [
+    "Giants",
+    "Tk_2Shiesty",
+    15,
+    "Dolphins",
+    "NWR_HellcatFin73",
+    31,
+    "Played",
+    "Dolphins"
+   ],
+   [
+    "Commanders",
+    "bigkountry2040",
+    26,
+    "49ers",
+    "sunshine542454",
+    20,
+    "Played",
+    "Commanders"
+   ],
+   [
+    "Patriots",
+    "xSHEFFx",
+    28,
+    "Buccaneers",
+    "Lumpkins",
+    21,
+    "Played",
+    "Patriots"
+   ],
+   [
+    "Steelers",
+    "Guns",
+    23,
+    "Lions",
+    "Ice cream",
+    21,
+    "Played",
+    "Steelers"
+   ],
+   [
+    "Saints",
+    "Taylor",
+    12,
+    "Chiefs",
+    "xShefxBoyardeeX",
+    31,
+    "Played",
+    "Chiefs"
+   ],
+   [
+    "Eagles",
+    "XL",
+    20,
+    "Packers",
+    "Timbo",
+    13,
+    "Played",
+    "Eagles"
+   ],
+   [
+    "Cowboys",
+    "BongR1P911",
+    45,
+    "Raiders",
+    "JavierTheImpaler",
+    26,
+    "Played",
+    "Cowboys"
+   ],
+   [
+    "Bengals",
+    "Zen",
+    35,
+    "Rams",
+    "KnightTrain41",
+    31,
+    "Played",
+    "Bengals"
+   ],
+   [
+    "Texans",
+    "MexicanFrog23",
+    21,
+    "Seahawks",
+    "Teej",
+    16,
+    "Played",
+    "Texans"
+   ]
+  ],
+  "4": [
+   [
+    "Eagles",
+    "XL",
+    40,
+    "Texans",
+    "MexicanFrog23",
+    24,
+    "Played",
+    "Eagles"
+   ],
+   [
+    "Steelers",
+    "Guns",
+    16,
+    "49ers",
+    "sunshine542454",
+    23,
+    "Played",
+    "49ers"
+   ],
+   [
+    "Packers",
+    "Timbo",
+    14,
+    "Cowboys",
+    "BongR1P911",
+    21,
+    "Played",
+    "Cowboys"
+   ],
+   [
+    "Chiefs",
+    "xShefxBoyardeeX",
+    23,
+    "Raiders",
+    "JavierTheImpaler",
+    14,
+    "Played",
+    "Chiefs"
+   ],
+   [
+    "Saints",
+    "Taylor",
+    30,
+    "Bengals",
+    "Zen",
+    28,
+    "Played",
+    "Saints"
+   ],
+   [
+    "Seahawks",
+    "Teej",
+    16,
+    "Commanders",
+    "bigkountry2040",
+    13,
+    "Played",
+    "Seahawks"
+   ]
+  ],
+  "5": [
+   [
+    "Packers",
+    "Timbo",
+    27,
+    "Dolphins",
+    "NWR_HellcatFin73",
+    24,
+    "Played",
+    "Packers"
+   ],
+   [
+    "Raiders",
+    "JavierTheImpaler",
+    42,
+    "Rams",
+    "KnightTrain41",
+    38,
+    "Played",
+    "Raiders"
+   ],
+   [
+    "Bengals",
+    "Zen",
+    7,
+    "Giants",
+    "Tk_2Shiesty",
+    32,
+    "Played",
+    "Giants"
+   ],
+   [
+    "Seahawks",
+    "Teej",
+    0,
+    "Chiefs",
+    "xShefxBoyardeeX",
+    51,
+    "Played",
+    "Chiefs"
+   ],
+   [
+    "Eagles",
+    "XL",
+    31,
+    "Patriots",
+    "xSHEFFx",
+    27,
+    "Played",
+    "Eagles"
+   ],
+   [
+    "Commanders",
+    "bigkountry2040",
+    24,
+    "Cowboys",
+    "BongR1P911",
+    33,
+    "Played",
+    "Cowboys"
+   ],
+   [
+    "Saints",
+    "Taylor",
+    19,
+    "Steelers",
+    "Guns",
+    16,
+    "Played",
+    "Saints"
+   ],
+   [
+    "Lions",
+    "Ice cream",
+    37,
+    "Texans",
+    "MexicanFrog23",
+    39,
+    "Played",
+    "Texans"
+   ]
+  ],
+  "6": [
+   [
+    "Steelers",
+    "Guns",
+    10,
+    "Buccaneers",
+    "Lumpkins",
+    34,
+    "Played",
+    "Buccaneers"
+   ],
+   [
+    "Chiefs",
+    "xShefxBoyardeeX",
+    19,
+    "Packers",
+    "Timbo",
+    0,
+    "Played",
+    "Chiefs"
+   ],
+   [
+    "Dolphins",
+    "NWR_HellcatFin73",
+    23,
+    "49ers",
+    "sunshine542454",
+    0,
+    "Played",
+    "Dolphins"
+   ],
+   [
+    "Saints",
+    "Taylor",
+    7,
+    "Giants",
+    "Tk_2Shiesty",
+    31,
+    "Played",
+    "Giants"
+   ],
+   [
+    "Bengals",
+    "Zen",
+    20,
+    "Raiders",
+    "JavierTheImpaler",
+    21,
+    "Played",
+    "Raiders"
+   ],
+   [
+    "Lions",
+    "Ice cream",
+    10,
+    "Patriots",
+    "xSHEFFx",
+    19,
+    "Played",
+    "Patriots"
+   ],
+   [
+    "Commanders",
+    "bigkountry2040",
+    31,
+    "Eagles",
+    "XL",
+    52,
+    "Played",
+    "Eagles"
+   ],
+   [
+    "Texans",
+    "MexicanFrog23",
+    15,
+    "Cowboys",
+    "BongR1P911",
+    42,
+    "Played",
+    "Cowboys"
+   ]
+  ],
+  "7": [
+   [
+    "Eagles",
+    "XL",
+    27,
+    "Lions",
+    "Ice cream",
+    7,
+    "Played",
+    "Eagles"
+   ],
+   [
+    "Buccaneers",
+    "Lumpkins",
+    31,
+    "Giants",
+    "Tk_2Shiesty",
+    21,
+    "Played",
+    "Buccaneers"
+   ],
+   [
+    "49ers",
+    "sunshine542454",
+    33,
+    "Commanders",
+    "bigkountry2040",
+    21,
+    "Played",
+    "49ers"
+   ],
+   [
+    "Saints",
+    "Taylor",
+    17,
+    "Raiders",
+    "JavierTheImpaler",
+    27,
+    "Played",
+    "Raiders"
+   ],
+   [
+    "Steelers",
+    "Guns",
+    21,
+    "Chiefs",
+    "xShefxBoyardeeX",
+    28,
+    "Played",
+    "Chiefs"
+   ],
+   [
+    "Patriots",
+    "xSHEFFx",
+    24,
+    "Cowboys",
+    "BongR1P911",
+    0,
+    "Played",
+    "Patriots"
+   ],
+   [
+    "Dolphins",
+    "NWR_HellcatFin73",
+    35,
+    "Texans",
+    "MexicanFrog23",
+    7,
+    "Played",
+    "Dolphins"
+   ],
+   [
+    "Rams",
+    "KnightTrain41",
+    35,
+    "Packers",
+    "Timbo",
+    27,
+    "Played",
+    "Rams"
+   ]
+  ]
+ },
+ "standings": [
+  {
+   "team": "Eagles",
+   "user": "XL",
+   "w": 8,
+   "l": 0,
+   "finish": "Champion"
+  },
+  {
+   "team": "Patriots",
+   "user": "xSHEFFx",
+   "w": 7,
+   "l": 1,
+   "finish": "Conference final"
+  },
+  {
+   "team": "Chiefs",
+   "user": "xShefxBoyardeeX",
+   "w": 6,
+   "l": 2,
+   "finish": "Runner-up"
+  },
+  {
+   "team": "Cowboys",
+   "user": "BongR1P911",
+   "w": 6,
+   "l": 2,
+   "finish": "Conference final"
+  },
+  {
+   "team": "Dolphins",
+   "user": "NWR_HellcatFin73",
+   "w": 6,
+   "l": 2,
+   "finish": "Semifinal"
+  },
+  {
+   "team": "Buccaneers",
+   "user": "Lumpkins",
+   "w": 6,
+   "l": 2,
+   "finish": "Semifinal"
+  },
+  {
+   "team": "Raiders",
+   "user": "JavierTheImpaler",
+   "w": 5,
+   "l": 3,
+   "finish": "Semifinal"
+  },
+  {
+   "team": "Giants",
+   "user": "Tk_2Shiesty",
+   "w": 5,
+   "l": 3,
+   "finish": "First round"
+  },
+  {
+   "team": "Texans",
+   "user": "MexicanFrog23",
+   "w": 4,
+   "l": 4,
+   "finish": "First round"
+  },
+  {
+   "team": "Lions",
+   "user": "Ice cream",
+   "w": 4,
+   "l": 4,
+   "finish": "First round"
+  },
+  {
+   "team": "Packers",
+   "user": "Timbo",
+   "w": 3,
+   "l": 5,
+   "finish": "Semifinal"
+  },
+  {
+   "team": "Steelers",
+   "user": "Guns",
+   "w": 3,
+   "l": 5,
+   "finish": ""
+  },
+  {
+   "team": "Bengals",
+   "user": "Zen",
+   "w": 3,
+   "l": 5,
+   "finish": ""
+  },
+  {
+   "team": "Saints",
+   "user": "Taylor",
+   "w": 3,
+   "l": 5,
+   "finish": ""
+  },
+  {
+   "team": "49ers",
+   "user": "sunshine542454",
+   "w": 2,
+   "l": 6,
+   "finish": "First round"
+  },
+  {
+   "team": "Rams",
+   "user": "KnightTrain41",
+   "w": 2,
+   "l": 6,
+   "finish": ""
+  },
+  {
+   "team": "Commanders",
+   "user": "bigkountry2040",
+   "w": 2,
+   "l": 6,
+   "finish": ""
+  },
+  {
+   "team": "Seahawks",
+   "user": "Teej",
+   "w": 1,
+   "l": 7,
+   "finish": ""
+  }
+ ],
+ "playoffs": {
+  "rounds": [
+   {
+    "name": "First Round",
+    "games": [
+     {
+      "a": "Dolphins",
+      "b": "Texans",
+      "sa": 41,
+      "sb": 17,
+      "winner": "Dolphins",
+      "matchup": ""
+     },
+     {
+      "a": "Raiders",
+      "b": "Giants",
+      "sa": 24,
+      "sb": 19,
+      "winner": "Raiders",
+      "matchup": ""
+     },
+     {
+      "a": "Buccaneers",
+      "b": "49ers",
+      "sa": 35,
+      "sb": 27,
+      "winner": "Buccaneers",
+      "matchup": ""
+     },
+     {
+      "a": "Packers",
+      "b": "Lions",
+      "sa": 30,
+      "sb": 24,
+      "winner": "Packers",
+      "matchup": ""
+     }
+    ]
+   },
+   {
+    "name": "Semifinals",
+    "games": [
+     {
+      "a": "Patriots",
+      "b": "Raiders",
+      "sa": 35,
+      "sb": 7,
+      "winner": "Patriots",
+      "matchup": ""
+     },
+     {
+      "a": "Chiefs",
+      "b": "Dolphins",
+      "sa": 29,
+      "sb": 25,
+      "winner": "Chiefs",
+      "matchup": ""
+     },
+     {
+      "a": "Eagles",
+      "b": "Packers",
+      "sa": 47,
+      "sb": 31,
+      "winner": "Eagles",
+      "matchup": ""
+     },
+     {
+      "a": "Cowboys",
+      "b": "Buccaneers",
+      "sa": 42,
+      "sb": 29,
+      "winner": "Cowboys",
+      "matchup": ""
+     }
+    ]
+   },
+   {
+    "name": "Conference Finals",
+    "games": [
+     {
+      "a": "Chiefs",
+      "b": "Patriots",
+      "sa": 21,
+      "sb": 17,
+      "winner": "Chiefs",
+      "matchup": ""
+     },
+     {
+      "a": "Eagles",
+      "b": "Cowboys",
+      "sa": 34,
+      "sb": 23,
+      "winner": "Eagles",
+      "matchup": ""
+     }
+    ]
+   },
+   {
+    "name": "Championship",
+    "games": [
+     {
+      "a": "Eagles",
+      "b": "Chiefs",
+      "sa": 34,
+      "sb": 23,
+      "winner": "Eagles",
+      "matchup": "Title game"
+     }
+    ]
+   }
+  ],
+  "champion": "Eagles",
+  "note": "Six seeds per conference (Skill Issue and Couch Potato), top seeds on byes. Game-by-game regular season results weren't kept."
+ },
+ "recap": "XL and the Eagles went 8-0 and beat xShefxBoyardeeX's Chiefs 34-23 for the first GML title.",
+ "partial": true,
+ "gamesNote": "Scores come from the weekly recap graphics for Weeks 1, 2 and 4-7. Week 3 and the final week weren't recorded, and two Week 4 games and one Week 1 game are missing. The Week 2 and Week 4 graphics label the Seahawks as the Ravens; they're listed here as the Seahawks. Final records come from the league almanac.",
+ "weekCount": 8
 }
