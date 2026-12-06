@@ -161,8 +161,8 @@
     "Texans",
     "MexicanFrog23",
     21,
-    "Seahawks",
-    "Teej",
+    "Ravens",
+    "FreeTisMs",
     16,
     "Played",
     "Texans"
@@ -220,14 +220,14 @@
     "Saints"
    ],
    [
-    "Seahawks",
-    "Teej",
+    "Ravens",
+    "FreeTisMs",
     16,
     "Commanders",
     "bigkountry2040",
     13,
     "Played",
-    "Seahawks"
+    "Ravens"
    ]
   ],
   "5": [
@@ -603,6 +603,13 @@
    "w": 1,
    "l": 7,
    "finish": ""
+  },
+  {
+   "team": "Ravens",
+   "user": "FreeTisMs",
+   "w": 1,
+   "l": 1,
+   "finish": "Final record not in the almanac"
   }
  ],
  "playoffs": {
@@ -721,6 +728,6 @@
  },
  "recap": "XL and the Eagles went 8-0 and beat xShefxBoyardeeX's Chiefs 34-23 for the first GML title.",
  "partial": true,
- "gamesNote": "Scores come from the weekly recap graphics for Weeks 1, 2 and 4-7. Week 3 and the final week weren't recorded, and two Week 4 games and one Week 1 game are missing. The Week 2 and Week 4 graphics label the Seahawks as the Ravens; they're listed here as the Seahawks. Final records come from the league almanac.",
+ "gamesNote": "Scores come from the weekly recap graphics for Weeks 1, 2 and 4-7. Week 3 and the final week weren't recorded, and three Week 4 games and one Week 1 game are missing. Final records come from the league almanac. The Ravens (FreeTisMs) weren't in the almanac, so their record shows only the two recorded games.",
  "weekCount": 8
 }
