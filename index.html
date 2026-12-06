@@ -4,33 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gridiron Madden League</title>
+<meta name="description" content="Scores, standings, power rankings and news from the Gridiron Madden League.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/crest-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/gml-logo.png">
-<meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
+<div class="topbar"><span id="season">Season 3</span><span class="sep"></span><span id="status">Loading…</span></div>
 <header>
-  <a href="#/" class="brand"><img src="assets/gml-logo.png" alt="Gridiron Madden League logo" class="brandlogo">
-    <span class="brandtxt"><span class="b1">Gridiron</span> <span class="b2">Madden League</span><span class="b3" id="brandseason">Season 3</span></span></a>
-  <nav id="nav">
-    <a href="#/">Home</a>
-    <a href="#/scores">Scores</a>
-    <a href="#/standings">Standings</a>
-    <a href="#/power">Power Rankings</a>
-    <a href="#/schedule">Schedule</a>
-    <a href="#/news">News</a>
-    <a href="#/teams">Teams</a>
-  </nav>
+  <div class="hwrap">
+    <a href="#/" class="brand" aria-label="Gridiron Madden League home">
+      <img src="assets/crest.svg" alt="" class="crest">
+      <span class="word"><span class="w1">Gridiron</span><span class="w2">Madden League</span></span>
+    </a>
+    <nav id="nav">
+      <a href="#/">Home</a>
+      <a href="#/scores">Scores</a>
+      <a href="#/standings">Standings</a>
+      <a href="#/power">Power</a>
+      <a href="#/schedule">Schedule</a>
+      <a href="#/news">News</a>
+      <a href="#/teams">Teams</a>
+    </nav>
+  </div>
 </header>
 <div id="ticker" class="ticker"></div>
-<main id="app"><div class="loading">Loading the latest from the league office…</div></main>
+<main id="app"><div class="loading"><span class="spin"></span>Loading the latest from the league office</div></main>
 <footer>
-  <span>GML · <span id="season"></span></span>
-  <span id="status"></span>
-  <a id="admin" class="admin" href="#" hidden>·</a>
+  <div class="fwrap">
+    <img src="assets/crest.svg" alt="" class="fcrest">
+    <div>
+      <div class="fname">Gridiron Madden League</div>
+      <div class="fsub">Head-to-head. Every week. No excuses.</div>
+    </div>
+    <a id="admin" class="admin" href="#" hidden aria-label="Admin">◆</a>
+  </div>
 </footer>
 <script src="config.js"></script>
 <script src="assets/app.js"></script>
