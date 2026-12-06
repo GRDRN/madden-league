@@ -180,7 +180,7 @@
     const w = latestWeek(), gs = G.filter(g => g.wk === w && g.final);
     document.getElementById('ticker').innerHTML = gs.map(g => {
       const aw = g.win === g.a;
-      return `<a class=tk href="#/scores/${w}"><div class=h>WK ${w} · Final${/sim/i.test(g.type) ? ' · Sim' : /forfeit/i.test(g.type) ? ' · FF' : ''}</div>
+      return `<a class=tk href="#/schedule/${w}"><div class=h>WK ${w} · Final${/sim/i.test(g.type) ? ' · Sim' : /forfeit/i.test(g.type) ? ' · FF' : ''}</div>
       <div class="r ${aw ? 'w' : 'l'}"><span>${esc(g.a)}</span><span>${g.sa}</span></div><div class="r ${aw ? 'l' : 'w'}"><span>${esc(g.b)}</span><span>${g.sb}</span></div></a>`;
     }).join('');
   }
@@ -219,7 +219,7 @@
     }
     h += `<div class=leaders4>${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}${ld('Top Offense', off, f1(T[off].ppg), 'points per game')}${ld('Top Defense', def, f1(T[def].papg), 'allowed per game')}${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}</div>`;
     h += playoffStrip();
-    h += `<h2 class=sec>Week ${w} Scoreboard <a href="#/scores/${w}">All scores ›</a></h2><div class=games>${G.filter(x => x.wk === w).map(x => gameCard(x, Tb)).join('')}</div>`;
+    h += `<h2 class=sec>Week ${w} Scoreboard <a href="#/schedule/${w}">All scores ›</a></h2><div class=games>${G.filter(x => x.wk === w).map(x => gameCard(x, Tb)).join('')}</div>`;
     h += `<div class=grid2><div><h2 class=sec>Standings <a href="#/standings">Full table ›</a></h2>${standingsTable(T, true)}</div>
       <div>${ARTICLES.length > 1 ? `<h2 class=sec>More News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(1, 3).map(x => newsItem(x, true)).join('')}</div>` : ''}
       ${PO ? `<h2 class=sec>Playoff Seeds <a href="#/playoffs">Bracket ›</a></h2><div class="card gl">${PO.seeds.map((t, i) => t ? `<a class="seed flat" href="${tlink(t)}"><span class=n>${i + 1}</span>${logo(t)}<div><div class=t>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div></div></a>` : '').join('')}</div>` : ''}</div></div>`;
@@ -227,23 +227,18 @@
     return h;
   }
   function scores(w) {
-    if (ARCH && !G.length) return head(esc(C.season), 'Scoreboard', 'Game-by-game results weren\'t kept for this season. See the final standings and the playoff bracket.') ;
-    w = w || latestWeek();
+    if (ARCH && !G.length) return head(esc(C.season), 'Schedule', 'Game-by-game results weren\'t kept for this season. See the final standings and the playoff bracket.') ;
+    w = w || (ARCH ? latestWeek() : nextWeek() || latestWeek());
     const gs = G.filter(g => g.wk === w), Tb = ARCH && ARCH.partial ? null : table(w - 1);
-    return head('Scoreboard', `Week ${w}`, w > C.regularSeasonWeeks ? 'Postseason' : `Regular season · ${gs.filter(g => g.final).length} of ${gs.length || 9} games final`) + weekPicker('scores', w) +
-      (gs.length ? `<div class=games>${gs.map(g => gameCard(g, Tb)).join('')}</div>` : `<div class="card loading">${ARCH ? `No scores were kept for week ${w}.` : `No games posted for week ${w} yet.`}</div>`) + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '');
+    return head('Schedule & Scores', `Week ${w}`, w > C.regularSeasonWeeks ? 'Postseason' : `Regular season · ${gs.filter(g => g.final).length} of ${gs.length || 9} games final`) + weekPicker('schedule', w) +
+      (gs.length ? `<div class=games>${gs.map(g => gameCard(g, Tb)).join('')}</div>` : `<div class="card loading">${ARCH ? `No scores were kept for week ${w}.` : `Matchups for week ${w} haven't been posted yet.`}</div>`) + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '');
   }
   function standings() {
     const w = latestWeek(), T = table(w);
     return head(esc(C.season), 'Standings', ARCH ? `Final regular season · ${esc(C.game || '')}` : `Through week <b>${w}</b> · Top <b>${C.playoffSpots}</b> make the playoffs`) + standingsTable(T) +
       `<div class=note>Ties are broken by opponent win % (OW%, the average record of the teams you've played), then net points, the same as the league sheet. Forfeits count as a win or loss in the record but are left out of per-game averages and offense/defense ranks.${ARCH ? '' : ' This season scores them 1-0, so they add 1 to net points.'}</div>`;
   }
-  function schedule(w) {
-    const nw = nextWeek(); w = w || nw || latestWeek();
-    const gs = G.filter(g => g.wk === w);
-    return head(w > C.regularSeasonWeeks ? 'Postseason' : 'Regular season', 'Schedule', `Week <b>${w}</b>`) + weekPicker('schedule', w) +
-      (gs.length ? `<div class=games>${gs.map(g => gameCard(g, table(w - 1))).join('')}</div>` : `<div class="card loading">Matchups for week ${w} haven't been posted yet.</div>`);
-  }
+
   const akey = a => String(a.id || a.week);
   const aeyebrow = a => a.round ? esc(a.round) : 'Week ' + a.week;
   const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${akey(a)}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>${aeyebrow(a)} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>${a.round ? 'Read the preview' : 'Read the recap'} ›</span></div></a>`;
@@ -561,8 +556,8 @@
     if (sid !== SEASON || !CACHE[sid]) { $app.innerHTML = '<div class=loading><span class=spin></span>Loading ' + esc((SEASONS.find(s => s.id === sid) || {}).name || '') + '</div>'; await loadSeason(sid); }
     else restore(CACHE[sid]);
     chrome();
-    document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page); a.href = withSeason('#/' + p); a.hidden = (p === 'schedule' && !!ARCH) || (p === 'news' && !ARTICLES.length && SEASON !== CURRENT); });
-    const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => schedule(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history, coaches: coachesPage, coach: () => coachPage(arg) };
+    document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page || (p === 'schedule' && page === 'scores')); a.href = withSeason('#/' + p); a.hidden = (p === 'news' && !ARTICLES.length && SEASON !== CURRENT); });
+    const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => scores(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history, coaches: coachesPage, coach: () => coachPage(arg) };
     const warn = SOURCE === 'live' || SOURCE === 'archive' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
     const arch = ARCH ? `<div class=archbar><span>You're viewing the <b>${esc(C.season)}</b> archive (${esc(C.game || '')}).</span> <a href="#/${CURRENT}/">Back to ${esc(SEASONS[0].name)} ›</a></div>` : '';
     $app.innerHTML = arch + warn + await (views[page] || views[''])();
