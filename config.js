@@ -18,6 +18,8 @@ window.SEASONS = [
     id: "s3", name: "Season 3", game: "Madden 27",
     sheet: "https://docs.google.com/spreadsheets/d/11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg/edit",
     weeks: 10, regularSeasonWeeks: 10, playoffSpots: 8,
+    // A team that changed coaches mid-season: credit each week range to the right coach in League History
+    coaches: { "Raiders": [{ from: 1, to: 8, user: "BongR1P911" }] },
     ineligible: [],                       // extra teams that can't make the playoffs (the sheet's Playoffs tab also lists them)
     fallback: "data/fallback.json"        // backup copy used only if the sheet can't be reached
   },

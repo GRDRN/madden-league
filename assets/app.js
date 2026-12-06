@@ -336,12 +336,16 @@
     const champs = [];
     all.forEach(({ s, d }) => {
       const userOf = t => canon(d.USER[t] || '');
+      const ov = (s.coaches || {});
+      const userAt = (t, wk) => { const o = (ov[t] || []).find(x => wk >= x.from && wk <= x.to); return o ? canon(o.user) : userOf(t); };
       // regular season records (from games when we have them, otherwise the recorded standings)
       const rec = {};
-      if (d.G.length) d.G.filter(g => g.final).forEach(g => { [g.a, g.b].forEach(t => { rec[t] = rec[t] || [0, 0]; rec[t][g.win === t ? 0 : 1]++; });
-        games.push({ s, wk: 'Wk ' + g.wk, a: g.a, b: g.b, ua: userOf(g.a), ub: userOf(g.b), sa: g.sa, sb: g.sb, win: g.win, type: g.type }); });
-      else (d.STAND || []).forEach(x => rec[x.team] = [x.w, x.l]);
-      Object.entries(rec).forEach(([t, [w, l]]) => { const u = userOf(t); if (!u) return; const c = C0(u); c.w += w; c.l += l; c.seasons.push(s.name.replace('Season ', 'S')); c.teams.push(`${s.name.replace('Season ', 'S')} ${t}`); });
+      const sn = s.name.replace('Season ', 'S');
+      const credit = (u, t, w, l) => { if (!u) return; const c = C0(u); c.w += w; c.l += l; if (!c.seasons.includes(sn)) c.seasons.push(sn); const lab = `${sn} ${t}`; if (!c.teams.includes(lab)) c.teams.push(lab); };
+      if (d.G.length) d.G.filter(g => g.final).forEach(g => { const ua = userAt(g.a, g.wk), ub = userAt(g.b, g.wk);
+        credit(ua, g.a, g.win === g.a ? 1 : 0, g.win === g.a ? 0 : 1); credit(ub, g.b, g.win === g.b ? 1 : 0, g.win === g.b ? 0 : 1);
+        games.push({ s, wk: 'Wk ' + g.wk, a: g.a, b: g.b, ua, ub, sa: g.sa, sb: g.sb, win: g.win, type: g.type }); });
+      else (d.STAND || []).forEach(x => credit(userOf(x.team), x.team, x.w, x.l));
       // playoffs
       if (d.PO) {
         const R = d.PO.rounds.map(r => ({ name: r.name, games: r.games.map(poGame) }));

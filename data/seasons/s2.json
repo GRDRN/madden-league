@@ -869,7 +869,7 @@
 "l": 2,
 "net": 81,
 "ow": 53.5,
-"finish": "Playoffs"
+"finish": "Removed (left league)"
 },
 {
 "team": "Giants",
@@ -896,7 +896,7 @@
 "l": 4,
 "net": 38,
 "ow": 42.5,
-"finish": "Playoffs"
+"finish": "First round"
 },
 {
 "team": "Ravens",
@@ -992,7 +992,7 @@
 "seeds": [
 "Patriots",
 "Rams",
-"Bengals",
+"",
 "Giants",
 "Jaguars",
 "Jets",
@@ -1005,23 +1005,31 @@
 "name": "First Round",
 "games": [
 {
-"a": "Rams",
-"b": "Ravens",
-"sa": 16,
-"sb": 3,
-"winner": "Rams",
-"matchup": "#2 vs #7"
-},
-{
 "a": "Giants",
 "b": "Vikings",
 "sa": 21,
 "sb": 20,
 "winner": "Giants",
 "matchup": "#4 vs #8"
+},
+{
+"a": "Jaguars",
+"b": "Jets",
+"sa": 17,
+"sb": 9,
+"winner": "Jaguars",
+"matchup": "#5 vs #6"
+},
+{
+"a": "Rams",
+"b": "Ravens",
+"sa": 16,
+"sb": 3,
+"winner": "Rams",
+"matchup": "#2 vs #7"
 }
 ],
-"note": "Other first-round results weren't recorded."
+"note": "#1 Patriots had a bye."
 },
 {
 "name": "Semifinals",
@@ -1032,7 +1040,7 @@
 "sa": 38,
 "sb": 10,
 "winner": "Patriots",
-"matchup": ""
+"matchup": "#1 vs #5"
 },
 {
 "a": "Rams",
@@ -1040,9 +1048,10 @@
 "sa": 34,
 "sb": 7,
 "winner": "Rams",
-"matchup": ""
+"matchup": "#2 vs #4"
 }
-]
+],
+"note": "Reseeded: highest seed vs lowest."
 },
 {
 "name": "Championship",
@@ -1053,13 +1062,13 @@
 "sa": 24,
 "sb": 13,
 "winner": "Patriots",
-"matchup": "Title game"
+"matchup": "#1 vs #2"
 }
 ]
 }
 ],
 "champion": "Patriots",
-"note": "Recovered from league records. The Patriots finished 12-0 overall."
+"note": "7 teams \u00b7 top seed gets a bye \u00b7 reseeded each round. The Bengals (8-2, No. 3) left the league and were removed from the playoffs."
 },
 "recap": "xSHEFFx took New England to a perfect 10-0 regular season and a 12-0 finish, beating Hellcat's Rams 24-13 for the title."
 }
