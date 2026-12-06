@@ -304,3 +304,16 @@ footer .admin{margin-left:auto;color:#151515;font-size:12px}
   .ldt .v{font-size:24px}
   h2.sec{font-size:19px;letter-spacing:1.8px;flex-wrap:wrap}
 }
+/* team report */
+.tsum{margin-bottom:20px}
+.tsh{display:flex;justify-content:space-between;align-items:center;padding:16px 24px 0}
+.tsh span{font:700 11px var(--H);letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
+.tsg{display:grid;grid-template-columns:1.4fr 1fr 1fr}
+.tsg>div{padding:14px 24px 22px}
+.tsg>div+div{border-left:1px solid var(--line)}
+.tsg h3{font:900 22px var(--H);text-transform:uppercase;letter-spacing:1.5px;color:#fff;margin-bottom:6px}
+.tsg p{color:#d0cbc0;font-size:15px;line-height:1.65}
+.tsg .ceil{background:linear-gradient(180deg,rgba(212,166,63,.08),transparent)}
+.tsg .ceil h3{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tsg .ceil p{color:#fff;font-weight:500}
+@media(max-width:900px){.tsg{grid-template-columns:1fr}.tsg>div+div{border-left:0;border-top:1px solid var(--line)}}

@@ -5,7 +5,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const logo = (t, lg) => `<img class="logo${lg ? ' lg' : ''}" src="assets/logos/${encodeURIComponent(t)}.png" alt="" onerror="this.style.visibility='hidden'">`;
   const col = t => COL[t] || '#61708c';
-  let G = [], USER = {}, TEAMS = [], SOURCE = 'live', ARTICLES = [], OW = {}, PO = null;
+  let SUM = null, G = [], USER = {}, TEAMS = [], SOURCE = 'live', ARTICLES = [], OW = {}, PO = null;
 
   /* ---------- data ---------- */
   function parseCSV(txt) {
@@ -230,6 +230,9 @@
     const w = latestWeek(), T = table(w), d = T[t], S = playoffStatus(T);
     let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)}</div><div class=n>${esc(t)}</div><div class=u>Coach <b>${esc(USER[t] || '')}</b> · ${ordinal(d.srank)} in the standings${S[t] ? ' · ' + S[t].toLowerCase() : ''}</div></div><div class=big>${d.w}-${d.l}</div></div>`;
     const st = [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
+    const sm = SUM && SUM.teams && SUM.teams[t];
+    if (sm) h += `<div class="tsum card gl"><div class=tsh><div class=eyebrow>Team Report</div>${SUM.updated ? `<span>${esc(SUM.updated)}</span>` : ''}</div><div class=tsg>
+      <div><h3>So Far</h3><p>${esc(sm.sofar)}</p></div><div><h3>The Road Ahead</h3><p>${esc(sm.ahead)}</p></div><div class=ceil><h3>Ceiling</h3><p>${esc(sm.ceiling)}</p></div></div></div>`;
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
     h += `<h2 class=sec>Schedule & Results</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th>Wk</th><th class=l>Opponent</th><th>Opp Record</th><th class=l>Result</th><th class=l>Type</th></tr></thead><tbody>`;
     G.filter(g => g.a === t || g.b === t).sort((x, y) => x.wk - y.wk).forEach(g => {
@@ -291,6 +294,7 @@
     TEAMS = [...new Set(G.flatMap(g => [g.a, g.b]))].sort();
     if (PO) { C.ineligible = [...new Set([...(C.ineligible || []), ...PO.ineligible.filter(t => TEAMS.includes(t))])];
       PO.rounds.forEach(r => r.games.forEach(g => { if (g[1]) USER[String(g[0]).trim()] = USER[String(g[0]).trim()] || String(g[1]).trim(); if (g[4]) USER[String(g[3]).trim()] = USER[String(g[3]).trim()] || String(g[4]).trim(); })); }
+    try { SUM = await fetch('data/team-summaries.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { SUM = null; }
     try {
       const list = await fetch('data/articles.json', { cache: 'no-store' }).then(r => r.json());
       ARTICLES = (await Promise.all(list.map(async a => {
