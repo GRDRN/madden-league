@@ -12,3 +12,6 @@ The league site. It reads scores live from the league Google Sheet, so there's n
 - **Logos:** `assets/logos/<Team>.png`
 
 The sheet must be shared as "Anyone with the link: Viewer" for the live data to load.
+
+## Cache busting
+After changing app.js, style.css or config.js, bump the `?v=` number on their tags in index.html so visitors' browsers load the new copy.
