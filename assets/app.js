@@ -397,7 +397,7 @@
   const clamp = x => Math.max(0, Math.min(1, x));
   function rate(c) {
     const G = c.w + c.l + c.pw + c.pl, W = c.w + c.pw;
-    const pct = (W + 1.5) / (G + 3);
+    const pct = (W + 5) / (G + 10);
     const m = c.mn ? (c.pf - c.pa) / c.mn : 0, mAdj = c.mn ? m * c.mn / (c.mn + 4) : 0;
     const o = c.on ? c.ow / c.on : .5, oAdj = .5 + (o - .5) * c.on / (c.on + 4);
     const parts = {
@@ -406,6 +406,7 @@
       sched: 5 * clamp((oAdj - .35) / .3),
       playoffs: Math.min(10, 2 * c.pw + c.apps),
       titles: Math.min(10, 5 * c.titles + 2 * (c.finals - c.titles)),
+      seasons: Math.min(5, 1.5 * c.seasons.length),
     };
     const ovr = Math.min(99, Math.round(40 + Object.values(parts).reduce((a, b) => a + b, 0)));
     const tier = ovr >= 85 ? 'Elite' : ovr >= 75 ? 'Contender' : ovr >= 65 ? 'Solid' : 'Developing';
@@ -413,12 +414,13 @@
   }
   const ovrBadge = (r, lg) => `<span class="ovr ${r.tier.toLowerCase()}${lg ? ' lg' : ''}"><b>${r.ovr}</b><small>OVR</small></span>`;
   const pct3 = (w, n) => n ? (w / n).toFixed(3).replace(/^0/, '') : '–';
-  const RATING_HELP = `<div class="card gl rhelp"><h3>How the GML Coach Rating works</h3><p>Every coach gets a rating on the Madden scale, built from every game they've coached in the league across all seasons, playoffs included. It updates live as results come in. Everyone starts at a base of 40, then earns up to 65 more points across five parts (the top is capped at 99):</p>
-    <ul><li><b>Winning, up to 30.</b> Overall win %, regular season and playoffs. Small samples are pulled toward .500 (we add 1.5 wins and 1.5 losses), so a 2-0 start can't outrank a 20-2 career.</li>
+  const RATING_HELP = `<div class="card gl rhelp"><h3>How the GML Coach Rating works</h3><p>Every coach gets a rating on the Madden scale, built from every game they've coached in the league across all seasons, playoffs included. It updates live as results come in. Everyone starts at a base of 40, then earns up to 70 more points across six parts (the top is capped at 99):</p>
+    <ul><li><b>Winning, up to 30.</b> Overall win %, regular season and playoffs. Small samples are pulled toward .500 (we add 5 wins and 5 losses to everyone), so one hot season can't outrank a long winning career.</li>
     <li><b>Margin, up to 10.</b> Average point differential in games actually played (forfeits left out). +14 or better earns all 10, -14 or worse earns 0.</li>
     <li><b>Strength of opponents, up to 5.</b> The average win % of the teams a coach has faced. Beating good teams counts for more.</li>
     <li><b>Playoffs, up to 10.</b> 2 points per playoff win and 1 per playoff trip.</li>
-    <li><b>Hardware, up to 10.</b> 5 per championship and 2 per runner-up finish.</li></ul>
+    <li><b>Hardware, up to 10.</b> 5 per championship and 2 per runner-up finish.</li>
+    <li><b>Longevity, up to 5.</b> 1.5 per season coached in the league.</li></ul>
     <p class=small>Tiers: <span class="ovr elite sm"><b>85+</b></span> Elite · <span class="ovr contender sm"><b>75+</b></span> Contender · <span class="ovr solid sm"><b>65+</b></span> Solid · <span class="ovr developing sm"><b>&lt;65</b></span> Developing. Season 1 only kept final records and playoff scores, so its regular season counts toward winning but not margin or opponents.</p></div>`;
   async function coachesPage() {
     const { list } = await careers();
@@ -452,7 +454,7 @@
       ['Avg Margin', c.mn ? sign(+r.m.toFixed(1)) : '–'], ['Points / Game', c.mn ? f1(c.pf / c.mn) : '–'], ['Allowed / Game', c.mn ? f1(c.pa / c.mn) : '–']];
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
     const paras = bio && bio.bio ? bio.bio : autoBio(c);
-    const P = r.parts, bars = [['Base', 40, 40], ['Winning', P.win, 30], ['Margin', P.margin, 10], ['Opponents', P.sched, 5], ['Playoffs', P.playoffs, 10], ['Hardware', P.titles, 10]];
+    const P = r.parts, bars = [['Base', 40, 40], ['Winning', P.win, 30], ['Margin', P.margin, 10], ['Opponents', P.sched, 5], ['Playoffs', P.playoffs, 10], ['Hardware', P.titles, 10], ['Longevity', P.seasons, 5]];
     h += `<div class="grid2 cgrid"><div class="card gl cbio"><div class=eyebrow>The League Report</div>${bio && bio.headline ? `<h2>${esc(bio.headline)}</h2>` : ''}${paras.map(x => `<p>${esc(x)}</p>`).join('')}
       ${bio && bio.style ? `<div class=cstyle><b>Scouting report:</b> ${esc(bio.style)}</div>` : ''}</div>
       <div class="card gl rbreak"><div class=eyebrow>Rating Breakdown</div><div class=rtot>${ovrBadge(r, true)}<div><b>${r.tier}</b><span>#${c.rank} of ${list.length} coaches</span></div></div>
@@ -476,14 +478,14 @@
   }
   async function history() {
     const { games, champs } = await careers();
-    const list = (await careers()).list.slice().sort((a, b) => b.titles - a.titles || b.finals - a.finals || (b.w + b.pw) / Math.max(1, b.w + b.l + b.pw + b.pl) - (a.w + a.pw) / Math.max(1, a.w + a.l + a.pw + a.pl));
+    const list = (await careers()).list;
     let h = head('Since Season 1', 'League History', 'Champions, all-time coach records and head-to-head');
     h += `<div class=champs>${champs.map(x => `<a class="champcard${x.live ? ' live' : ''}" href="#/${x.s.id}/playoffs"><div class=eyebrow>${esc(x.s.name)} · ${esc(x.s.game || '')}</div>
       ${x.t ? `${logo(x.t, true)}<div class=cn>${esc(x.t)}</div><div class=cu>${esc(x.u)}</div>${x.g && x.g.final ? `<div class=cf>Beat ${esc(x.ru)} ${Math.max(x.g.sa, x.g.sb)}-${Math.min(x.g.sa, x.g.sb)}</div>` : ''}`
       : `<img class=cc src="assets/crest.svg" alt=""><div class=cn>In progress</div><div class=cu>Playoffs underway</div>`}</a>`).join('')}</div>`;
-    h += `<h2 class=sec>All-Time Coaches</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th>#</th><th class=l>Coach</th><th>Seasons</th><th>Reg. W-L</th><th>Pct</th><th>Playoff W-L</th><th>Playoffs</th><th>Finals</th><th>Titles</th><th class=l>Teams</th></tr></thead><tbody>
-      ${list.map((c, i) => `<tr class="${c.titles ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l><b>${clink(c.c)}</b></td><td>${c.seasons.length}</td><td class=big>${c.w}-${c.l}</td><td>${(c.w / Math.max(1, c.w + c.l)).toFixed(3).replace(/^0/, '')}</td><td>${c.pw}-${c.pl}</td><td>${c.apps}</td><td>${c.finals}</td><td class=big>${c.titles ? '<span class=gold-t>' + '★'.repeat(c.titles) + '</span>' : '–'}</td><td class="l small">${esc(c.teams.join(' · '))}</td></tr>`).join('')}
-      </tbody></table></div><div class=note>Regular-season records come from the game results where they exist and from the recorded final standings for Season 1. Coaches are matched by gamertag; nicknames and renamed gamertags can be linked in config.js under aliases.</div>`;
+    h += `<h2 class=sec>All-Time Coaches <a href="#/coaches">How the rating works ›</a></h2><div class="card gl tblwrap"><table class="tbl lb"><thead><tr><th>#</th><th>OVR</th><th class=l>Coach</th><th>Seasons</th><th>Reg. W-L</th><th>Pct</th><th>Playoff W-L</th><th>Playoffs</th><th>Finals</th><th>Titles</th><th class=l>Teams</th></tr></thead><tbody>
+      ${list.map((c, i) => `<tr class="${c.titles ? 'in' : ''}"><td class=rk>${i + 1}</td><td>${ovrBadge(c.rating)}</td><td class=l><b>${clink(c.c)}</b></td><td>${c.seasons.length}</td><td class=big>${c.w}-${c.l}</td><td>${(c.w / Math.max(1, c.w + c.l)).toFixed(3).replace(/^0/, '')}</td><td>${c.pw}-${c.pl}</td><td>${c.apps}</td><td>${c.finals}</td><td class=big>${c.titles ? '<span class=gold-t>' + '★'.repeat(c.titles) + '</span>' : '–'}</td><td class="l small">${esc(c.teams.join(' · '))}</td></tr>`).join('')}
+      </tbody></table></div><div class=note>Ranked by the GML Coach Rating. Regular-season records come from the game results where they exist and from the recorded final standings for Season 1. Coaches are matched by gamertag; nicknames and renamed gamertags can be linked in config.js under aliases.</div>`;
     const names = list.map(c => c.c).sort((a, b) => a.localeCompare(b));
     const [qa, qb] = parseHash().rest;
     const A = qa || names[0], B = qb || names[1];
