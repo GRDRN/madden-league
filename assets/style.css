@@ -414,3 +414,14 @@ a.coach:hover{color:#fff;border-bottom-color:#fff}
 .teamcard .logo.lg{width:90px;height:38px;flex:none}
 .teamcard .tm>div{min-width:0;padding-right:22px}
 .teamcard .tm .n{font-size:17px;letter-spacing:.3px}
+/* playoff previews */
+.prevs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 6px}
+.prev{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--gold);text-decoration:none;color:#fff;overflow:hidden;transition:border-color .15s}
+.prev:hover{border-color:var(--gold)}
+.prev .pimg{height:130px;background-size:cover;background-position:center;filter:saturate(.9)}
+.prev .pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.prev .pm{display:flex;align-items:center;gap:8px}.prev .pm .logo{width:56px;height:24px}.prev .pv{font:800 11px var(--H);letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.prev .pt{font:800 19px/1.1 var(--H);text-transform:uppercase}
+.prev .po{font-size:12.5px;color:var(--gold2);font-weight:600}
+.odds{margin:10px 0 18px;max-width:560px}.odds .tbl th{text-align:center}.odds .tbl td{text-align:center}.odds .tbl .l{text-align:left}
+@media(max-width:860px){.prevs{grid-template-columns:1fr}.prev{flex-direction:row}.prev .pimg{width:120px;height:auto;flex:none}}

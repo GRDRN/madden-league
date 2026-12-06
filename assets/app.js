@@ -156,8 +156,11 @@
   }
   function md(src) {
     const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
-    let out = '', list = false;
+    let out = '', list = false, tbl = null;
+    const flushT = () => { if (!tbl) return; out += '<div class=odds><table class=tbl>' + tbl.map((r, i) => '<tr>' + r.map((c, j) => i === 0 ? `<th${j ? '' : ' class=l'}>${inline(c)}</th>` : `<td${j ? '' : ' class=l'}>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table></div>'; tbl = null; };
     src.split(/\n/).forEach(l => {
+      if (/^\s*\|/.test(l)) { if (/^\s*\|[\s|:-]+\|\s*$/.test(l)) return; (tbl = tbl || []).push(l.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim())); return; }
+      flushT();
       if (/^\s*[-*] /.test(l)) { if (!list) { out += '<ul>'; list = true; } out += '<li>' + inline(l.replace(/^\s*[-*] /, '')) + '</li>'; return; }
       if (list) { out += '</ul>'; list = false; }
       const im = l.match(/^!\[(.*?)\]\((.+?)\)\s*$/);
@@ -166,6 +169,7 @@
       else if (/^## /.test(l)) out += '<h2>' + inline(l.slice(3)) + '</h2>';
       else if (l.trim()) out += '<p>' + inline(l) + '</p>';
     });
+    flushT();
     return out + (list ? '</ul>' : '');
   }
   const head = (eyebrow, title, sub) => `<div class=eyebrow>${eyebrow}</div><h1 class=pg>${title}</h1><div class=sub>${sub || ''}</div>`;
@@ -208,8 +212,10 @@
     const hot = TEAMS.filter(t => T[t].streak[0] === 'W').sort((a, b) => parseInt(T[b].streak.slice(1)) - parseInt(T[a].streak.slice(1)))[0];
     const ld = (k, t, v, s) => `<a class=ldt href="${tlink(t)}"><div class=k>${k}</div><div class=row>${logo(t)}<div class=nm>${esc(t)}</div><div class=v>${v}</div></div><div class=s>${s}</div></a>`;
     if (art) {
-      h += `<a class=feature href="#/news/${art.week}">${art.image ? `<div class=fimg style="background-image:url('${esc(art.image)}')"></div>` : `<div class="fimg noimg"></div>`}
-        <div class=fbody><div class=eyebrow>Week ${art.week} · ${esc(art.label || 'Weekly Recap')}</div><h1 class=ftitle>${esc(art.title)}</h1><p class=fblurb>${esc(art.blurb)}</p><span class=fbtn>Read the story ›</span></div></a>`;
+      h += `<a class=feature href="#/news/${akey(art)}">${art.image ? `<div class=fimg style="background-image:url('${esc(art.image)}')"></div>` : `<div class="fimg noimg"></div>`}
+        <div class=fbody><div class=eyebrow>${aeyebrow(art)} · ${esc(art.label || 'Weekly Recap')}</div><h1 class=ftitle>${esc(art.title)}</h1><p class=fblurb>${esc(art.blurb)}</p><span class=fbtn>Read the story ›</span></div></a>`;
+      const grp = art.group ? ARTICLES.filter(a => a.group === art.group && a !== art) : [];
+      if (grp.length) h += `<div class=prevs>${grp.map(a => `<a class=prev href="#/news/${akey(a)}"><div class=pimg style="background-image:url('${esc(a.image || '')}')"></div><div class=pb><div class=eyebrow>${aeyebrow(a)}</div><div class=pm>${(a.teams || []).map(t => logo(t)).join('<span class=pv>vs</span>')}</div><div class=pt>${esc(a.title)}</div>${a.odds ? `<div class=po>${esc(a.odds)}</div>` : ''}</div></a>`).join('')}</div>`;
     }
     h += `<div class=leaders4>${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}${ld('Top Offense', off, f1(T[off].ppg), 'points per game')}${ld('Top Defense', def, f1(T[def].papg), 'allowed per game')}${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}</div>`;
     h += playoffStrip();
@@ -238,10 +244,12 @@
     return head(w > C.regularSeasonWeeks ? 'Postseason' : 'Regular season', 'Schedule', `Week <b>${w}</b>`) + weekPicker('schedule', w) +
       (gs.length ? `<div class=games>${gs.map(g => gameCard(g, table(w - 1))).join('')}</div>` : `<div class="card loading">Matchups for week ${w} haven't been posted yet.</div>`);
   }
-  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${a.week}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>Week ${a.week} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>Read the recap ›</span></div></a>`;
+  const akey = a => String(a.id || a.week);
+  const aeyebrow = a => a.round ? esc(a.round) : 'Week ' + a.week;
+  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${akey(a)}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>${aeyebrow(a)} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>${a.round ? 'Read the preview' : 'Read the recap'} ›</span></div></a>`;
   function news(wk) {
     if (wk) {
-      const a = ARTICLES.find(x => x.week === +wk); if (!a) return head('News', 'Not found') ;
+      const a = ARTICLES.find(x => akey(x) === String(wk)); if (!a) return head('News', 'Not found') ;
       return `${a.image ? `<div class=artcover style="background-image:url('${esc(a.image)}')"></div>` : ''}<div class="card gl article">${md(a.text)}</div><p class=note><a href="#/news">‹ All news</a></p>`;
     }
     return head('The Wire', 'League News', 'Weekly recaps from around the league') + '<div class="card gl">' + (ARTICLES.map(a => newsItem(a)).join('') || '<div class=loading>No articles yet.</div>') + '</div>';
@@ -530,7 +538,7 @@
         ALL_ARTICLES = (await Promise.all(list.map(async a => {
           const text = await fetch(a.file, { cache: 'no-store' }).then(r => r.text());
           const title = (text.match(/^# (.+)$/m) || [, 'Week ' + a.week])[1].replace(/^Week \d+:\s*/, '');
-          const blurb = (text.split('\n').find(l => l.trim() && !/^[#*!-]/.test(l.trim())) || '').slice(0, 220);
+          const blurb = (text.split('\n').find(l => l.trim() && !/^[#*!|-]/.test(l.trim())) || '').slice(0, 220);
           return { season: CURRENT, ...a, text, title, blurb: blurb.length >= 220 ? blurb + '…' : blurb };
         }))).sort((a, b) => b.week - a.week);
       } catch (e) { ALL_ARTICLES = []; }

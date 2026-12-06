@@ -1,5 +1,69 @@
 [
  {
+  "id": "qf-bills-rams",
+  "week": 11,
+  "round": "Quarterfinal Preview",
+  "file": "articles/s3-qf-bills-rams.md",
+  "date": "2026-12-06",
+  "image": "assets/news/s3-qf2.jpg",
+  "label": "Game of the Round",
+  "season": "s3",
+  "group": "qf",
+  "teams": [
+   "Bills",
+   "Rams"
+  ],
+  "odds": "Bills 57% \u00b7 Rams 43%"
+ },
+ {
+  "id": "qf-chiefs-49ers",
+  "week": 11,
+  "round": "Quarterfinal Preview",
+  "file": "articles/s3-qf-chiefs-49ers.md",
+  "date": "2026-12-06",
+  "image": "assets/news/s3-qf1.jpg",
+  "label": "Playoff Preview",
+  "season": "s3",
+  "group": "qf",
+  "teams": [
+   "Chiefs",
+   "49ers"
+  ],
+  "odds": "Chiefs 88% \u00b7 49ers 12%"
+ },
+ {
+  "id": "qf-ravens-patriots",
+  "week": 11,
+  "round": "Quarterfinal Preview",
+  "file": "articles/s3-qf-ravens-patriots.md",
+  "date": "2026-12-06",
+  "image": "assets/news/s3-qf3.jpg",
+  "label": "Playoff Preview",
+  "season": "s3",
+  "group": "qf",
+  "teams": [
+   "Ravens",
+   "Patriots"
+  ],
+  "odds": "Ravens 69% \u00b7 Patriots 31%"
+ },
+ {
+  "id": "qf-titans-steelers",
+  "week": 11,
+  "round": "Quarterfinal Preview",
+  "file": "articles/s3-qf-titans-steelers.md",
+  "date": "2026-12-06",
+  "image": "assets/news/s3-qf4.jpg",
+  "label": "Playoff Preview",
+  "season": "s3",
+  "group": "qf",
+  "teams": [
+   "Titans",
+   "Steelers"
+  ],
+  "odds": "Titans 84% \u00b7 Steelers 16%"
+ },
+ {
   "week": 10,
   "file": "articles/s3-week10.md",
   "date": "2026-12-06",
