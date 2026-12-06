@@ -261,3 +261,4 @@ footer .admin{margin-left:auto;color:#151515;font-size:12px}
 @media(max-width:1000px){.bracket{grid-template-columns:1fr 1fr}.bcol .bgame::after{display:none!important}}
 @media(max-width:640px){.bracket{grid-template-columns:1fr}}
 .seed .logo.lg{width:72px;height:31px}
+.seed.flat{border:0;border-bottom:1px solid #17150f;padding:10px 16px}.seed.flat:last-child{border-bottom:0}.seed.flat .n{font-size:32px;width:30px}.seed.flat .t{font-size:19px}

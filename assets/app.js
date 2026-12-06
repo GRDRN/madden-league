@@ -87,14 +87,12 @@
       d.mov = d.gpPts ? (d.pfP - d.paP) / d.gpPts : 0;
       d.l3 = d.res.slice(-3).filter(r => r.r === 'W').length;
       d.streak = ''; if (d.res.length) { const last = d.res[d.res.length - 1].r; let n = 0; for (let i = d.res.length - 1; i >= 0 && d.res[i].r === last; i--) n++; d.streak = last + n; }
-      d.power = 100 * d.wp + 1.2 * d.mov + 40 * (d.sos - .5) + 3 * d.l3;
     });
     const rank = (key, desc) => {
       const v = TEAMS.map(t => +T[t][key].toFixed(3)).sort((a, b) => desc ? b - a : a - b);
       TEAMS.forEach(t => { const x = +T[t][key].toFixed(3), i = v.indexOf(x) + 1; T[t][key + 'Rk'] = i + (v.filter(y => y === x).length > 1 ? 'T' : ''); });
     };
     rank('ppg', true); rank('papg', false); rank('sos', true);
-    [...TEAMS].sort((a, b) => T[b].power - T[a].power).forEach((t, i) => T[t].prank = i + 1);
     standingsOrder(T).forEach((t, i) => T[t].srank = i + 1);
     return T;
   }
@@ -166,26 +164,16 @@
   }
   function standingsTable(T, compact) {
     const S = playoffStatus(T), o = standingsOrder(T);
-    const cols = compact ? 6 : 15;
-    let h = `<div class="card gl tblwrap"><table class=tbl><thead><tr><th>#</th><th class=l>Team</th><th>W-L</th>${compact ? '' : '<th>Pct</th><th>PF</th><th>PA</th>'}<th>Net</th><th>OW%</th>${compact ? '' : '<th>PPG</th><th>Opp PPG</th><th>Off</th><th>Def</th><th>SOS</th>'}<th>Strk</th>${compact ? '' : '<th class=l>Status</th>'}</tr></thead><tbody>`;
+    const cols = compact ? 6 : 16;
+    let h = `<div class="card gl tblwrap"><table class=tbl><thead><tr><th>#</th><th class=l>Team</th><th>W-L</th>${compact ? '' : '<th>Pct</th><th>PF</th><th>PA</th>'}<th>Net</th><th>OW%</th>${compact ? '' : '<th>PPG</th><th>Opp PPG</th><th>Off</th><th>Def</th><th>SOS</th>'}<th>Strk</th>${compact ? '' : '<th class=l>Last 5</th><th class=l>Status</th>'}</tr></thead><tbody>`;
     let elig = 0;
     o.forEach((t, i) => {
       const d = T[t], ok = !C.ineligible.includes(t); if (ok) elig++;
       const st = seedOf(t) ? `<span class="pill p-cl">No. ${seedOf(t)} seed</span>` : S[t] === 'CLINCHED' ? '<span class="pill p-cl">Clinched</span>' : S[t] === 'ELIMINATED' ? '<span class="pill p-el">Eliminated</span>' : S[t] === 'INELIGIBLE' ? '<span class="pill p-el">Ineligible</span>' : '';
-      h += `<tr class="${ok && elig <= C.playoffSpots ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l>${teamLine(t)}</td><td class=big>${d.w}-${d.l}</td>${compact ? '' : `<td>${d.wp.toFixed(3).replace(/^0/, '')}</td><td>${d.pf}</td><td>${d.pa}</td>`}<td class="${d.net > 0 ? 'pos' : d.net < 0 ? 'neg' : ''}">${sign(d.net)}</td><td>${owOf(T, t).toFixed(1)}</td>${compact ? '' : `<td>${f1(d.ppg)}</td><td>${f1(d.papg)}</td><td>${d.ppgRk}</td><td>${d.papgRk}</td><td>${d.sosRk}</td>`}<td>${d.streak}</td>${compact ? '' : `<td class=l>${st}</td>`}</tr>`;
+      h += `<tr class="${ok && elig <= C.playoffSpots ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l>${teamLine(t)}</td><td class=big>${d.w}-${d.l}</td>${compact ? '' : `<td>${d.wp.toFixed(3).replace(/^0/, '')}</td><td>${d.pf}</td><td>${d.pa}</td>`}<td class="${d.net > 0 ? 'pos' : d.net < 0 ? 'neg' : ''}">${sign(d.net)}</td><td>${owOf(T, t).toFixed(1)}</td>${compact ? '' : `<td>${f1(d.ppg)}</td><td>${f1(d.papg)}</td><td>${d.ppgRk}</td><td>${d.papgRk}</td><td>${d.sosRk}</td>`}<td>${d.streak}</td>${compact ? '' : `<td class=l><div class=form style="margin:0">${d.res.slice(-5).map(r => `<span class=${r.r} title="Wk ${r.wk} vs ${esc(r.opp)} ${r.pf}-${r.pa}">${r.r}</span>`).join('')}</div></td><td class=l>${st}</td>`}</tr>`;
       if (ok && elig === C.playoffSpots && i < o.length - 1) h += `<tr class=cutlbl><td colspan=${cols}>▲ Playoff line</td></tr>`;
     });
     return h + '</tbody></table></div>';
-  }
-  function powerList(T, Tprev, n) {
-    const o = [...TEAMS].sort((a, b) => T[a].prank - T[b].prank).slice(0, n || 99);
-    return `<div class="card gl">` + o.map(t => {
-      const d = T[t];
-      return `<a class="pr${n ? ' compact' : ''}" href="${tlink(t)}"><div class=rk>${d.prank}</div><div class=mv>${Tprev ? mvHtml(Tprev[t].prank, d.prank) : ''}</div>${n ? '' : logo(t, true)}
-      <div class=info><div class=nm>${esc(t)} <span class=rec>${d.w}-${d.l}</span></div><div class=u>${esc(USER[t] || '')}</div>
-      ${n ? '' : `<div class=stats>Offense <b>#${d.ppgRk}</b> · Defense <b>#${d.papgRk}</b> · Schedule <b>#${d.sosRk}</b> · Avg margin <b>${sign(+f1(d.mov))}</b></div><div class=form>${d.res.slice(-5).map(r => `<span class=${r.r} title="Wk ${r.wk} vs ${esc(r.opp)} ${r.pf}-${r.pa}">${r.r}</span>`).join('')}</div>`}</div>
-      <div class=score><b>${f1(d.power)}</b><small>Power</small></div></a>`;
-    }).join('') + '</div>';
   }
   function gameOfWeek(w, Tb) {
     const gs = G.filter(g => g.wk === w && g.final && !/forfeit|sim/i.test(g.type));
@@ -201,7 +189,7 @@
       const side = (t, s, win) => `<a class="t ${win ? 'w' : 'l'}" href="${tlink(t)}">${logo(t, true)}<div class=n>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div><div class=s>${s}</div></a>`;
       const winner = g.sa > g.sb ? g.a : g.b, loser = winner === g.a ? g.b : g.a;
       const lead = art && art.week === w ? art.blurb : `${winner} beat ${loser} ${Math.max(g.sa, g.sb)}-${Math.min(g.sa, g.sb)} to move to ${recAt(T, winner)}.`;
-      const top = TEAMS.slice().sort((a, b) => T[a].prank - T[b].prank)[0];
+      const top = standingsOrder(T)[0];
       const best = (k, desc) => TEAMS.filter(t => T[t].gpPts).sort((a, b) => desc ? T[b][k] - T[a][k] : T[a][k] - T[b][k])[0];
       const off = best('ppg', true), def = best('papg', false);
       const hot = TEAMS.filter(t => T[t].streak[0] === 'W').sort((a, b) => parseInt(T[b].streak.slice(1)) - parseInt(T[a].streak.slice(1)))[0];
@@ -210,7 +198,7 @@
         <div class=gotw>${side(g.a, g.sa, g.sa > g.sb)}<div class=vs>FINAL</div>${side(g.b, g.sb, g.sb > g.sa)}</div>
         <p class=blurb>${esc(lead)}</p></div>
         <div class=side><div class=eyebrow>League Leaders</div><div class=leaders>
-          ${ld('Power No. 1', top, f1(T[top].power), 'power score')}
+          ${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}
           ${ld('Top Offense', off, f1(T[off].ppg), 'points / game')}
           ${ld('Top Defense', def, f1(T[def].papg), 'allowed / game')}
           ${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}
@@ -219,8 +207,8 @@
     h += playoffStrip();
     h += `<h2 class=sec>Week ${w} Scoreboard <a href="#/scores/${w}">All scores ›</a></h2><div class=games>${G.filter(x => x.wk === w).map(x => gameCard(x, Tb)).join('')}</div>`;
     h += `<div class=grid2><div><h2 class=sec>Standings <a href="#/standings">Full table ›</a></h2>${standingsTable(T, true)}</div>
-      <div><h2 class=sec>Power Rankings <a href="#/power">All ${TEAMS.length} ›</a></h2>${powerList(T, Tb, 8)}
-      ${art ? `<h2 class=sec>Latest News <a href="#/news">All news ›</a></h2><div class="card gl">${newsItem(art, true)}</div>` : ''}</div></div>`;
+      <div>${art ? `<h2 class=sec>Latest News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(0, 2).map(x => newsItem(x, true)).join('')}</div>` : ''}
+      ${PO ? `<h2 class=sec>Playoff Seeds <a href="#/playoffs">Bracket ›</a></h2><div class="card gl">${PO.seeds.map((t, i) => t ? `<a class="seed flat" href="${tlink(t)}"><span class=n>${i + 1}</span>${logo(t)}<div><div class=t>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div></div></a>` : '').join('')}</div>` : ''}</div></div>`;
     if (nw && G.some(x => x.wk === nw)) h += `<h2 class=sec>Up Next · Week ${nw} <a href="#/schedule">Schedule ›</a></h2><div class=games>${G.filter(x => x.wk === nw).map(x => gameCard(x, table(nw - 1))).join('')}</div>`;
     return h;
   }
@@ -234,11 +222,6 @@
     const w = latestWeek(), T = table(w);
     return head(esc(C.season), 'Standings', `Through week <b>${w}</b> · Top <b>${C.playoffSpots}</b> make the playoffs`) + standingsTable(T) +
       `<div class=note>Ties are broken by opponent win % (OW%, the average record of the teams you've played), then net points, the same as the league sheet. Forfeits count as 1-0 in records and net points but are left out of per-game averages and offense/defense ranks.</div>`;
-  }
-  function power() {
-    const w = latestWeek();
-    return head(`After week ${w}`, 'Power Rankings', 'Who would win on a neutral field this week') + powerList(table(w), table(w - 1)) +
-      `<div class=note>Power score = 100 × win% + 1.2 × average margin (forfeits excluded) + 40 × (strength of schedule − .500) + 3 × wins in the last 3 games. Arrows show movement from last week.</div>`;
   }
   function schedule(w) {
     const nw = nextWeek(); w = w || nw || latestWeek();
@@ -262,7 +245,7 @@
     if (!TEAMS.includes(t)) return head('Teams', 'Team not found');
     const w = latestWeek(), T = table(w), d = T[t], S = playoffStatus(T);
     let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)}</div><div class=n>${esc(t)}</div><div class=u>Coach <b>${esc(USER[t] || '')}</b> · ${ordinal(d.srank)} in the standings${S[t] ? ' · ' + S[t].toLowerCase() : ''}</div></div><div class=big>${d.w}-${d.l}</div></div>`;
-    const st = [['Record', `${d.w}-${d.l}`], ['Power Rank', '#' + d.prank], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
+    const st = [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
     h += `<h2 class=sec>Schedule & Results</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th>Wk</th><th class=l>Opponent</th><th>Opp Record</th><th class=l>Result</th><th class=l>Type</th></tr></thead><tbody>`;
     G.filter(g => g.a === t || g.b === t).sort((x, y) => x.wk - y.wk).forEach(g => {
@@ -314,7 +297,7 @@
   async function route() {
     const [, page = '', arg] = (location.hash || '#/').split('/').map(decodeURIComponent);
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href').split('/')[1] === page));
-    const views = { '': home, scores: () => scores(+arg), standings, power, schedule: () => schedule(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg) };
+    const views = { '': home, scores: () => scores(+arg), standings, power: standings, schedule: () => schedule(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg) };
     const warn = SOURCE === 'live' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
     $app.innerHTML = warn + await (views[page] || home)();
     window.scrollTo(0, 0);
