@@ -5,7 +5,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const logo = (t, lg) => `<img class="logo${lg ? ' lg' : ''}" src="assets/logos/${encodeURIComponent(t)}.png" alt="" onerror="this.style.visibility='hidden'">`;
   const col = t => COL[t] || '#61708c';
-  let G = [], USER = {}, TEAMS = [], SOURCE = 'live', ARTICLES = [], OW = {};
+  let G = [], USER = {}, TEAMS = [], SOURCE = 'live', ARTICLES = [], OW = {}, PO = null;
 
   /* ---------- data ---------- */
   function parseCSV(txt) {
@@ -40,14 +40,30 @@
     // Opponent win % (OW%) from the Summary tab: the sheet's standings tiebreaker
     try {
       const s = await fetch(base.replace('range=A4:J30', 'range=B4:H40') + 'Summary', { cache: 'no-store' }).then(r => r.text());
-      parseCSV(s).forEach(r => { const v = parseFloat(String(r[6] || '').replace('%', '')); if (r[0] && !isNaN(v)) OW[r[0].trim()] = v; });
+      parseCSV(s).forEach(r => { let v = parseFloat(String(r[6] || '').replace('%', '')); if (v <= 1) v *= 100; if (r[0] && !isNaN(v)) OW[r[0].trim()] = v; });
     } catch (e) {}
+    // Playoffs tab (each block fetched on its own so Google doesn't mix up text and number columns)
+    try {
+      const q = (range) => fetch(base.replace('range=A4:J30', 'range=' + range) + 'Playoffs', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => /<html/i.test(t.slice(0, 200)) ? [] : parseCSV(t));
+      const [qf, sf, ch, champ, seeds, settings] = await Promise.all(['A5:L8', 'A12:L13', 'A17:L17', 'A19:L20', 'N5:Q12', 'N15:Z16'].map(q));
+      const games = rows => rows.filter(r => (r[0] || '').trim() && (r[4] || '').trim()).map(r => [r[0], r[1], r[3], r[4], r[5], r[7], r[9], r[10], r[11]]);
+      const flat = rows => rows.flat().map(x => String(x || '').trim()).filter(Boolean);
+      const set = settings.map(r => r.slice(1).map(x => String(x || '').trim()).filter(Boolean));
+      PO = {
+        seeds: seeds.map(r => String(r[3] || r[2] || r[1] || '').trim()),
+        reseed: !/^no/i.test((set[0] || [])[0] || 'yes'),
+        ineligible: (set[1] || []).filter(x => !/ineligible/i.test(x)),
+        rounds: [{ name: 'Quarterfinals', games: games(qf) }, { name: 'Semifinals', games: games(sf) }, { name: 'Championship', games: games(ch) }],
+        champion: flat(champ).filter(x => !/^champion$/i.test(x))[0] || ''
+      };
+      if (!PO.seeds.some(Boolean)) PO = null;
+    } catch (e) { PO = null; }
   }
   async function loadFallback() {
     G = []; USER = {};
     const d = await fetch('data/fallback.json').then(r => r.json());
     Object.entries(d.weeks).forEach(([w, gs]) => gs.forEach(g => addRow(+w, ...g)));
-    OW = d.ow || {};
+    OW = d.ow || {}; PO = d.playoffs || null;
     SOURCE = 'backup (' + d.asOf + ')';
   }
 
@@ -128,7 +144,9 @@
     src.split(/\n/).forEach(l => {
       if (/^\s*[-*] /.test(l)) { if (!list) { out += '<ul>'; list = true; } out += '<li>' + inline(l.replace(/^\s*[-*] /, '')) + '</li>'; return; }
       if (list) { out += '</ul>'; list = false; }
-      if (/^# /.test(l)) out += '<h1>' + inline(l.slice(2)) + '</h1>';
+      const im = l.match(/^!\[(.*?)\]\((.+?)\)\s*$/);
+      if (im) out += `<a href="${esc(im[2])}" target=_blank><img class=artimg src="${esc(im[2])}" alt="${esc(im[1])}" loading=lazy></a>`;
+      else if (/^# /.test(l)) out += '<h1>' + inline(l.slice(2)) + '</h1>';
       else if (/^## /.test(l)) out += '<h2>' + inline(l.slice(3)) + '</h2>';
       else if (l.trim()) out += '<p>' + inline(l) + '</p>';
     });
@@ -153,7 +171,7 @@
     let elig = 0;
     o.forEach((t, i) => {
       const d = T[t], ok = !C.ineligible.includes(t); if (ok) elig++;
-      const st = S[t] === 'CLINCHED' ? '<span class="pill p-cl">Clinched</span>' : S[t] === 'ELIMINATED' ? '<span class="pill p-el">Eliminated</span>' : S[t] === 'INELIGIBLE' ? '<span class="pill p-el">Ineligible</span>' : '';
+      const st = seedOf(t) ? `<span class="pill p-cl">No. ${seedOf(t)} seed</span>` : S[t] === 'CLINCHED' ? '<span class="pill p-cl">Clinched</span>' : S[t] === 'ELIMINATED' ? '<span class="pill p-el">Eliminated</span>' : S[t] === 'INELIGIBLE' ? '<span class="pill p-el">Ineligible</span>' : '';
       h += `<tr class="${ok && elig <= C.playoffSpots ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l>${teamLine(t)}</td><td class=big>${d.w}-${d.l}</td>${compact ? '' : `<td>${d.wp.toFixed(3).replace(/^0/, '')}</td><td>${d.pf}</td><td>${d.pa}</td>`}<td class="${d.net > 0 ? 'pos' : d.net < 0 ? 'neg' : ''}">${sign(d.net)}</td><td>${owOf(T, t).toFixed(1)}</td>${compact ? '' : `<td>${f1(d.ppg)}</td><td>${f1(d.papg)}</td><td>${d.ppgRk}</td><td>${d.papgRk}</td><td>${d.sosRk}</td>`}<td>${d.streak}</td>${compact ? '' : `<td class=l>${st}</td>`}</tr>`;
       if (ok && elig === C.playoffSpots && i < o.length - 1) h += `<tr class=cutlbl><td colspan=${cols}>▲ Playoff line</td></tr>`;
     });
@@ -198,6 +216,7 @@
           ${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}
         </div></div></section>`;
     }
+    h += playoffStrip();
     h += `<h2 class=sec>Week ${w} Scoreboard <a href="#/scores/${w}">All scores ›</a></h2><div class=games>${G.filter(x => x.wk === w).map(x => gameCard(x, Tb)).join('')}</div>`;
     h += `<div class=grid2><div><h2 class=sec>Standings <a href="#/standings">Full table ›</a></h2>${standingsTable(T, true)}</div>
       <div><h2 class=sec>Power Rankings <a href="#/power">All ${TEAMS.length} ›</a></h2>${powerList(T, Tb, 8)}
@@ -254,11 +273,48 @@
     return h + '</tbody></table></div>';
   }
 
+  /* ---------- playoffs ---------- */
+  const poGame = r => { const [a, ua, sa, b, ub, sb, type, matchup, winner] = r; const A = String(a || '').trim(), B = String(b || '').trim(), x = num(sa), y = num(sb);
+    const final = x !== null && y !== null && !(x === 0 && y === 0 && !/forfeit/i.test(type || ''));
+    return { a: A, b: B, ua, ub, sa: x, sb: y, type: String(type || '').trim() || 'Played', matchup: String(matchup || '').trim(), final, winner: String(winner || '').trim() || (final ? (x > y ? A : B) : '') }; };
+  const seedOf = t => PO ? PO.seeds.indexOf(t) + 1 : 0;
+  function bracketGame(g) {
+    const row = (t, s) => { const sd = seedOf(t), win = g.final && g.winner === t, lose = g.final && g.winner && g.winner !== t;
+      return `<a class="brow ${win ? 'w' : ''} ${lose ? 'l' : ''}" href="${t ? tlink(t) : '#/playoffs'}"><span class=sd>${sd || ''}</span>${t ? logo(t) : '<span class="logo ph"></span>'}<span class=bn><b>${esc(t || 'TBD')}</b><small>${esc(USER[t] || '')}</small></span><span class=bs>${g.final ? s : ''}</span></a>`; };
+    return `<div class=bgame><div class=bm>${esc(g.matchup || '')}${g.final ? ' · Final' : ''} ${g.final ? typePill(g) : ''}</div>${row(g.a, g.sa)}${row(g.b, g.sb)}</div>`;
+  }
+  function playoffs() {
+    if (!PO) return head(esc(C.season), 'Playoffs', 'The playoff field will appear here once seeds are set.');
+    const R = PO.rounds.map(r => ({ name: r.name, games: r.games.map(poGame) }));
+    const tbd = (n, m) => Array.from({ length: n }, (_, i) => ({ a: '', b: '', matchup: m[i] || '', final: false }));
+    const cols = [
+      { name: 'Quarterfinals', games: R[0].games.length ? R[0].games : tbd(4, ['#1 vs #8', '#4 vs #5', '#2 vs #7', '#3 vs #6']) },
+      { name: 'Semifinals', games: R[1].games.length ? R[1].games : tbd(2, PO.reseed ? ['Reseeded', 'Reseeded'] : ['1/8 vs 4/5', '2/7 vs 3/6']) },
+      { name: 'Championship', games: R[2].games.length ? R[2].games : tbd(1, ['Title game']) }
+    ];
+    const champ = PO.champion;
+    let h = head(esc(C.season), 'Playoffs', `${PO.seeds.filter(Boolean).length} teams · single elimination${PO.reseed ? ' · reseeded after the quarterfinals' : ''}`);
+    h += `<div class=bracket>${cols.map((c, i) => `<div class="bcol c${i}"><div class=bh>${c.name}</div><div class=bgames>${c.games.map(bracketGame).join('')}</div></div>`).join('')}
+      <div class="bcol champ"><div class=bh>Champion</div><div class=bgames><div class="trophy ${champ ? 'won' : ''}">
+        <img src="assets/crest.svg" alt="">${champ ? `${logo(champ, true)}<div class=cn>${esc(champ)}</div><div class=cu>${esc(USER[champ] || '')}</div>` : `<div class=cn>TBD</div><div class=cu>Season 3 champion</div>`}</div></div></div></div>`;
+    const T = table(latestWeek());
+    h += `<h2 class=sec>Playoff Seeds</h2><div class=seeds>${PO.seeds.map((t, i) => t ? `<a class=seed href="${tlink(t)}"><span class=n>${i + 1}</span>${logo(t, true)}<div><div class=t>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div></div></a>` : '').join('')}</div>`;
+    if (C.ineligible.length) h += `<div class=note>Not eligible for the playoffs: ${C.ineligible.map(esc).join(', ')}.</div>`;
+    return h;
+  }
+  function playoffStrip() {
+    if (!PO) return '';
+    const R = PO.rounds.map(r => r.games.map(poGame));
+    const cur = R[2].length ? 2 : R[1].length ? 1 : 0, names = ['Quarterfinals', 'Semifinals', 'Championship'];
+    if (!R[cur].length) return '';
+    return `<h2 class=sec>Playoffs · ${names[cur]} <a href="#/playoffs">Full bracket ›</a></h2>${PO.champion ? `<div class=champbar>${logo(PO.champion, true)}<div><div class=eyebrow>${esc(C.season)} Champion</div><div class=cn>${esc(PO.champion)}</div></div></div>` : ''}<div class="bracket mini">${R[cur].map(bracketGame).join('')}</div>`;
+  }
+
   /* ---------- router ---------- */
   async function route() {
     const [, page = '', arg] = (location.hash || '#/').split('/').map(decodeURIComponent);
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href').split('/')[1] === page));
-    const views = { '': home, scores: () => scores(+arg), standings, power, schedule: () => schedule(+arg), news: () => news(arg), teams, team: () => team(arg) };
+    const views = { '': home, scores: () => scores(+arg), standings, power, schedule: () => schedule(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg) };
     const warn = SOURCE === 'live' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
     $app.innerHTML = warn + await (views[page] || home)();
     window.scrollTo(0, 0);
@@ -268,12 +324,14 @@
     document.getElementById('season').textContent = C.season;
     try { await loadLive(); } catch (e) { console.warn('Live sheet unavailable, using backup', e); await loadFallback(); }
     TEAMS = [...new Set(G.flatMap(g => [g.a, g.b]))].sort();
+    if (PO) { C.ineligible = [...new Set([...(C.ineligible || []), ...PO.ineligible.filter(t => TEAMS.includes(t))])];
+      PO.rounds.forEach(r => r.games.forEach(g => { if (g[1]) USER[String(g[0]).trim()] = USER[String(g[0]).trim()] || String(g[1]).trim(); if (g[4]) USER[String(g[3]).trim()] = USER[String(g[3]).trim()] || String(g[4]).trim(); })); }
     try {
       const list = await fetch('data/articles.json', { cache: 'no-store' }).then(r => r.json());
       ARTICLES = (await Promise.all(list.map(async a => {
         const text = await fetch(a.file, { cache: 'no-store' }).then(r => r.text());
         const title = (text.match(/^# (.+)$/m) || [, 'Week ' + a.week])[1].replace(/^Week \d+:\s*/, '');
-        const blurb = (text.split('\n').find(l => l.trim() && !/^[#*-]/.test(l.trim())) || '').slice(0, 220);
+        const blurb = (text.split('\n').find(l => l.trim() && !/^[#*!-]/.test(l.trim())) || '').slice(0, 220);
         return { ...a, text, title, blurb: blurb.length >= 220 ? blurb + '…' : blurb };
       }))).sort((a, b) => b.week - a.week);
     } catch (e) { ARTICLES = []; }

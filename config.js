@@ -6,10 +6,10 @@ window.LEAGUE = {
   // The Google Sheet the site reads from (the long id in the sheet's web address)
   sheetId: "11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg",
   // Tabs named "Week 1" ... "Week N"
-  weeks: 11,
+  weeks: 10,
   regularSeasonWeeks: 10,
   playoffSpots: 8,
-  // Teams that can't make the playoffs (e.g. withdrew). Example: ["Raiders"]
+  // Extra teams that can't make the playoffs (the Playoffs tab in the sheet also lists them)
   ineligible: [],
   // Link for the private score entry form (leave blank until it exists)
   adminUrl: ""

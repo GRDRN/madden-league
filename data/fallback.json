@@ -762,10 +762,10 @@
 [
 "Rams",
 "Tk_2Shiesty",
-30,
+23,
 "Ravens",
 "FreeTisMs",
-0,
+28,
 "Played"
 ],
 [
@@ -836,22 +836,98 @@
 },
 "ow": {
 "Chiefs": 54.5,
-"Rams": 50,
+"Ravens": 46.5,
 "Titans": 48,
-"Ravens": 47.5,
 "Bills": 55,
+"Rams": 51,
 "Steelers": 45,
 "Raiders": 51.5,
 "Patriots": 50.5,
-"49ers": 49.5,
+"49ers": 48.5,
 "Bengals": 41,
 "Falcons": 39,
-"Vikings": 45,
+"Vikings": 46,
 "Cowboys": 59,
 "Lions": 51,
 "Eagles": 51,
 "Panthers": 55.5,
 "Browns": 43.5,
 "Commanders": 36
+},
+"playoffs": {
+"seeds": [
+"Chiefs",
+"Ravens",
+"Titans",
+"Bills",
+"Rams",
+"Steelers",
+"Patriots",
+"49ers"
+],
+"reseed": true,
+"ineligible": [
+"Raiders"
+],
+"rounds": [
+{
+"name": "Quarterfinals",
+"games": [
+[
+"Chiefs",
+"NWR_HellcatFin73",
+null,
+"49ers",
+"Jr_mastertater",
+null,
+"",
+"#1 vs #8",
+""
+],
+[
+"Bills",
+"Opie1514",
+null,
+"Rams",
+"Tk_2Shiesty",
+null,
+"",
+"#4 vs #5",
+""
+],
+[
+"Ravens",
+"FreeTisMs",
+null,
+"Patriots",
+"Luuda21",
+null,
+"",
+"#2 vs #7",
+""
+],
+[
+"Titans",
+"xSHEFFx",
+null,
+"Steelers",
+"THE_BlackMomba42",
+null,
+"",
+"#3 vs #6",
+""
+]
+]
+},
+{
+"name": "Semifinals",
+"games": []
+},
+{
+"name": "Championship",
+"games": []
+}
+],
+"champion": ""
 }
 }

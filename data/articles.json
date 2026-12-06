@@ -1,3 +1,12 @@
 [
-  {"week": 8, "file": "articles/s3-week08.md", "date": "2026-12-01"}
+ {
+  "week": 10,
+  "file": "articles/s3-week10.md",
+  "date": "2026-12-06"
+ },
+ {
+  "week": 8,
+  "file": "articles/s3-week08.md",
+  "date": "2026-12-01"
+ }
 ]

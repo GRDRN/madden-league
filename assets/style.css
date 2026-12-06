@@ -223,3 +223,41 @@ footer .admin{margin-left:auto;color:#151515;font-size:12px}
   .games{grid-template-columns:1fr}
   .game{padding:6px 14px 0}.game .tag{margin:0 -14px;padding:8px 14px}.game .row.w::before{left:-14px}
 }
+
+/* playoffs */
+.bracket{display:grid;grid-template-columns:repeat(3,1fr) .8fr;gap:22px;align-items:stretch}
+.bcol{display:flex;flex-direction:column;min-width:0}
+.bh{font:800 13px var(--H);letter-spacing:3px;text-transform:uppercase;color:var(--gold);padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.bgames{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+.bgame{background:var(--card);border:1px solid var(--line);position:relative}
+.bcol.c0 .bgame::after,.bcol.c1 .bgame::after{content:"";position:absolute;right:-23px;top:50%;width:22px;height:1px;background:var(--line2)}
+.bm{font:700 11px var(--H);letter-spacing:2px;text-transform:uppercase;color:var(--dim);padding:6px 12px;border-bottom:1px solid #17150f;display:flex;gap:8px;align-items:center;background:#0a0a0a}
+.brow{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.brow+.brow{border-top:1px solid #17150f}
+.brow .sd{font:900 18px var(--H);color:var(--gold);width:16px;text-align:center}
+.brow .bn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.05}
+.brow .bn b{font:800 18px var(--H);text-transform:uppercase;letter-spacing:.6px;color:#fff}
+.brow .bn small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .bs{font:900 26px var(--H);color:#fff}
+.brow.l{opacity:.45}
+.brow.w .bs{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo.ph{display:inline-block;background:#1a1814}
+.trophy{border:1px solid var(--line2);border-top:2px solid var(--gold);background:radial-gradient(circle at 50% 20%,rgba(212,166,63,.18),transparent 70%),#0a0907;padding:26px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.trophy>img{width:70px;height:80px;filter:drop-shadow(0 0 16px rgba(212,166,63,.45))}
+.trophy .cn{font:900 30px/1 var(--H);text-transform:uppercase;color:#fff;letter-spacing:1px}
+.trophy.won .cn{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:36px}
+.trophy .cu{font:700 12px var(--H);letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.bracket.mini{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.bracket.mini .bgame::after{display:none}
+.champbar{display:flex;align-items:center;gap:18px;padding:18px 22px;border:1px solid var(--line2);border-top:2px solid var(--gold);background:linear-gradient(135deg,#1a150a,#070707);margin-bottom:14px}
+.champbar .cn{font:900 40px/1 var(--H);text-transform:uppercase;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.seed{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);transition:border-color .15s}
+.seed:hover{border-color:var(--gold3)}
+.seed .n{font:900 44px/.8 var(--H);width:38px;text-align:center;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seed .t{font:900 22px/1 var(--H);text-transform:uppercase;color:#fff;letter-spacing:.6px}
+.seed .u{font-size:12.5px;color:var(--mut);margin-top:3px}
+.artimg{display:block;width:100%;margin:18px 0;border:1px solid var(--line2)}
+@media(max-width:1000px){.bracket{grid-template-columns:1fr 1fr}.bcol .bgame::after{display:none!important}}
+@media(max-width:640px){.bracket{grid-template-columns:1fr}}
+.seed .logo.lg{width:72px;height:31px}
