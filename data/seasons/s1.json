@@ -1,0 +1,250 @@
+{
+"id": "s1",
+"name": "Season 1",
+"game": "Madden 26",
+"teamsCount": 18,
+"weeks": {},
+"standings": [
+{
+"team": "Eagles",
+"user": "XL",
+"w": 8,
+"l": 0,
+"finish": "Champion"
+},
+{
+"team": "Patriots",
+"user": "xSHEFFx",
+"w": 7,
+"l": 1,
+"finish": "Conference final"
+},
+{
+"team": "Chiefs",
+"user": "xShefxBoyardeeX",
+"w": 6,
+"l": 2,
+"finish": "Runner-up"
+},
+{
+"team": "Cowboys",
+"user": "Bong",
+"w": 6,
+"l": 2,
+"finish": "Conference final"
+},
+{
+"team": "Dolphins",
+"user": "NWR_HellcatFin73",
+"w": 6,
+"l": 2,
+"finish": "Semifinal"
+},
+{
+"team": "Buccaneers",
+"user": "Lumpkins",
+"w": 6,
+"l": 2,
+"finish": "Semifinal"
+},
+{
+"team": "Raiders",
+"user": "JavierTheImpaler",
+"w": 5,
+"l": 3,
+"finish": "Semifinal"
+},
+{
+"team": "Giants",
+"user": "Tk_2Shiesty",
+"w": 5,
+"l": 3,
+"finish": "First round"
+},
+{
+"team": "Texans",
+"user": "MexicanFrog23",
+"w": 4,
+"l": 4,
+"finish": "First round"
+},
+{
+"team": "Lions",
+"user": "Ice cream",
+"w": 4,
+"l": 4,
+"finish": "First round"
+},
+{
+"team": "Packers",
+"user": "Timbo",
+"w": 3,
+"l": 5,
+"finish": "Semifinal"
+},
+{
+"team": "Steelers",
+"user": "Guns",
+"w": 3,
+"l": 5,
+"finish": ""
+},
+{
+"team": "Bengals",
+"user": "Zen",
+"w": 3,
+"l": 5,
+"finish": ""
+},
+{
+"team": "Saints",
+"user": "Taylor",
+"w": 3,
+"l": 5,
+"finish": ""
+},
+{
+"team": "49ers",
+"user": "sunshine542454",
+"w": 2,
+"l": 6,
+"finish": "First round"
+},
+{
+"team": "Rams",
+"user": "KnightTrain41",
+"w": 2,
+"l": 6,
+"finish": ""
+},
+{
+"team": "Commanders",
+"user": "bigkountry2040",
+"w": 2,
+"l": 6,
+"finish": ""
+},
+{
+"team": "Seahawks",
+"user": "Teej",
+"w": 1,
+"l": 7,
+"finish": ""
+}
+],
+"playoffs": {
+"rounds": [
+{
+"name": "First Round",
+"games": [
+{
+"a": "Dolphins",
+"b": "Texans",
+"sa": 41,
+"sb": 17,
+"winner": "Dolphins",
+"matchup": ""
+},
+{
+"a": "Raiders",
+"b": "Giants",
+"sa": 24,
+"sb": 19,
+"winner": "Raiders",
+"matchup": ""
+},
+{
+"a": "Buccaneers",
+"b": "49ers",
+"sa": 35,
+"sb": 27,
+"winner": "Buccaneers",
+"matchup": ""
+},
+{
+"a": "Packers",
+"b": "Lions",
+"sa": 30,
+"sb": 24,
+"winner": "Packers",
+"matchup": ""
+}
+]
+},
+{
+"name": "Semifinals",
+"games": [
+{
+"a": "Patriots",
+"b": "Raiders",
+"sa": 35,
+"sb": 7,
+"winner": "Patriots",
+"matchup": ""
+},
+{
+"a": "Chiefs",
+"b": "Dolphins",
+"sa": 29,
+"sb": 25,
+"winner": "Chiefs",
+"matchup": ""
+},
+{
+"a": "Eagles",
+"b": "Packers",
+"sa": 47,
+"sb": 31,
+"winner": "Eagles",
+"matchup": ""
+},
+{
+"a": "Cowboys",
+"b": "Buccaneers",
+"sa": 42,
+"sb": 29,
+"winner": "Cowboys",
+"matchup": ""
+}
+]
+},
+{
+"name": "Conference Finals",
+"games": [
+{
+"a": "Chiefs",
+"b": "Patriots",
+"sa": 21,
+"sb": 17,
+"winner": "Chiefs",
+"matchup": ""
+},
+{
+"a": "Eagles",
+"b": "Cowboys",
+"sa": 34,
+"sb": 23,
+"winner": "Eagles",
+"matchup": ""
+}
+]
+},
+{
+"name": "Championship",
+"games": [
+{
+"a": "Eagles",
+"b": "Chiefs",
+"sa": 34,
+"sb": 23,
+"winner": "Eagles",
+"matchup": "Title game"
+}
+]
+}
+],
+"champion": "Eagles",
+"note": "Six seeds per conference (Skill Issue and Couch Potato), top seeds on byes. Game-by-game regular season results weren't kept."
+},
+"recap": "XL and the Eagles went 8-0 and beat Shef's Chiefs 34-23 for the first GML title."
+}

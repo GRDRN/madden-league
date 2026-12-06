@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="topbar"><span id="season">Season 3</span><span class="sep"></span><span id="status">Loading…</span></div>
+<div class="topbar"><select id="seasonSel" aria-label="Season"></select><span class="sep"></span><span id="status">Loading…</span></div>
 <header>
   <div class="hwrap">
     <a href="#/" class="brand" aria-label="Gridiron Madden League home">
@@ -22,13 +22,14 @@
       <span class="word"><span class="w1">Gridiron</span><span class="w2">Madden League</span></span>
     </a>
     <nav id="nav">
-      <a href="#/">Home</a>
-      <a href="#/scores">Scores</a>
-      <a href="#/standings">Standings</a>
-      <a href="#/schedule">Schedule</a>
-      <a href="#/playoffs">Playoffs</a>
-      <a href="#/news">News</a>
-      <a href="#/teams">Teams</a>
+      <a href="#/" data-p="">Home</a>
+      <a href="#/scores" data-p="scores">Scores</a>
+      <a href="#/standings" data-p="standings">Standings</a>
+      <a href="#/schedule" data-p="schedule">Schedule</a>
+      <a href="#/playoffs" data-p="playoffs">Playoffs</a>
+      <a href="#/news" data-p="news">News</a>
+      <a href="#/teams" data-p="teams">Teams</a>
+      <a href="#/history" data-p="history">History</a>
     </nav>
   </div>
 </header>

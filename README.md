@@ -2,7 +2,11 @@
 
 The league site. It reads scores live from the league Google Sheet, so there's nothing to update here when games are entered.
 
-- **Settings:** `config.js` (sheet id, number of weeks, playoff spots, ineligible teams, admin link)
+- **Settings and seasons:** `config.js`. Each season is one entry in `SEASONS` (newest first; the first one is what the site opens on).
+  - **Live season:** paste the season's Google Sheet link into `sheet`. The sheet needs the same layout as Season 3 (Week 1..N tabs, Summary, Playoffs) and must be shared as "Anyone with the link: Viewer".
+  - **Archived season:** `archive` points to a frozen JSON file in `data/seasons/` (final standings, games, bracket, champion). Archives never change, even if the old sheet does.
+  - **Starting a new season:** add a new block at the top of `SEASONS` with the new sheet link. When the old season is done, freeze it into `data/seasons/` and switch its entry to `archive`.
+- **League History** (champions, all-time coach records, head-to-head) is built from every season automatically. Link nicknames or renamed gamertags in `aliases`.
 - **Weekly articles:** add a Markdown file to `articles/` and list it in `data/articles.json` (week, file, date, label, image). The newest article is the home page feature story; its `image` (in `assets/news/`) is the big photo.
 - **Backup data:** `data/fallback.json` is only used if the sheet can't be reached
 - **Logos:** `assets/logos/<Team>.png`

@@ -4,13 +4,15 @@
   "file": "articles/s3-week10.md",
   "date": "2026-12-06",
   "image": "assets/news/s3-w10.jpg",
-  "label": "League Report"
+  "label": "League Report",
+  "season": "s3"
  },
  {
   "week": 8,
   "file": "articles/s3-week08.md",
   "date": "2026-12-01",
   "image": "assets/news/s3-w8.jpg",
-  "label": "Weekly Recap"
+  "label": "Weekly Recap",
+  "season": "s3"
  }
 ]

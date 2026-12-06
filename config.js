@@ -2,18 +2,26 @@
 window.LEAGUE = {
   name: "Gridiron Madden League",
   short: "GML",
-  season: "Season 3",
-  // The Google Sheet the site reads from (the long id in the sheet's web address)
-  sheetId: "11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg",
-  // Tabs named "Week 1" ... "Week N"
-  weeks: 10,
-  regularSeasonWeeks: 10,
-  playoffSpots: 8,
-  // Extra teams that can't make the playoffs (the Playoffs tab in the sheet also lists them)
-  ineligible: [],
-  // Article images: set "image" for each article in data/articles.json (files go in assets/news/)
   // Link for the private score entry form (leave blank until it exists)
-  adminUrl: ""
+  adminUrl: "",
+  // Same person, different names across seasons. Nickname or old gamertag -> current gamertag.
+  aliases: {}
 };
 
+// ===== Seasons: newest first. The first one is the season the site opens on. =====
+// To start a new season: copy the Season 3 block, put it at the top, change id/name/game,
+// and paste the new Google Sheet's link into "sheet" (share the sheet as "Anyone with the link: Viewer").
+window.SEASONS = [
+  {
+    id: "s3", name: "Season 3", game: "Madden 27",
+    sheet: "https://docs.google.com/spreadsheets/d/11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg/edit",
+    weeks: 10, regularSeasonWeeks: 10, playoffSpots: 8,
+    ineligible: [],                       // extra teams that can't make the playoffs (the sheet's Playoffs tab also lists them)
+    fallback: "data/fallback.json"        // backup copy used only if the sheet can't be reached
+  },
+  { id: "s2", name: "Season 2", game: "Madden 27", archive: "data/seasons/s2.json" },
+  { id: "s1", name: "Season 1", game: "Madden 26", archive: "data/seasons/s1.json" }
+];
+
+// Article images: set "image" for each article in data/articles.json (files go in assets/news/)
 window.TEAM_COLORS = {"Chiefs":"#E31837","Rams":"#1E5BD8","Ravens":"#6A4FC9","Lions":"#3AA0E0","49ers":"#C8102E","Panthers":"#0085CA","Raiders":"#A5ACAF","Eagles":"#1A8C80","Browns":"#FF5A1F","Cowboys":"#7C93B5","Patriots":"#2D57A8","Bills":"#1F57D6","Titans":"#4B92DB","Bengals":"#FB4F14","Steelers":"#FFB612","Commanders":"#9E2B3E","Falcons":"#D2203A","Vikings":"#8A5CD6"};

@@ -317,3 +317,52 @@ footer .admin{margin-left:auto;color:#151515;font-size:12px}
 .tsg .ceil h3{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tsg .ceil p{color:#fff;font-weight:500}
 @media(max-width:900px){.tsg{grid-template-columns:1fr}.tsg>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* seasons */
+#seasonSel{background:#0b0a08;color:var(--gold2);border:1px solid var(--line2);font:800 12px var(--H);letter-spacing:2.5px;text-transform:uppercase;padding:3px 26px 3px 10px;appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#seasonSel:focus{outline:1px solid var(--gold)}
+.ticker[hidden]{display:none}
+nav a[hidden]{display:none}
+.archbar{border:1px solid var(--line2);border-left:3px solid var(--gold);background:#0c0b08;color:var(--mut);padding:10px 14px;margin-bottom:22px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.archbar b{color:var(--gold2)}.archbar a{color:var(--gold);font:800 12px var(--H);letter-spacing:2px;text-transform:uppercase}
+.logo.mono{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1f1b12,#0d0c09);border:1px solid var(--line2);color:var(--gold2);font:900 12px var(--H);letter-spacing:1.5px}
+.logo.mono.lg{font-size:20px;letter-spacing:2px}
+.bcol.hasnext .bgame::after{content:"";position:absolute;right:-23px;top:50%;width:22px;height:1px;background:var(--line2)}
+.bcol.c0 .bgame::after,.bcol.c1 .bgame::after{display:none}
+.bcol.hasnext .bgame::after{display:block}
+.bnote{font-size:12px;color:var(--dim);font-style:italic;padding:2px 4px}
+@media(max-width:1000px){.bracket{grid-template-columns:1fr 1fr!important}.bcol.hasnext .bgame::after{display:none}}
+@media(max-width:640px){.bracket{grid-template-columns:1fr!important}}
+.champhero{display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--line2);border-top:2px solid var(--gold);background:radial-gradient(circle at 80% 40%,rgba(212,166,63,.2),transparent 55%),linear-gradient(135deg,#14110b,#050505 65%);margin-bottom:10px;overflow:hidden}
+.chl{padding:44px 44px}
+.chn{font:900 clamp(56px,9vw,110px)/.85 var(--H);text-transform:uppercase;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:14px 0 10px}
+.chu{color:var(--mut);font-size:16px}.chu b{color:#fff}
+.chf{margin-top:10px;font:800 18px var(--H);letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}.chf b{color:var(--gold2)}
+.chr{color:#d6d1c6;font-size:16px;line-height:1.6;margin-top:16px;max-width:560px}
+.champhero .fbtn{display:inline-block;margin-top:22px}
+.chlogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative}
+.chlogo img{width:150px;height:170px;filter:drop-shadow(0 0 24px rgba(212,166,63,.5))}
+.chlogo .logo.lg{width:200px;height:84px;font-size:34px}
+@media(max-width:800px){.champhero{grid-template-columns:1fr}.chl{padding:28px 20px}.chlogo{padding:0 0 26px}.chlogo img{width:90px;height:100px}}
+/* history */
+.champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.champcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:24px 18px;border:1px solid var(--line2);border-top:2px solid var(--gold);background:radial-gradient(circle at 50% 30%,rgba(212,166,63,.14),transparent 65%),#0a0907;transition:border-color .15s}
+.champcard:hover{border-color:var(--gold3)}
+.champcard .eyebrow::before{display:none}
+.champcard .cn{font:900 34px/1 var(--H);text-transform:uppercase;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.champcard .cu{font:700 13px var(--H);letter-spacing:2px;text-transform:uppercase;color:#fff}
+.champcard .cf{font-size:13px;color:var(--mut)}
+.champcard .cc{width:56px;height:64px;opacity:.6}
+.champcard.live .cn{background:none;color:var(--mut)}
+.coach{color:#fff;font-weight:600}
+.gold-t{color:var(--gold2);letter-spacing:2px}
+.tbl td.small{font-size:12px;color:var(--mut);white-space:normal;min-width:260px}
+.h2h{padding:0 0 6px}
+.h2hsel{display:flex;gap:14px;align-items:center;justify-content:center;padding:22px 16px 6px;flex-wrap:wrap}
+.h2hsel select{background:#0b0a08;color:#fff;border:1px solid var(--line2);font:800 18px var(--H);letter-spacing:1px;padding:8px 12px;min-width:200px}
+.h2hsel .vs{font:900 16px var(--H);letter-spacing:3px;color:var(--gold)}
+.h2hrec{display:flex;justify-content:center;align-items:center;gap:30px;padding:10px 0 20px}
+.h2hrec>div{text-align:center}.h2hrec b{display:block;font:900 64px/1 var(--H);background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2hrec span{font:800 13px var(--H);letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.h2hrec .dash{font:900 40px var(--H);color:var(--dim)}

@@ -1,9 +1,14 @@
 /* Gridiron Madden League site. Reads the league Google Sheet live; falls back to data/fallback.json. */
 (function () {
-  const C = window.LEAGUE, COL = window.TEAM_COLORS || {};
+  const L = window.LEAGUE, SEASONS = window.SEASONS || [], COL = window.TEAM_COLORS || {};
+  const CURRENT = SEASONS[0] ? SEASONS[0].id : 's1';
+  let C = {}, SEASON = CURRENT, ARCH = null, STAND = null;
+  const LOGOS = new Set(['49ers','Bengals','Bills','Browns','Chiefs','Commanders','Cowboys','Eagles','Falcons','Lions','Panthers','Patriots','Raiders','Rams','Ravens','Steelers','Titans','Vikings']);
+  const sheetIdOf = s => { const m = String(s || '').match(/\/d\/([a-zA-Z0-9_-]{20,})/); return m ? m[1] : String(s || '').trim(); };
   const $app = document.getElementById('app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const logo = (t, lg) => `<img class="logo${lg ? ' lg' : ''}" src="assets/logos/${encodeURIComponent(t)}.png" alt="" onerror="this.style.visibility='hidden'">`;
+  const logo = (t, lg) => LOGOS.has(t) ? `<img class="logo${lg ? ' lg' : ''}" src="assets/logos/${encodeURIComponent(t)}.png" alt="" onerror="this.style.visibility='hidden'">`
+    : `<span class="logo mono${lg ? ' lg' : ''}">${esc(String(t || '?').replace(/^\d+/, m => m).slice(0, 3).toUpperCase())}</span>`;
   const col = t => COL[t] || '#61708c';
   let SUM = null, G = [], USER = {}, TEAMS = [], SOURCE = 'live', ARTICLES = [], OW = {}, PO = null;
 
@@ -22,12 +27,14 @@
     return rows;
   }
   const num = v => { const s = String(v ?? '').trim(); return s === '' || isNaN(+s) ? null : +s; };
-  function addRow(wk, a, ua, sa, b, ub, sb, type) {
+  function addRow(wk, a, ua, sa, b, ub, sb, type, winner) {
     a = String(a || '').trim(); b = String(b || '').trim();
     if (!a || !b || /^team/i.test(a)) return;
     sa = num(sa); sb = num(sb);
     const final = sa !== null && sb !== null && !(sa === 0 && sb === 0 && !/forfeit/i.test(type || ''));
-    G.push({ wk, a, b, sa, sb, type: (type || 'Played').trim() || 'Played', final });
+    let win = String(winner || '').replace(/\s+wins?\b.*$/i, '').trim();
+    if (win !== a && win !== b) win = final ? (sa > sb ? a : sb > sa ? b : '') : '';
+    G.push({ wk, a, b, sa, sb, type: String(type || 'Played').trim() || 'Played', final, win });
     if (ua) USER[a] = String(ua).trim(); if (ub) USER[b] = String(ub).trim();
   }
   async function loadLive() {
@@ -35,7 +42,7 @@
     const tabs = await Promise.all(Array.from({ length: C.weeks }, (_, i) =>
       fetch(base + encodeURIComponent('Week ' + (i + 1)), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); })));
     if (tabs.some(t => /<html/i.test(t.slice(0, 200)))) throw new Error('sheet not shared');
-    tabs.forEach((t, i) => parseCSV(t).forEach(r => addRow(i + 1, r[0], r[1], r[3], r[4], r[5], r[7], r[9])));
+    tabs.forEach((t, i) => parseCSV(t).forEach(r => addRow(i + 1, r[0], r[1], r[3], r[4], r[5], r[7], r[9], r[8])));
     if (!G.length) throw new Error('empty');
     // Opponent win % (OW%) from the Summary tab: the sheet's standings tiebreaker
     try {
@@ -61,10 +68,20 @@
   }
   async function loadFallback() {
     G = []; USER = {};
-    const d = await fetch('data/fallback.json').then(r => r.json());
+    const d = await fetch(C.fallback || 'data/fallback.json').then(r => r.json());
     Object.entries(d.weeks).forEach(([w, gs]) => gs.forEach(g => addRow(+w, ...g)));
     OW = d.ow || {}; PO = d.playoffs || null;
     SOURCE = 'backup (' + d.asOf + ')';
+  }
+
+  async function loadArchive() {
+    const d = ARCH = await fetch(C.archive, { cache: 'no-store' }).then(r => r.json());
+    Object.entries(d.weeks || {}).forEach(([w, gs]) => gs.forEach(g => addRow(+w, ...g)));
+    OW = d.ow || {}; STAND = d.standings || null;
+    (STAND || []).forEach(x => { if (x.user) USER[x.team] = USER[x.team] || x.user; });
+    if (d.playoffs) PO = { seeds: d.seeds || [], reseed: false, ineligible: [], note: d.playoffs.note || '', champion: d.playoffs.champion || '',
+      rounds: d.playoffs.rounds.map(r => ({ name: r.name, note: r.note || '', games: r.games.map(g => [g.a, USER[g.a] || '', g.sa, g.b, USER[g.b] || '', g.sb, g.type || 'Played', g.matchup || '', g.winner || '']) })) };
+    SOURCE = 'archive';
   }
 
   /* ---------- math ---------- */
@@ -73,15 +90,16 @@
     TEAMS.forEach(t => T[t] = { t, w: 0, l: 0, pf: 0, pa: 0, gpPts: 0, pfP: 0, paP: 0, res: [] });
     G.filter(g => g.final && g.wk <= through).sort((x, y) => x.wk - y.wk).forEach(g => {
       [[g.a, g.sa, g.b, g.sb], [g.b, g.sb, g.a, g.sa]].forEach(([x, sx, y, sy]) => {
-        const d = T[x], win = sx > sy;
+        const d = T[x], win = g.win === x;
         d.w += win; d.l += !win; d.pf += sx; d.pa += sy;
         d.res.push({ wk: g.wk, r: win ? 'W' : 'L', opp: y, pf: sx, pa: sy, type: g.type });
         if (!/forfeit/i.test(g.type)) { d.gpPts++; d.pfP += sx; d.paP += sy; }
       });
     });
+    if (STAND && !G.length) STAND.forEach(x => { const d = T[x.team]; if (d) { d.w = x.w; d.l = x.l; d.net = x.net; d.noStats = true; } });
     const wp = t => T[t].w / Math.max(1, T[t].w + T[t].l);
     TEAMS.forEach(t => {
-      const d = T[t]; d.wp = wp(t); d.net = d.pf - d.pa;
+      const d = T[t]; d.wp = wp(t); if (!d.noStats) d.net = d.pf - d.pa;
       d.sos = d.res.length ? d.res.reduce((s, r) => s + wp(r.opp), 0) / d.res.length : .5;
       d.ppg = d.gpPts ? d.pfP / d.gpPts : 0; d.papg = d.gpPts ? d.paP / d.gpPts : 0;
       d.mov = d.gpPts ? (d.pfP - d.paP) / d.gpPts : 0;
@@ -98,7 +116,7 @@
   }
   const owOf = (T, t) => OW[t] !== undefined ? OW[t] : +(T[t].sos * 100).toFixed(1);
   // Standings: wins, then opponent win % (OW%, same as the league sheet), then net points
-  const standingsOrder = T => [...TEAMS].sort((a, b) => T[b].w - T[a].w || T[a].l - T[b].l || (owOf(T, b) - owOf(T, a)) || (T[b].net - T[a].net));
+  const standingsOrder = T => STAND ? STAND.map(x => x.team).filter(t => T[t]) : [...TEAMS].sort((a, b) => T[b].w - T[a].w || T[a].l - T[b].l || (owOf(T, b) - owOf(T, a)) || (T[b].net - T[a].net));
   function playoffStatus(T) {
     const elig = TEAMS.filter(t => !C.ineligible.includes(t)), N = C.playoffSpots;
     const left = t => Math.max(0, C.regularSeasonWeeks - (T[t].w + T[t].l));
@@ -128,7 +146,7 @@
   const teamLine = (t, rec) => `<a class=tm href="${tlink(t)}">${logo(t)}<div><div class=n>${esc(t)}${rec ? ` <span class=rec>${rec}</span>` : ''}</div><div class=u>${esc(USER[t] || '')}</div></div></a>`;
   function gameCard(g, Tbefore) {
     const row = (t, s, w) => `<div class="row ${g.final ? (w ? 'w' : 'l') : ''}">${teamLine(t, Tbefore ? recAt(Tbefore, t) : '')}<div class=sc>${g.final ? s : ''}</div></div>`;
-    return `<div class=game>${row(g.a, g.sa, g.sa > g.sb)}${row(g.b, g.sb, g.sb > g.sa)}
+    return `<div class=game>${row(g.a, g.sa, g.win === g.a)}${row(g.b, g.sb, g.win === g.b)}
       <div class=tag><span class=${g.final ? 'final' : ''}>${g.final ? 'Final' : 'Week ' + g.wk + ' · Upcoming'}</span>${typePill(g)}</div></div>`;
   }
   function weekPicker(base, cur) {
@@ -157,19 +175,25 @@
   function ticker() {
     const w = latestWeek(), gs = G.filter(g => g.wk === w && g.final);
     document.getElementById('ticker').innerHTML = gs.map(g => {
-      const aw = g.sa > g.sb;
+      const aw = g.win === g.a;
       return `<a class=tk href="#/scores/${w}"><div class=h>WK ${w} · Final${/sim/i.test(g.type) ? ' · Sim' : /forfeit/i.test(g.type) ? ' · FF' : ''}</div>
       <div class="r ${aw ? 'w' : 'l'}"><span>${esc(g.a)}</span><span>${g.sa}</span></div><div class="r ${aw ? 'l' : 'w'}"><span>${esc(g.b)}</span><span>${g.sb}</span></div></a>`;
     }).join('');
   }
   function standingsTable(T, compact) {
     const S = playoffStatus(T), o = standingsOrder(T);
+    if (o.length && T[o[0]].noStats) {
+      return `<div class="card gl tblwrap"><table class=tbl><thead><tr><th>#</th><th class=l>Team</th><th>W-L</th><th>Pct</th><th class=l>Finish</th></tr></thead><tbody>` +
+        o.map((t, i) => { const d = T[t], fin = (STAND.find(x => x.team === t) || {}).finish || '';
+          return `<tr class="${fin ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l>${teamLine(t)}</td><td class=big>${d.w}-${d.l}</td><td>${d.wp.toFixed(3).replace(/^0/, '')}</td><td class=l>${fin ? `<span class="pill ${/champion/i.test(fin) ? 'p-cl' : 'p-el'}">${esc(fin)}</span>` : ''}</td></tr>`; }).join('') + '</tbody></table></div>';
+    }
     const cols = compact ? 6 : 16;
     let h = `<div class="card gl tblwrap"><table class=tbl><thead><tr><th>#</th><th class=l>Team</th><th>W-L</th>${compact ? '' : '<th>Pct</th><th>PF</th><th>PA</th>'}<th>Net</th><th>OW%</th>${compact ? '' : '<th>PPG</th><th>Opp PPG</th><th>Off</th><th>Def</th><th>SOS</th>'}<th>Strk</th>${compact ? '' : '<th class=l>Last 5</th><th class=l>Status</th>'}</tr></thead><tbody>`;
     let elig = 0;
     o.forEach((t, i) => {
       const d = T[t], ok = !C.ineligible.includes(t); if (ok) elig++;
-      const st = seedOf(t) ? `<span class="pill p-cl">No. ${seedOf(t)} seed</span>` : S[t] === 'CLINCHED' ? '<span class="pill p-cl">Clinched</span>' : S[t] === 'ELIMINATED' ? '<span class="pill p-el">Eliminated</span>' : S[t] === 'INELIGIBLE' ? '<span class="pill p-el">Ineligible</span>' : '';
+      const fin = STAND && (STAND.find(x => x.team === t) || {}).finish;
+      const st = fin ? `<span class="pill ${/champion/i.test(fin) ? 'p-cl' : 'p-el'}">${esc(fin)}</span>` : seedOf(t) ? `<span class="pill p-cl">No. ${seedOf(t)} seed</span>` : S[t] === 'CLINCHED' ? '<span class="pill p-cl">Clinched</span>' : S[t] === 'ELIMINATED' ? '<span class="pill p-el">Eliminated</span>' : S[t] === 'INELIGIBLE' ? '<span class="pill p-el">Ineligible</span>' : '';
       h += `<tr class="${ok && elig <= C.playoffSpots ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l>${teamLine(t)}</td><td class=big>${d.w}-${d.l}</td>${compact ? '' : `<td>${d.wp.toFixed(3).replace(/^0/, '')}</td><td>${d.pf}</td><td>${d.pa}</td>`}<td class="${d.net > 0 ? 'pos' : d.net < 0 ? 'neg' : ''}">${sign(d.net)}</td><td>${owOf(T, t).toFixed(1)}</td>${compact ? '' : `<td>${f1(d.ppg)}</td><td>${f1(d.papg)}</td><td>${d.ppgRk}</td><td>${d.papgRk}</td><td>${d.sosRk}</td>`}<td>${d.streak}</td>${compact ? '' : `<td class=l><div class=form style="margin:0">${d.res.slice(-5).map(r => `<span class=${r.r} title="Wk ${r.wk} vs ${esc(r.opp)} ${r.pf}-${r.pa}">${r.r}</span>`).join('')}</div></td><td class=l>${st}</td>`}</tr>`;
       if (ok && elig === C.playoffSpots && i < o.length - 1) h += `<tr class=cutlbl><td colspan=${cols}>▲ Playoff line</td></tr>`;
     });
@@ -197,6 +221,7 @@
     return h;
   }
   function scores(w) {
+    if (ARCH && !G.length) return head(esc(C.season), 'Scoreboard', 'Game-by-game results weren\'t kept for this season. See the final standings and the playoff bracket.') ;
     w = w || latestWeek();
     const gs = G.filter(g => g.wk === w), Tb = table(w - 1);
     return head('Scoreboard', `Week ${w}`, w > C.regularSeasonWeeks ? 'Postseason' : `Regular season · ${gs.filter(g => g.final).length} of ${gs.length || 9} games final`) + weekPicker('scores', w) +
@@ -204,7 +229,7 @@
   }
   function standings() {
     const w = latestWeek(), T = table(w);
-    return head(esc(C.season), 'Standings', `Through week <b>${w}</b> · Top <b>${C.playoffSpots}</b> make the playoffs`) + standingsTable(T) +
+    return head(esc(C.season), 'Standings', ARCH ? `Final regular season · ${esc(C.game || '')}` : `Through week <b>${w}</b> · Top <b>${C.playoffSpots}</b> make the playoffs`) + standingsTable(T) +
       `<div class=note>Ties are broken by opponent win % (OW%, the average record of the teams you've played), then net points, the same as the league sheet. Forfeits count as 1-0 in records and net points but are left out of per-game averages and offense/defense ranks.</div>`;
   }
   function schedule(w) {
@@ -229,15 +254,16 @@
     if (!TEAMS.includes(t)) return head('Teams', 'Team not found');
     const w = latestWeek(), T = table(w), d = T[t], S = playoffStatus(T);
     let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)}</div><div class=n>${esc(t)}</div><div class=u>Coach <b>${esc(USER[t] || '')}</b> · ${ordinal(d.srank)} in the standings${S[t] ? ' · ' + S[t].toLowerCase() : ''}</div></div><div class=big>${d.w}-${d.l}</div></div>`;
-    const st = [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
-    const sm = SUM && SUM.teams && SUM.teams[t];
+    const fin = STAND && (STAND.find(x => x.team === t) || {}).finish;
+    const st = d.noStats ? [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Finish', fin || 'No playoffs']] : [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
+    const sm = SUM && (SUM.season || CURRENT) === SEASON && SUM.teams && SUM.teams[t];
     if (sm) h += `<div class="tsum card gl"><div class=tsh><div class=eyebrow>Team Report</div>${SUM.updated ? `<span>${esc(SUM.updated)}</span>` : ''}</div><div class=tsg>
       <div><h3>So Far</h3><p>${esc(sm.sofar)}</p></div><div><h3>The Road Ahead</h3><p>${esc(sm.ahead)}</p></div><div class=ceil><h3>Ceiling</h3><p>${esc(sm.ceiling)}</p></div></div></div>`;
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
     h += `<h2 class=sec>Schedule & Results</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th>Wk</th><th class=l>Opponent</th><th>Opp Record</th><th class=l>Result</th><th class=l>Type</th></tr></thead><tbody>`;
     G.filter(g => g.a === t || g.b === t).sort((x, y) => x.wk - y.wk).forEach(g => {
       const home = g.a === t, opp = home ? g.b : g.a, my = home ? g.sa : g.sb, th = home ? g.sb : g.sa;
-      const res = g.final ? `<span class=${my > th ? 'pos' : 'neg'}>${my > th ? 'W' : 'L'}</span> ${my}-${th}` : '<span class=eq>Upcoming</span>';
+      const res = g.final ? `<span class=${g.win === t ? 'pos' : 'neg'}>${g.win === t ? 'W' : 'L'}</span> ${/forfeit/i.test(g.type) && my === th ? '' : my + '-' + th}` : '<span class=eq>Upcoming</span>';
       h += `<tr><td>${g.wk}</td><td class=l>${teamLine(opp)}</td><td>${recAt(T, opp)}</td><td class="l big">${res}</td><td class=l>${g.final ? typePill(g) || '<span class=eq>Played</span>' : ''}</td></tr>`;
     });
     return h + '</tbody></table></div>';
@@ -255,58 +281,176 @@
   }
   function playoffs() {
     if (!PO) return head(esc(C.season), 'Playoffs', 'The playoff field will appear here once seeds are set.');
-    const R = PO.rounds.map(r => ({ name: r.name, games: r.games.map(poGame) }));
+    const R = PO.rounds.map(r => ({ name: r.name, note: r.note, games: r.games.map(poGame) }));
     const tbd = (n, m) => Array.from({ length: n }, (_, i) => ({ a: '', b: '', matchup: m[i] || '', final: false }));
-    const cols = [
+    let cols;
+    if (ARCH) cols = R;
+    else cols = [
       { name: 'Quarterfinals', games: R[0].games.length ? R[0].games : tbd(4, ['#1 vs #8', '#4 vs #5', '#2 vs #7', '#3 vs #6']) },
       { name: 'Semifinals', games: R[1].games.length ? R[1].games : tbd(2, PO.reseed ? ['Reseeded', 'Reseeded'] : ['1/8 vs 4/5', '2/7 vs 3/6']) },
       { name: 'Championship', games: R[2].games.length ? R[2].games : tbd(1, ['Title game']) }
     ];
     const champ = PO.champion;
-    let h = head(esc(C.season), 'Playoffs', `${PO.seeds.filter(Boolean).length} teams · single elimination${PO.reseed ? ' · reseeded after the quarterfinals' : ''}`);
-    h += `<div class=bracket>${cols.map((c, i) => `<div class="bcol c${i}"><div class=bh>${c.name}</div><div class=bgames>${c.games.map(bracketGame).join('')}</div></div>`).join('')}
+    const sub = ARCH ? (ARCH.playoffs.note || '') : `${PO.seeds.filter(Boolean).length} teams · single elimination${PO.reseed ? ' · reseeded after the quarterfinals' : ''}`;
+    let h = head(esc(C.season), 'Playoffs', esc(sub));
+    h += `<div class=bracket style="grid-template-columns:repeat(${cols.length},1fr) .8fr">${cols.map((c, i) => `<div class="bcol${i < cols.length - 1 ? ' hasnext' : ''}"><div class=bh>${esc(c.name)}</div><div class=bgames>${c.games.map(bracketGame).join('')}${c.note ? `<div class=bnote>${esc(c.note)}</div>` : ''}</div></div>`).join('')}
       <div class="bcol champ"><div class=bh>Champion</div><div class=bgames><div class="trophy ${champ ? 'won' : ''}">
-        <img src="assets/crest.svg" alt="">${champ ? `${logo(champ, true)}<div class=cn>${esc(champ)}</div><div class=cu>${esc(USER[champ] || '')}</div>` : `<div class=cn>TBD</div><div class=cu>Season 3 champion</div>`}</div></div></div></div>`;
+        <img src="assets/crest.svg" alt="">${champ ? `${logo(champ, true)}<div class=cn>${esc(champ)}</div><div class=cu>${esc(USER[champ] || '')}</div>` : `<div class=cn>TBD</div><div class=cu>${esc(C.season)} champion</div>`}</div></div></div></div>`;
     if (C.ineligible.length) h += `<div class=note>Not eligible for the playoffs: ${C.ineligible.map(esc).join(', ')}.</div>`;
     return h;
   }
   function playoffStrip() {
     if (!PO) return '';
     const R = PO.rounds.map(r => r.games.map(poGame));
-    const cur = R[2].length ? 2 : R[1].length ? 1 : 0, names = ['Quarterfinals', 'Semifinals', 'Championship'];
-    if (!R[cur].length) return '';
-    return `<h2 class=sec>Playoffs · ${names[cur]} <a href="#/playoffs">Full bracket ›</a></h2>${PO.champion ? `<div class=champbar>${logo(PO.champion, true)}<div><div class=eyebrow>${esc(C.season)} Champion</div><div class=cn>${esc(PO.champion)}</div></div></div>` : ''}<div class="bracket mini">${R[cur].map(bracketGame).join('')}</div>`;
+    let cur = R.length - 1; while (cur > 0 && !R[cur].length) cur--;
+    if (!R[cur] || !R[cur].length) return '';
+    return `<h2 class=sec>Playoffs · ${esc(PO.rounds[cur].name)} <a href="#/playoffs">Full bracket ›</a></h2>${PO.champion ? `<div class=champbar>${logo(PO.champion, true)}<div><div class=eyebrow>${esc(C.season)} Champion</div><div class=cn>${esc(PO.champion)}</div></div></div>` : ''}<div class="bracket mini">${R[cur].map(bracketGame).join('')}</div>`;
+  }
+  function archiveHome() {
+    const w = latestWeek(), T = table(w), champ = PO && PO.champion, finalG = PO && PO.rounds.length ? PO.rounds[PO.rounds.length - 1].games.map(poGame)[0] : null;
+    const runner = finalG ? (finalG.winner === finalG.a ? finalG.b : finalG.a) : '';
+    let h = '';
+    if (champ) h += `<section class=champhero><div class=chl><div class=eyebrow>${esc(C.season)} · ${esc(C.game || '')} · Champion</div>
+      <div class=chn>${esc(champ)}</div><div class=chu>Coach <b>${esc(USER[champ] || '')}</b> · ${recAt(T, champ)} regular season</div>
+      ${finalG && finalG.final ? `<div class=chf>Title game: <b>${esc(finalG.winner)} ${Math.max(finalG.sa, finalG.sb)}</b>, ${esc(runner)} ${Math.min(finalG.sa, finalG.sb)}</div>` : ''}
+      ${ARCH.recap ? `<p class=chr>${esc(ARCH.recap)}</p>` : ''}<a class=fbtn href="#/playoffs">See the bracket ›</a></div>
+      <div class=chlogo>${logo(champ, true)}<img src="assets/crest.svg" alt=""></div></section>`;
+    h += `<div class=grid2><div><h2 class=sec>Final Standings <a href="#/standings">Full table ›</a></h2>${standingsTable(T, true)}</div><div>${playoffStrip()}</div></div>`;
+    return h;
+  }
+
+  /* ---------- league history (all seasons) ---------- */
+  const canon = u => { const a = L.aliases || {}; let x = String(u || '').trim(); return a[x] || x; };
+  async function seasonData(s) {
+    if (CACHE[s.id]) return CACHE[s.id];
+    const save = snapshot();
+    await loadSeason(s.id, true);
+    const d = snapshot(); restore(save);
+    return d;
+  }
+  async function history() {
+    const all = [];
+    for (const s of SEASONS) { try { all.push({ s, d: await seasonData(s) }); } catch (e) { console.warn('history: could not load', s.id, e); } }
+    const coaches = {}, games = [];
+    const C0 = c => coaches[c] = coaches[c] || { c, seasons: [], w: 0, l: 0, pw: 0, pl: 0, titles: 0, finals: 0, apps: 0, best: 99, bestTxt: '', teams: [] };
+    const champs = [];
+    all.forEach(({ s, d }) => {
+      const userOf = t => canon(d.USER[t] || '');
+      // regular season records (from games when we have them, otherwise the recorded standings)
+      const rec = {};
+      if (d.G.length) d.G.filter(g => g.final).forEach(g => { [g.a, g.b].forEach(t => { rec[t] = rec[t] || [0, 0]; rec[t][g.win === t ? 0 : 1]++; });
+        games.push({ s, wk: 'Wk ' + g.wk, a: g.a, b: g.b, ua: userOf(g.a), ub: userOf(g.b), sa: g.sa, sb: g.sb, win: g.win, type: g.type }); });
+      else (d.STAND || []).forEach(x => rec[x.team] = [x.w, x.l]);
+      Object.entries(rec).forEach(([t, [w, l]]) => { const u = userOf(t); if (!u) return; const c = C0(u); c.w += w; c.l += l; c.seasons.push(s.name.replace('Season ', 'S')); c.teams.push(`${s.name.replace('Season ', 'S')} ${t}`); });
+      // playoffs
+      if (d.PO) {
+        const R = d.PO.rounds.map(r => ({ name: r.name, games: r.games.map(poGame) }));
+        const inPO = new Set();
+        (d.PO.seeds || []).forEach(t => t && inPO.add(t));
+        R.forEach((r, ri) => r.games.forEach(g => { [g.a, g.b].forEach(t => t && inPO.add(t));
+          if (g.final) { const ua = canon(d.USER[g.a]), ub = canon(d.USER[g.b]); if (ua) C0(ua)[g.winner === g.a ? 'pw' : 'pl']++; if (ub) C0(ub)[g.winner === g.b ? 'pw' : 'pl']++;
+            games.push({ s, wk: r.name, a: g.a, b: g.b, ua, ub, sa: g.sa, sb: g.sb, win: g.winner, type: 'Playoff' }); } }));
+        inPO.forEach(t => { const u = userOf(t); if (u) C0(u).apps++; });
+        const finalG = R.length ? R[R.length - 1].games[0] : null;
+        if (d.PO.champion) {
+          const u = userOf(d.PO.champion); if (u) C0(u).titles++;
+          const ru = finalG && finalG.final ? (finalG.winner === finalG.a ? finalG.b : finalG.a) : '';
+          if (ru && userOf(ru)) C0(userOf(ru)).finals++;
+          champs.push({ s, t: d.PO.champion, u, ru, ruu: ru ? userOf(ru) : '', g: finalG });
+        } else champs.push({ s, t: '', u: '', live: true });
+      }
+    });
+    Object.values(coaches).forEach(c => c.finals += c.titles);
+    const list = Object.values(coaches).sort((a, b) => b.titles - a.titles || b.finals - a.finals || (b.w + b.pw) / Math.max(1, b.w + b.l + b.pw + b.pl) - (a.w + a.pw) / Math.max(1, a.w + a.l + a.pw + a.pl));
+    let h = head('Since Season 1', 'League History', 'Champions, all-time coach records and head-to-head');
+    h += `<div class=champs>${champs.map(x => `<a class="champcard${x.live ? ' live' : ''}" href="#/${x.s.id}/playoffs"><div class=eyebrow>${esc(x.s.name)} · ${esc(x.s.game || '')}</div>
+      ${x.t ? `${logo(x.t, true)}<div class=cn>${esc(x.t)}</div><div class=cu>${esc(x.u)}</div>${x.g && x.g.final ? `<div class=cf>Beat ${esc(x.ru)} ${Math.max(x.g.sa, x.g.sb)}-${Math.min(x.g.sa, x.g.sb)}</div>` : ''}`
+      : `<img class=cc src="assets/crest.svg" alt=""><div class=cn>In progress</div><div class=cu>Playoffs underway</div>`}</a>`).join('')}</div>`;
+    h += `<h2 class=sec>All-Time Coaches</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th>#</th><th class=l>Coach</th><th>Seasons</th><th>Reg. W-L</th><th>Pct</th><th>Playoff W-L</th><th>Playoffs</th><th>Finals</th><th>Titles</th><th class=l>Teams</th></tr></thead><tbody>
+      ${list.map((c, i) => `<tr class="${c.titles ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l><b class=coach>${esc(c.c)}</b></td><td>${c.seasons.length}</td><td class=big>${c.w}-${c.l}</td><td>${(c.w / Math.max(1, c.w + c.l)).toFixed(3).replace(/^0/, '')}</td><td>${c.pw}-${c.pl}</td><td>${c.apps}</td><td>${c.finals}</td><td class=big>${c.titles ? '<span class=gold-t>' + '★'.repeat(c.titles) + '</span>' : '–'}</td><td class="l small">${esc(c.teams.join(' · '))}</td></tr>`).join('')}
+      </tbody></table></div><div class=note>Regular-season records come from the game results where they exist and from the recorded final standings for Season 1. Coaches are matched by gamertag; nicknames and renamed gamertags can be linked in config.js under aliases.</div>`;
+    const names = list.map(c => c.c).sort((a, b) => a.localeCompare(b));
+    const [qa, qb] = parseHash().rest;
+    const A = qa || names[0], B = qb || names[1];
+    const opt = sel => names.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    const hh = games.filter(g => (g.ua === A && g.ub === B) || (g.ua === B && g.ub === A));
+    const aw = hh.filter(g => (g.win === g.a ? g.ua : g.ub) === A).length;
+    h += `<h2 class=sec>Head-to-Head</h2><div class="card gl h2h"><div class=h2hsel><select id=h2a>${opt(A)}</select><span class=vs>VS</span><select id=h2b>${opt(B)}</select></div>
+      <div class=h2hrec><div><b>${aw}</b><span>${esc(A)}</span></div><div class=dash>–</div><div><b>${hh.length - aw}</b><span>${esc(B)}</span></div></div>
+      ${hh.length ? `<table class=tbl><thead><tr><th class=l>Season</th><th class=l>Game</th><th class=l>Matchup</th><th>Score</th><th class=l>Winner</th></tr></thead><tbody>${hh.map(g => `<tr><td class=l>${esc(g.s.name)}</td><td class=l>${esc(g.wk)}</td><td class=l>${esc(g.a)} (${esc(g.ua)}) vs ${esc(g.b)} (${esc(g.ub)})</td><td>${/forfeit/i.test(g.type) && g.sa === g.sb ? 'Forfeit' : g.sa + '-' + g.sb}</td><td class=l><b class=coach>${esc(g.win === g.a ? g.ua : g.ub)}</b></td></tr>`).join('')}</tbody></table>`
+      : `<div class=loading>No recorded games between these two coaches. (Season 1 game results weren't kept.)</div>`}</div>`;
+    setTimeout(() => ['h2a', 'h2b'].forEach(id => { const el = document.getElementById(id); if (el) el.onchange = () => { location.hash = `#/${CURRENT}/history/${encodeURIComponent(document.getElementById('h2a').value)}/${encodeURIComponent(document.getElementById('h2b').value)}`; }; }), 0);
+    return h;
+  }
+
+  /* ---------- seasons ---------- */
+  const CACHE = {};
+  const snapshot = () => ({ C, ARCH, STAND, G, USER, TEAMS, SOURCE, OW, PO, ARTICLES, SEASON });
+  const restore = x => ({ C, ARCH, STAND, G, USER, TEAMS, SOURCE, OW, PO, ARTICLES, SEASON } = x);
+  let ALL_ARTICLES = null;
+  async function loadSeason(id, quiet) {
+    if (CACHE[id]) { restore(CACHE[id]); return; }
+    const s = SEASONS.find(x => x.id === id) || SEASONS[0];
+    SEASON = s.id; C = Object.assign({ ineligible: [], weeks: 10, regularSeasonWeeks: 10, playoffSpots: 8 }, L, s, { season: s.name });
+    C.ineligible = [...(s.ineligible || [])];
+    G = []; USER = {}; TEAMS = []; OW = {}; PO = null; ARCH = null; STAND = null; SOURCE = 'live';
+    if (s.archive) { await loadArchive(); if (ARCH.seeds) C.playoffSpots = ARCH.seeds.length; else C.playoffSpots = 0; }
+    else { C.sheetId = sheetIdOf(s.sheet || s.sheetId); try { await loadLive(); } catch (e) { console.warn('Live sheet unavailable, using backup', e); G = []; USER = {}; OW = {}; PO = null; if (C.fallback) await loadFallback(); } }
+    TEAMS = [...new Set([...G.flatMap(g => [g.a, g.b]), ...(STAND || []).map(x => x.team)])].sort();
+    if (PO) { C.ineligible = [...new Set([...(C.ineligible || []), ...PO.ineligible.filter(t => TEAMS.includes(t))])];
+      PO.rounds.forEach(r => r.games.forEach(g => { if (g[1]) USER[String(g[0]).trim()] = USER[String(g[0]).trim()] || String(g[1]).trim(); if (g[4]) USER[String(g[3]).trim()] = USER[String(g[3]).trim()] || String(g[4]).trim(); })); }
+    if (!ALL_ARTICLES) {
+      try {
+        const list = await fetch('data/articles.json', { cache: 'no-store' }).then(r => r.json());
+        ALL_ARTICLES = (await Promise.all(list.map(async a => {
+          const text = await fetch(a.file, { cache: 'no-store' }).then(r => r.text());
+          const title = (text.match(/^# (.+)$/m) || [, 'Week ' + a.week])[1].replace(/^Week \d+:\s*/, '');
+          const blurb = (text.split('\n').find(l => l.trim() && !/^[#*!-]/.test(l.trim())) || '').slice(0, 220);
+          return { season: CURRENT, ...a, text, title, blurb: blurb.length >= 220 ? blurb + '…' : blurb };
+        }))).sort((a, b) => b.week - a.week);
+      } catch (e) { ALL_ARTICLES = []; }
+    }
+    ARTICLES = ALL_ARTICLES.filter(a => a.season === SEASON);
+    CACHE[SEASON] = snapshot();
   }
 
   /* ---------- router ---------- */
+  function parseHash() {
+    let segs = (location.hash || '#/').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+    let sid = CURRENT;
+    if (SEASONS.some(s => s.id === segs[0])) sid = segs.shift();
+    return { sid, page: segs[0] || '', arg: segs[1], rest: segs.slice(1) };
+  }
+  const withSeason = href => SEASON === CURRENT || !/^#\//.test(href) || SEASONS.some(s => href.startsWith('#/' + s.id + '/') || href === '#/' + s.id) ? href : '#/' + SEASON + href.slice(1);
   async function route() {
-    const [, page = '', arg] = (location.hash || '#/').split('/').map(decodeURIComponent);
-    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href').split('/')[1] === page));
-    const views = { '': home, scores: () => scores(+arg), standings, power: standings, schedule: () => schedule(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg) };
-    const warn = SOURCE === 'live' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
-    $app.innerHTML = warn + await (views[page] || home)();
+    const { sid, page, arg } = parseHash();
+    if (sid !== SEASON || !CACHE[sid]) { $app.innerHTML = '<div class=loading><span class=spin></span>Loading ' + esc((SEASONS.find(s => s.id === sid) || {}).name || '') + '</div>'; await loadSeason(sid); }
+    else restore(CACHE[sid]);
+    chrome();
+    document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page); a.href = withSeason('#/' + p); a.hidden = p === 'schedule' && !!ARCH; });
+    const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => schedule(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history };
+    const warn = SOURCE === 'live' || SOURCE === 'archive' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
+    const arch = ARCH ? `<div class=archbar><span>You're viewing the <b>${esc(C.season)}</b> archive (${esc(C.game || '')}).</span> <a href="#/${CURRENT}/">Back to ${esc(SEASONS[0].name)} ›</a></div>` : '';
+    $app.innerHTML = arch + warn + await (views[page] || views[''])();
+    $app.querySelectorAll('a[href^="#/"]').forEach(a => a.setAttribute('href', withSeason(a.getAttribute('href'))));
     window.scrollTo(0, 0);
+  }
+  function chrome() {
+    const sel = document.getElementById('seasonSel');
+    if (sel && !sel.options.length) {
+      SEASONS.forEach(s => sel.add(new Option(`${s.name}${s.archive ? '' : ' · ' + (s.game || '')}`, s.id)));
+      sel.onchange = () => { const { page, arg } = parseHash(); location.hash = '#/' + sel.value + '/' + (page === 'team' || page === 'news' ? '' : page) + (arg && page !== 'team' && page !== 'news' ? '/' + arg : ''); };
+    }
+    if (sel) sel.value = SEASON;
+    const st = document.getElementById('status');
+    st.textContent = SOURCE === 'live' ? 'Live' : SOURCE === 'archive' ? 'Archive' : 'Backup data'; st.classList.toggle('live', SOURCE === 'live');
+    document.querySelector('.brand').setAttribute('href', withSeason('#/'));
+    const tk = document.getElementById('ticker'); if (G.length) { ticker(); tk.hidden = false; tk.querySelectorAll('a').forEach(a => a.setAttribute('href', withSeason(a.getAttribute('href')))); } else { tk.innerHTML = ''; tk.hidden = true; }
   }
 
   async function init() {
-    document.getElementById('season').textContent = C.season;
-    try { await loadLive(); } catch (e) { console.warn('Live sheet unavailable, using backup', e); await loadFallback(); }
-    TEAMS = [...new Set(G.flatMap(g => [g.a, g.b]))].sort();
-    if (PO) { C.ineligible = [...new Set([...(C.ineligible || []), ...PO.ineligible.filter(t => TEAMS.includes(t))])];
-      PO.rounds.forEach(r => r.games.forEach(g => { if (g[1]) USER[String(g[0]).trim()] = USER[String(g[0]).trim()] || String(g[1]).trim(); if (g[4]) USER[String(g[3]).trim()] = USER[String(g[3]).trim()] || String(g[4]).trim(); })); }
     try { SUM = await fetch('data/team-summaries.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { SUM = null; }
-    try {
-      const list = await fetch('data/articles.json', { cache: 'no-store' }).then(r => r.json());
-      ARTICLES = (await Promise.all(list.map(async a => {
-        const text = await fetch(a.file, { cache: 'no-store' }).then(r => r.text());
-        const title = (text.match(/^# (.+)$/m) || [, 'Week ' + a.week])[1].replace(/^Week \d+:\s*/, '');
-        const blurb = (text.split('\n').find(l => l.trim() && !/^[#*!-]/.test(l.trim())) || '').slice(0, 220);
-        return { ...a, text, title, blurb: blurb.length >= 220 ? blurb + '…' : blurb };
-      }))).sort((a, b) => b.week - a.week);
-    } catch (e) { ARTICLES = []; }
-    const st = document.getElementById('status'); st.textContent = SOURCE === 'live' ? 'Live' : 'Backup data'; st.classList.toggle('live', SOURCE === 'live');
-    if (C.adminUrl) { const a = document.getElementById('admin'); a.href = C.adminUrl; a.hidden = false; }
-    ticker();
+    if (L.adminUrl) { const a = document.getElementById('admin'); a.href = L.adminUrl; a.hidden = false; }
     window.addEventListener('hashchange', route);
     route();
   }
