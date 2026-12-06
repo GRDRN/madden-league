@@ -280,8 +280,6 @@
     h += `<div class=bracket>${cols.map((c, i) => `<div class="bcol c${i}"><div class=bh>${c.name}</div><div class=bgames>${c.games.map(bracketGame).join('')}</div></div>`).join('')}
       <div class="bcol champ"><div class=bh>Champion</div><div class=bgames><div class="trophy ${champ ? 'won' : ''}">
         <img src="assets/crest.svg" alt="">${champ ? `${logo(champ, true)}<div class=cn>${esc(champ)}</div><div class=cu>${esc(USER[champ] || '')}</div>` : `<div class=cn>TBD</div><div class=cu>Season 3 champion</div>`}</div></div></div></div>`;
-    const T = table(latestWeek());
-    h += `<h2 class=sec>Playoff Seeds</h2><div class=seeds>${PO.seeds.map((t, i) => t ? `<a class=seed href="${tlink(t)}"><span class=n>${i + 1}</span>${logo(t, true)}<div><div class=t>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div></div></a>` : '').join('')}</div>`;
     if (C.ineligible.length) h += `<div class=note>Not eligible for the playoffs: ${C.ineligible.map(esc).join(', ')}.</div>`;
     return h;
   }
