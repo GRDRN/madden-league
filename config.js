@@ -28,4 +28,4 @@ window.SEASONS = [
 ];
 
 // Article images: set "image" for each article in data/articles.json (files go in assets/news/)
-window.TEAM_COLORS = {"Chiefs":"#E31837","Rams":"#1E5BD8","Ravens":"#6A4FC9","Lions":"#3AA0E0","49ers":"#C8102E","Panthers":"#0085CA","Raiders":"#A5ACAF","Eagles":"#1A8C80","Browns":"#FF5A1F","Cowboys":"#7C93B5","Patriots":"#2D57A8","Bills":"#1F57D6","Titans":"#4B92DB","Bengals":"#FB4F14","Steelers":"#FFB612","Commanders":"#9E2B3E","Falcons":"#D2203A","Vikings":"#8A5CD6"};
+window.TEAM_COLORS = {"Chiefs":"#E31837","Rams":"#1E5BD8","Ravens":"#6A4FC9","Lions":"#3AA0E0","49ers":"#C8102E","Panthers":"#0085CA","Raiders":"#A5ACAF","Eagles":"#1A8C80","Browns":"#FF5A1F","Cowboys":"#7C93B5","Patriots":"#2D57A8","Bills":"#1F57D6","Titans":"#4B92DB","Bengals":"#FB4F14","Steelers":"#FFB612","Commanders":"#9E2B3E","Falcons":"#D2203A","Vikings":"#8A5CD6","Bears":"#E06A1E","Broncos":"#FB4F14","Buccaneers":"#D50A0A","Dolphins":"#00A3AD","Giants":"#1E3FA0","Jaguars":"#00818C","Jets":"#1E8A5A","Packers":"#FFB612","Saints":"#D3BC8D","Seahawks":"#69BE28","Texans":"#C8283F"};

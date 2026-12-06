@@ -3,7 +3,7 @@
   const L = window.LEAGUE, SEASONS = window.SEASONS || [], COL = window.TEAM_COLORS || {};
   const CURRENT = SEASONS[0] ? SEASONS[0].id : 's1';
   let C = {}, SEASON = CURRENT, ARCH = null, STAND = null;
-  const LOGOS = new Set(['49ers','Bengals','Bills','Browns','Chiefs','Commanders','Cowboys','Eagles','Falcons','Lions','Panthers','Patriots','Raiders','Rams','Ravens','Steelers','Titans','Vikings']);
+  const LOGOS = new Set(['49ers','Bears','Bengals','Bills','Broncos','Browns','Buccaneers','Chiefs','Commanders','Cowboys','Dolphins','Eagles','Falcons','Giants','Jaguars','Jets','Lions','Packers','Panthers','Patriots','Raiders','Rams','Ravens','Saints','Seahawks','Steelers','Texans','Titans','Vikings']);
   const sheetIdOf = s => { const m = String(s || '').match(/\/d\/([a-zA-Z0-9_-]{20,})/); return m ? m[1] : String(s || '').trim(); };
   const $app = document.getElementById('app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -230,7 +230,7 @@
   function standings() {
     const w = latestWeek(), T = table(w);
     return head(esc(C.season), 'Standings', ARCH ? `Final regular season · ${esc(C.game || '')}` : `Through week <b>${w}</b> · Top <b>${C.playoffSpots}</b> make the playoffs`) + standingsTable(T) +
-      `<div class=note>Ties are broken by opponent win % (OW%, the average record of the teams you've played), then net points, the same as the league sheet. Forfeits count as 1-0 in records and net points but are left out of per-game averages and offense/defense ranks.</div>`;
+      `<div class=note>Ties are broken by opponent win % (OW%, the average record of the teams you've played), then net points, the same as the league sheet. Forfeits count as a win or loss in the record but are left out of per-game averages and offense/defense ranks.${ARCH ? '' : ' This season scores them 1-0, so they add 1 to net points.'}</div>`;
   }
   function schedule(w) {
     const nw = nextWeek(); w = w || nw || latestWeek();
@@ -253,13 +253,20 @@
   function team(t) {
     if (!TEAMS.includes(t)) return head('Teams', 'Team not found');
     const w = latestWeek(), T = table(w), d = T[t], S = playoffStatus(T);
-    let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)}</div><div class=n>${esc(t)}</div><div class=u>Coach <b>${clink(USER[t] || '')}</b> · ${ordinal(d.srank)} in the standings${S[t] ? ' · ' + S[t].toLowerCase() : ''}</div></div><div class=big>${d.w}-${d.l}</div></div>`;
+    const fin0 = STAND && (STAND.find(x => x.team === t) || {}).finish;
+    let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)}</div><div class=n>${esc(t)}</div><div class=u>Coach <b>${clink(USER[t] || '')}</b> · ${ordinal(d.srank)} in the standings${ARCH ? (fin0 ? ' · ' + esc(fin0.toLowerCase()) : ' · missed the playoffs') : S[t] ? ' · ' + S[t].toLowerCase() : ''}</div></div><div class=big>${d.w}-${d.l}</div></div>`;
     const fin = STAND && (STAND.find(x => x.team === t) || {}).finish;
-    const st = d.noStats ? [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Finish', fin || 'No playoffs']] : [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
+    const st = d.noStats ? [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Finish', fin || 'Missed playoffs']] : [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
     const sm = SUM && (SUM.season || CURRENT) === SEASON && SUM.teams && SUM.teams[t];
     if (sm) h += `<div class="tsum card gl"><div class=tsh><div class=eyebrow>Team Report</div>${SUM.updated ? `<span>${esc(SUM.updated)}</span>` : ''}</div><div class=tsg>
       <div><h3>So Far</h3><p>${esc(sm.sofar)}</p></div><div><h3>The Road Ahead</h3><p>${esc(sm.ahead)}</p></div><div class=ceil><h3>Ceiling</h3><p>${esc(sm.ceiling)}</p></div></div></div>`;
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
+    if (PO) {
+      const pg = PO.rounds.flatMap(r => r.games.map(poGame).filter(g => g.final && (g.a === t || g.b === t)).map(g => ({ r: r.name, g })));
+      if (pg.length) h += `<h2 class=sec>Playoff Results</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th class=l>Round</th><th class=l>Opponent</th><th class=l>Result</th></tr></thead><tbody>${pg.map(({ r, g }) => { const home = g.a === t, opp = home ? g.b : g.a, my = home ? g.sa : g.sb, th = home ? g.sb : g.sa;
+        return `<tr><td class=l>${esc(r)}</td><td class=l>${teamLine(opp)}</td><td class="l big"><span class=${g.winner === t ? 'pos' : 'neg'}>${g.winner === t ? 'W' : 'L'}</span> ${my}-${th}</td></tr>`; }).join('')}</tbody></table></div>`;
+    }
+    if (!G.some(g => g.a === t || g.b === t)) return h + (ARCH ? `<div class=note>Game-by-game regular season results weren't kept for ${esc(C.season)}.</div>` : '');
     h += `<h2 class=sec>Schedule & Results</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th>Wk</th><th class=l>Opponent</th><th>Opp Record</th><th class=l>Result</th><th class=l>Type</th></tr></thead><tbody>`;
     G.filter(g => g.a === t || g.b === t).sort((x, y) => x.wk - y.wk).forEach(g => {
       const home = g.a === t, opp = home ? g.b : g.a, my = home ? g.sa : g.sb, th = home ? g.sb : g.sa;
@@ -277,7 +284,7 @@
   function bracketGame(g) {
     const row = (t, s) => { const sd = seedOf(t), win = g.final && g.winner === t, lose = g.final && g.winner && g.winner !== t;
       return `<a class="brow ${win ? 'w' : ''} ${lose ? 'l' : ''}" href="${t ? tlink(t) : '#/playoffs'}"><span class=sd>${sd || ''}</span>${t ? logo(t) : '<span class="logo ph"></span>'}<span class=bn><b>${esc(t || 'TBD')}</b><small>${esc(USER[t] || '')}</small></span><span class=bs>${g.final ? s : ''}</span></a>`; };
-    return `<div class=bgame><div class=bm>${esc(g.matchup || '')}${g.final ? ' · Final' : ''} ${g.final ? typePill(g) : ''}</div>${row(g.a, g.sa)}${row(g.b, g.sb)}</div>`;
+    return `<div class=bgame><div class=bm>${[esc(g.matchup || ''), g.final ? 'Final' : ''].filter(Boolean).join(' · ')} ${g.final ? typePill(g) : ''}</div>${row(g.a, g.sa)}${row(g.b, g.sb)}</div>`;
   }
   function playoffs() {
     if (!PO) return head(esc(C.season), 'Playoffs', 'The playoff field will appear here once seeds are set.');
@@ -528,6 +535,7 @@
       } catch (e) { ALL_ARTICLES = []; }
     }
     ARTICLES = ALL_ARTICLES.filter(a => a.season === SEASON);
+    Object.keys(USER).forEach(k => USER[k] = canon(USER[k]));
     CACHE[SEASON] = snapshot();
   }
 
@@ -544,7 +552,7 @@
     if (sid !== SEASON || !CACHE[sid]) { $app.innerHTML = '<div class=loading><span class=spin></span>Loading ' + esc((SEASONS.find(s => s.id === sid) || {}).name || '') + '</div>'; await loadSeason(sid); }
     else restore(CACHE[sid]);
     chrome();
-    document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page); a.href = withSeason('#/' + p); a.hidden = p === 'schedule' && !!ARCH; });
+    document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page); a.href = withSeason('#/' + p); a.hidden = (p === 'schedule' && !!ARCH) || (p === 'news' && !ARTICLES.length && SEASON !== CURRENT); });
     const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => schedule(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history, coaches: coachesPage, coach: () => coachPage(arg) };
     const warn = SOURCE === 'live' || SOURCE === 'archive' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
     const arch = ARCH ? `<div class=archbar><span>You're viewing the <b>${esc(C.season)}</b> archive (${esc(C.game || '')}).</span> <a href="#/${CURRENT}/">Back to ${esc(SEASONS[0].name)} ›</a></div>` : '';
