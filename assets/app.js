@@ -177,7 +177,23 @@
 
   /* ---------- pages ---------- */
   function ticker() {
-    const w = latestWeek(), gs = G.filter(g => g.wk === w && g.final);
+    const w = latestWeek();
+    if (PO && w >= C.regularSeasonWeeks && PO.rounds.length) {
+      const R = PO.rounds.map(r => ({ name: r.name, games: r.games.map(poGame).filter(g => g.a && g.b) }));
+      let i = R.findIndex(r => r.games.some(g => !g.final)); if (i < 0) { i = R.length - 1; while (i > 0 && !R[i].games.length) i--; }
+      const r = R[i];
+      if (r && r.games.length) {
+        const ab = /quarter/i.test(r.name) ? 'QF' : /semi/i.test(r.name) ? 'SF' : /champ|final$/i.test(r.name) && !/conf/i.test(r.name) ? 'Title Game' : r.name;
+        const sd = t => { const n = seedOf(t); return n ? `<small class=ts>${n}</small>` : ''; };
+        document.getElementById('ticker').innerHTML = r.games.map(g => {
+          const aw = g.final && g.winner === g.a, bw = g.final && g.winner === g.b;
+          return `<a class=tk href="#/playoffs"><div class=h>${esc(ab)} · ${g.final ? 'Final' : 'Upcoming'}${g.final && /sim/i.test(g.type) ? ' · Sim' : ''}</div>
+          <div class="r ${g.final ? (aw ? 'w' : 'l') : 'w'}"><span>${sd(g.a)}${esc(g.a)}</span><span>${g.final ? g.sa : ''}</span></div><div class="r ${g.final ? (bw ? 'w' : 'l') : 'w'}"><span>${sd(g.b)}${esc(g.b)}</span><span>${g.final ? g.sb : ''}</span></div></a>`;
+        }).join('');
+        return;
+      }
+    }
+    const gs = G.filter(g => g.wk === w && g.final);
     document.getElementById('ticker').innerHTML = gs.map(g => {
       const aw = g.win === g.a;
       return `<a class=tk href="#/schedule/${w}"><div class=h>WK ${w} · Final${/sim/i.test(g.type) ? ' · Sim' : /forfeit/i.test(g.type) ? ' · FF' : ''}</div>

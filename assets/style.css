@@ -425,3 +425,4 @@ a.coach:hover{color:#fff;border-bottom-color:#fff}
 .prev .po{font-size:12.5px;color:var(--gold2);font-weight:600}
 .odds{margin:10px 0 18px;max-width:560px}.odds .tbl th{text-align:center}.odds .tbl td{text-align:center}.odds .tbl .l{text-align:left}
 @media(max-width:860px){.prevs{grid-template-columns:1fr}.prev{flex-direction:row}.prev .pimg{width:120px;height:auto;flex:none}}
+.tk .ts{display:inline-block;min-width:14px;margin-right:6px;color:var(--gold);font-size:11px}
