@@ -925,13 +925,13 @@
      [
       "Ravens",
       "FreeTisMs",
-      null,
+      35,
       "49ers",
       "Jr_mastertater",
-      null,
-      "",
+      25,
+      "Played",
       "#2 vs #8",
-      ""
+      "Ravens"
      ],
      [
       "Titans",
@@ -948,7 +948,19 @@
    },
    {
     "name": "Championship",
-    "games": []
+    "games": [
+     [
+      "Ravens",
+      "FreeTisMs",
+      "",
+      "Bills",
+      "Opie1514",
+      "",
+      "",
+      "#2 vs #4",
+      ""
+     ]
+    ]
    }
   ],
   "champion": ""

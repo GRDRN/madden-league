@@ -1,5 +1,37 @@
 [
   {
+    "id": "final-preview",
+    "week": 14,
+    "round": "Championship Preview",
+    "file": "articles/s3-final-hype.md",
+    "date": "2026-12-07",
+    "image": "assets/news/s3-final-hype.jpg",
+    "label": "Title Game",
+    "season": "s3",
+    "group": "final",
+    "teams": [
+      "Ravens",
+      "Bills"
+    ],
+    "odds": "Ravens 51% \u00b7 Bills 49%"
+  },
+  {
+    "id": "sfr-ravens-49ers",
+    "week": 13,
+    "round": "Semifinal Recap",
+    "file": "articles/s3-sfr-ravens-49ers.md",
+    "date": "2026-12-07",
+    "image": "assets/news/s3-sfr2.jpg",
+    "label": "Playoff Recap",
+    "season": "s3",
+    "group": "final",
+    "teams": [
+      "Ravens",
+      "49ers"
+    ],
+    "odds": "Final: Ravens 35, 49ers 25"
+  },
+  {
     "id": "s4-draft",
     "week": 14,
     "round": "Season 4 Draft",
