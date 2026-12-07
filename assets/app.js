@@ -567,7 +567,8 @@
     return { sid, page: segs[0] || '', arg: segs[1], rest: segs.slice(1) };
   }
   const withSeason = href => SEASON === CURRENT || !/^#\//.test(href) || SEASONS.some(s => href.startsWith('#/' + s.id + '/') || href === '#/' + s.id) ? href : '#/' + SEASON + href.slice(1);
-  async function route() {
+  let LAST_SYNC = null;
+  async function route(keepScroll) {
     const { sid, page, arg } = parseHash();
     if (sid !== SEASON || !CACHE[sid]) { $app.innerHTML = '<div class=loading><span class=spin></span>Loading ' + esc((SEASONS.find(s => s.id === sid) || {}).name || '') + '</div>'; await loadSeason(sid); }
     else restore(CACHE[sid]);
@@ -578,7 +579,7 @@
     const arch = ARCH ? `<div class=archbar><span>You're viewing the <b>${esc(C.season)}</b> archive (${esc(C.game || '')}).</span> <a href="#/${CURRENT}/">Back to ${esc(SEASONS[0].name)} ›</a></div>` : '';
     $app.innerHTML = arch + warn + await (views[page] || views[''])();
     $app.querySelectorAll('a[href^="#/"]').forEach(a => a.setAttribute('href', withSeason(a.getAttribute('href'))));
-    window.scrollTo(0, 0);
+    if (keepScroll !== true) window.scrollTo(0, 0);
   }
   function chrome() {
     const sel = document.getElementById('seasonSel');
@@ -588,7 +589,7 @@
     }
     if (sel) sel.value = SEASON;
     const st = document.getElementById('status');
-    st.textContent = SOURCE === 'live' ? 'Live' : SOURCE === 'archive' ? 'Archive' : 'Backup data'; st.classList.toggle('live', SOURCE === 'live');
+    st.textContent = SOURCE === 'live' ? 'Live' + (LAST_SYNC ? ' · updated ' + LAST_SYNC.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '') : SOURCE === 'archive' ? 'Archive' : 'Backup data'; st.classList.toggle('live', SOURCE === 'live');
     document.querySelector('.brand').setAttribute('href', withSeason('#/'));
     const tk = document.getElementById('ticker'); if (G.length) { ticker(); tk.hidden = false; tk.querySelectorAll('a').forEach(a => a.setAttribute('href', withSeason(a.getAttribute('href')))); } else { tk.innerHTML = ''; tk.hidden = true; }
   }
@@ -597,8 +598,28 @@
     try { BIOS = await fetch('data/coach-bios.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { BIOS = null; }
     try { SUM = await fetch('data/team-summaries.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { SUM = null; }
     if (L.adminUrl) { const a = document.getElementById('admin'); a.href = L.adminUrl; a.hidden = false; }
-    window.addEventListener('hashchange', route);
-    route();
+    window.addEventListener('hashchange', () => route());
+    await route();
+    if (CACHE[CURRENT] && CACHE[CURRENT].SOURCE === 'live') LAST_SYNC = new Date(), chrome();
+    // Live refresh: re-read the sheet every minute and redraw if any score changed
+    const sig = d => JSON.stringify([d.G, d.PO, d.USER, d.OW]);
+    let busy = false;
+    const refresh = async () => {
+      if (busy || document.hidden || !CACHE[CURRENT] || CACHE[CURRENT].SOURCE !== 'live') return;
+      busy = true;
+      try {
+        const old = CACHE[CURRENT], cur = snapshot();
+        delete CACHE[CURRENT];
+        await loadSeason(CURRENT, true);
+        const fresh = snapshot();
+        if (fresh.SOURCE !== 'live') { CACHE[CURRENT] = old; restore(cur); return; }
+        LAST_SYNC = new Date();
+        restore(cur);
+        if (sig(fresh) !== sig(old)) { CAREERS = null; await route(true); } else if (SEASON === CURRENT) chrome();
+      } catch (e) { console.warn('refresh failed', e); } finally { busy = false; }
+    };
+    setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   }
   init();
 })();
