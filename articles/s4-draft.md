@@ -1,33 +1,16 @@
-# The Season 4 Draft order is set, and bigkountry2040 is on the clock
+# The Season 4 Draft is here, and the worst record picks first
 
-**Season 4 · Draft Central · 18 coaches, 32 teams, one pick each**
+**Season 4 · Draft Central · 32 teams, one pick each**
 
 The playoffs aren't even over yet, and I'm already thinking about next season. Season 4 starts with a draft, and the rule is simple: **the worst regular season picks first.** The order is the reverse of the final Season 3 standings, before the playoffs. A playoff run doesn't move you up or down. The Bills are in the title game and still pick 15th. The Chiefs lost in the first round and still pick dead last, because 9-1 is 9-1.
 
-Eighteen coaches, thirty-two teams on the board. That means **fourteen teams go home unclaimed.** If you have a favorite, you'd better hope it's not on somebody else's list.
+Thirty-two teams on the board, and a lot fewer coaches than that. Every team nobody takes **sits out the season.** If you have a favorite, you'd better hope it's not on somebody else's list.
 
-## The order
+## The draft board
 
-| Pick | Coach | Season 3 | Record |
-|---|---|---|---|
-| 1 | bigkountry2040 | Commanders | 2-8 |
-| 2 | xdeedle84x | Browns | 2-8 |
-| 3 | UNCBBY | Panthers | 2-8 |
-| 4 | sunshine542454 | Eagles | 3-7 |
-| 5 | CrumbsterPlayz | Lions | 3-7 |
-| 6 | BillyBadBoy9010 | Cowboys | 3-7 |
-| 7 | xShefxBoyardeeX | Vikings | 4-6 |
-| 8 | MexicanFrog23 | Falcons | 5-5 |
-| 9 | Dj_Kibby | Bengals | 5-5 |
-| 10 | Jr_mastertater | 49ers | 5-5 |
-| 11 | Luuda21 | Patriots | 5-5 |
-| 12 | KnightTrain41 | Raiders | 5-5 |
-| 13 | THE_BlackMomba42 | Steelers | 6-4 |
-| 14 | Tk_2Shiesty | Rams | 7-3 |
-| 15 | Opie1514 | Bills | 7-3 |
-| 16 | xSHEFFx | Titans | 8-2 |
-| 17 | FreeTisMs | Ravens | 9-1 |
-| 18 | NWR_HellcatFin73 | Chiefs | 9-1 |
+This board is live. Every pick shows up here the moment it's made, with the team each coach had in Season 3 next to the team they take for Season 4.
+
+{{draft}}
 
 Ties are broken exactly the way the standings break them: wins first, then OW% (the win percentage of the teams you beat), then net points. That's why the Commanders, at 36.0% OW%, get the top pick out of the three 2-8 teams.
 
@@ -69,12 +52,12 @@ Ties are broken exactly the way the standings break them: wins first, then OW% (
 
 **16. xSHEFFx.** Number one in league history. A 94 rating. 25-3 in the regular season. And the 16th pick. By the time you're up, the obvious choices will be gone. We find out this year whether it's the team or the coach. My money is on the coach.
 
-**17. FreeTisMs.** The Ravens all three seasons and the best defense in the league this year, giving up 10.1 a game. Will you stick with Baltimore? Probably. That loyalty is about to get tested, because the 16 coaches ahead of you can take them first.
+**17. FreeTisMs.** The Ravens all three seasons and the best defense in the league this year, giving up 10.1 a game. Will you stick with Baltimore? Probably. That loyalty is about to get tested, because everybody ahead of you can take them first.
 
 **18. NWR_HellcatFin73.** Dolphins, Rams, Chiefs. 24-4 in the regular season over three seasons. And you pick dead last. That's what a 9-1 season gets you around here. Leftovers.
 
 ## Follow along
 
-The draft tracker is live on the league spreadsheet in the **S4 Draft** tab. It shows who's on the clock, every pick as it's made, and which of the 32 teams are still on the board. The board updates as picks come in, so you'll always know what's left.
+Keep this page open on draft night. The board above updates on its own as picks come in, so you'll always know who's on the clock and what's left.
 
-Eighteen picks. Fourteen teams left on the shelf. Choose wisely.
+One pick each. No do-overs. Choose wisely.

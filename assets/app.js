@@ -3,7 +3,7 @@
   const L = window.LEAGUE, SEASONS = window.SEASONS || [], COL = window.TEAM_COLORS || {};
   const CURRENT = SEASONS[0] ? SEASONS[0].id : 's1';
   let C = {}, SEASON = CURRENT, ARCH = null, STAND = null;
-  const LOGOS = new Set(['49ers','Bears','Bengals','Bills','Broncos','Browns','Buccaneers','Chiefs','Commanders','Cowboys','Dolphins','Eagles','Falcons','Giants','Jaguars','Jets','Lions','Packers','Panthers','Patriots','Raiders','Rams','Ravens','Saints','Seahawks','Steelers','Texans','Titans','Vikings']);
+  const LOGOS = new Set(['49ers','Bears','Bengals','Bills','Broncos','Browns','Buccaneers','Cardinals','Chargers','Colts','Chiefs','Commanders','Cowboys','Dolphins','Eagles','Falcons','Giants','Jaguars','Jets','Lions','Packers','Panthers','Patriots','Raiders','Rams','Ravens','Saints','Seahawks','Steelers','Texans','Titans','Vikings']);
   const sheetIdOf = s => { const m = String(s || '').match(/\/d\/([a-zA-Z0-9_-]{20,})/); return m ? m[1] : String(s || '').trim(); };
   const $app = document.getElementById('app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -258,10 +258,44 @@
   const akey = a => String(a.id || a.week);
   const aeyebrow = a => a.round ? esc(a.round) : 'Week ' + a.week;
   const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${akey(a)}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>${aeyebrow(a)} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>${/recap/i.test(a.round || a.label || '') || !a.round ? 'Read the recap' : 'Read the preview'} ›</span></div></a>`;
+  /* ---------- live draft (S4 Draft tab) ---------- */
+  let DRAFT = null, DRAFT_SIG = '';
+  const ALL_TEAMS = ['49ers','Bears','Bengals','Bills','Broncos','Browns','Buccaneers','Cardinals','Chargers','Chiefs','Colts','Commanders','Cowboys','Dolphins','Eagles','Falcons','Giants','Jaguars','Jets','Lions','Packers','Panthers','Patriots','Raiders','Rams','Ravens','Saints','Seahawks','Steelers','Texans','Titans','Vikings'];
+  async function loadDraft() {
+    const cur = SEASONS.find(s => s.id === CURRENT) || {};
+    const id = sheetIdOf(cur.sheet);
+    const norm = rows => rows.map(r => r.map(x => String(x ?? '').trim())).filter(r => r[1] && !/^user name$/i.test(r[1]))
+      .map((r, i) => ({ pick: parseInt(r[0], 10) || i + 1, user: r[1], t3: r[2], rec: r[3], fin: r[4], t4: r[5] }));
+    try {
+      if (!id) throw 0;
+      const t = await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=0&range=A4:F100&sheet=${encodeURIComponent('S4 Draft')}`, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); });
+      if (/<html/i.test(t.slice(0, 200))) throw 0;
+      const d = norm(parseCSV(t)); if (!d.length) throw 0;
+      DRAFT = d;
+    } catch (e) {
+      if (!DRAFT) { try { DRAFT = norm((await fetch('data/draft.json', { cache: 'no-store' }).then(r => r.json())).rows); } catch (e2) { DRAFT = []; } }
+    }
+    const sig = JSON.stringify(DRAFT); const changed = sig !== DRAFT_SIG; DRAFT_SIG = sig; return changed;
+  }
+  function draftBoard() {
+    if (!DRAFT) return '<div class=loading>Loading the draft board…</div>';
+    if (!DRAFT.length) return '<div class=loading>The draft board isn\'t available right now.</div>';
+    const clock = DRAFT.find(r => !r.t4);
+    const taken = new Set(DRAFT.map(r => r.t4).filter(Boolean));
+    const team = t => t ? `<span class=dteam>${logo(t)}<b>${esc(t)}</b></span>` : '';
+    const rows = DRAFT.map(r => `<tr class="${r === clock ? 'clock' : ''}${r.t4 ? ' done' : ''}"><td class=pk>${r.pick}</td><td class=l>${r.t3 ? clink(r.user) : esc(r.user)}</td>`
+      + `<td class=l>${r.t3 ? team(r.t3) + `<small>${esc(r.rec)}</small>` : '<small>New to the league</small>'}</td>`
+      + `<td class=l>${r.t4 ? team(r.t4) : r === clock ? '<span class=otc>On the clock</span>' : '<small>—</small>'}</td></tr>`).join('');
+    const left = ALL_TEAMS.filter(t => !taken.has(t)).length;
+    return `<div class=dstat><span><b>${DRAFT.filter(r => r.t4).length}</b> of ${DRAFT.length} picks made</span><span><b>${left}</b> teams on the board</span>${clock ? `<span>On the clock: <b>${esc(clock.user)}</b></span>` : '<span><b>Draft complete</b></span>'}</div>`
+      + `<table class="tbl draft"><thead><tr><th>Pick</th><th class=l>Coach</th><th class=l>Season 3 team</th><th class=l>Season 4 selection</th></tr></thead><tbody>${rows}</tbody></table>`
+      + `<div class=dlabel>The board</div><div class=dboard>${ALL_TEAMS.map(t => `<div class="dt${taken.has(t) ? ' gone' : ''}" title="${esc(t)}">${logo(t)}<span>${esc(t)}</span></div>`).join('')}</div>`;
+  }
+  const fillDraft = () => { const el = document.getElementById('draftlive'); if (el) el.innerHTML = draftBoard(); };
   function news(wk) {
     if (wk) {
       const a = ARTICLES.find(x => akey(x) === String(wk)); if (!a) return head('News', 'Not found') ;
-      return `${a.image ? `<div class=artcover style="background-image:url('${esc(a.image)}')"></div>` : ''}<div class="card gl article">${md(a.text)}</div><p class=note><a href="#/news">‹ All news</a></p>`;
+      return `${a.image ? `<div class=artcover style="background-image:url('${esc(a.image)}')"></div>` : ''}<div class="card gl article">${a.text.split('{{draft}}').map(md).join('<div id=draftlive class=draftlive>' + draftBoard() + '</div>')}</div><p class=note><a href="#/news">‹ All news</a></p>`;
     }
     return head('The Wire', 'League News', 'Weekly recaps from around the league') + '<div class="card gl">' + (ARTICLES.map(a => newsItem(a)).join('') || '<div class=loading>No articles yet.</div>') + '</div>';
   }
@@ -580,6 +614,7 @@
     $app.innerHTML = arch + warn + await (views[page] || views[''])();
     $app.querySelectorAll('a[href^="#/"]').forEach(a => a.setAttribute('href', withSeason(a.getAttribute('href'))));
     if (keepScroll !== true) window.scrollTo(0, 0);
+    if (document.getElementById('draftlive')) loadDraft().then(fillDraft);
   }
   function chrome() {
     const sel = document.getElementById('seasonSel');
@@ -605,6 +640,7 @@
     const sig = d => JSON.stringify([d.G, d.PO, d.USER, d.OW]);
     let busy = false;
     const refresh = async () => {
+      if (!document.hidden && document.getElementById('draftlive')) loadDraft().then(ch => { if (ch) fillDraft(); });
       if (busy || document.hidden || !CACHE[CURRENT] || CACHE[CURRENT].SOURCE !== 'live') return;
       busy = true;
       try {
