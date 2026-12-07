@@ -1,933 +1,956 @@
 {
-"note": "Backup copy of the Season 3 sheet, used only if the live sheet can't be reached.",
-"asOf": "2026-12-06",
-"weeks": {
-"1": [
-[
-"Bengals",
-"Dj_Kibby",
-35,
-"Vikings",
-"xShefxBoyardeeX",
-21,
-"Played"
-],
-[
-"Titans",
-"xSHEFFx",
-3,
-"Bills",
-"Opie1514",
-20,
-"Played"
-],
-[
-"Chiefs",
-"NWR_HellcatFin73",
-26,
-"Steelers",
-"THE_BlackMomba42",
-14,
-"Played"
-],
-[
-"Ravens",
-"FreeTisMs",
-35,
-"Raiders",
-"KnightTrain41",
-13,
-"Played"
-],
-[
-"Cowboys",
-"BillyBadBoy9010",
-15,
-"Rams",
-"Tk_2Shiesty",
-23,
-"Played"
-],
-[
-"Eagles",
-"sunshine542454",
-27,
-"Commanders",
-"bigkountry2040",
-24,
-"Played"
-],
-[
-"Falcons",
-"MexicanFrog23",
-31,
-"Patriots",
-"Luuda21",
-37,
-"Played"
-],
-[
-"Panthers",
-"UNCBBY",
-7,
-"Lions",
-"CrumbsterPlayz",
-8,
-"Played"
-],
-[
-"Browns",
-"xdeedle84x",
-15,
-"49ers",
-"Jr_mastertater",
-26,
-"Played"
-]
-],
-"2": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-13,
-"Patriots",
-"Luuda21",
-20,
-"Simulated"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-7,
-"Bills",
-"Opie1514",
-14,
-"Played"
-],
-[
-"Ravens",
-"FreeTisMs",
-7,
-"Vikings",
-"xShefxBoyardeeX",
-3,
-"Played"
-],
-[
-"Lions",
-"CrumbsterPlayz",
-9,
-"Cowboys",
-"BillyBadBoy9010",
-20,
-"Played"
-],
-[
-"Panthers",
-"UNCBBY",
-10,
-"Bengals",
-"Dj_Kibby",
-7,
-"Simulated"
-],
-[
-"Raiders",
-"KnightTrain41",
-28,
-"Browns",
-"xdeedle84x",
-14,
-"Played"
-],
-[
-"Eagles",
-"sunshine542454",
-14,
-"Steelers",
-"THE_BlackMomba42",
-17,
-"Played"
-],
-[
-"Titans",
-"xSHEFFx",
-10,
-"49ers",
-"Jr_mastertater",
-7,
-"Played"
-],
-[
-"Falcons",
-"MexicanFrog23",
-28,
-"Commanders",
-"bigkountry2040",
-21,
-"Played"
-]
-],
-"3": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-10,
-"Ravens",
-"FreeTisMs",
-6,
-"Played"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-19,
-"Raiders",
-"KnightTrain41",
-16,
-"Played"
-],
-[
-"Patriots",
-"Luuda21",
-20,
-"Lions",
-"CrumbsterPlayz",
-17,
-"Played"
-],
-[
-"Bills",
-"Opie1514",
-21,
-"49ers",
-"Jr_mastertater",
-0,
-"Played"
-],
-[
-"Cowboys",
-"BillyBadBoy9010",
-31,
-"Browns",
-"xdeedle84x",
-22,
-"Played"
-],
-[
-"Panthers",
-"UNCBBY",
-20,
-"Falcons",
-"MexicanFrog23",
-28,
-"Played"
-],
-[
-"Eagles",
-"sunshine542454",
-20,
-"Bengals",
-"Dj_Kibby",
-28,
-"Played"
-],
-[
-"Titans",
-"xSHEFFx",
-19,
-"Steelers",
-"THE_BlackMomba42",
-0,
-"Played"
-],
-[
-"Vikings",
-"xShefxBoyardeeX",
-21,
-"Commanders",
-"bigkountry2040",
-17,
-"Played"
-]
-],
-"4": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-24,
-"Titans",
-"xSHEFFx",
-3,
-"Played"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-34,
-"49ers",
-"Jr_mastertater",
-31,
-"Played"
-],
-[
-"Patriots",
-"Luuda21",
-18,
-"Bills",
-"Opie1514",
-35,
-"Played"
-],
-[
-"Ravens",
-"FreeTisMs",
-24,
-"Panthers",
-"UNCBBY",
-7,
-"Played"
-],
-[
-"Lions",
-"CrumbsterPlayz",
-3,
-"Commanders",
-"bigkountry2040",
-7,
-"Simulated"
-],
-[
-"Cowboys",
-"BillyBadBoy9010",
-26,
-"Vikings",
-"xShefxBoyardeeX",
-20,
-"Played"
-],
-[
-"Raiders",
-"KnightTrain41",
-25,
-"Steelers",
-"THE_BlackMomba42",
-20,
-"Played"
-],
-[
-"Eagles",
-"sunshine542454",
-27,
-"Browns",
-"xdeedle84x",
-24,
-"Played"
-],
-[
-"Falcons",
-"MexicanFrog23",
-30,
-"Bengals",
-"Dj_Kibby",
-47,
-"Played"
-]
-],
-"5": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-21,
-"Panthers",
-"UNCBBY",
-6,
-"Played"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-34,
-"Eagles",
-"sunshine542454",
-24,
-"Played"
-],
-[
-"Patriots",
-"Luuda21",
-10,
-"Ravens",
-"FreeTisMs",
-13,
-"Played"
-],
-[
-"Lions",
-"CrumbsterPlayz",
-24,
-"49ers",
-"Jr_mastertater",
-21,
-"Played"
-],
-[
-"Bills",
-"Opie1514",
-35,
-"Cowboys",
-"BillyBadBoy9010",
-6,
-"Played"
-],
-[
-"Raiders",
-"KnightTrain41",
-19,
-"Vikings",
-"xShefxBoyardeeX",
-13,
-"Played"
-],
-[
-"Titans",
-"xSHEFFx",
-31,
-"Falcons",
-"MexicanFrog23",
-6,
-"Played"
-],
-[
-"Browns",
-"xdeedle84x",
-19,
-"Steelers",
-"THE_BlackMomba42",
-38,
-"Played"
-],
-[
-"Bengals",
-"Dj_Kibby",
-21,
-"Commanders",
-"bigkountry2040",
-0,
-"Played"
-]
-],
-"6": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-24,
-"49ers",
-"Jr_mastertater",
-20,
-"Played"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-39,
-"Lions",
-"CrumbsterPlayz",
-25,
-"Played"
-],
-[
-"Patriots",
-"Luuda21",
-18,
-"Raiders",
-"KnightTrain41",
-24,
-"Played"
-],
-[
-"Ravens",
-"FreeTisMs",
-1,
-"Eagles",
-"sunshine542454",
-0,
-"Forfeit"
-],
-[
-"Bills",
-"Opie1514",
-13,
-"Vikings",
-"xShefxBoyardeeX",
-14,
-"Played"
-],
-[
-"Cowboys",
-"BillyBadBoy9010",
-17,
-"Titans",
-"xSHEFFx",
-27,
-"Played"
-],
-[
-"Panthers",
-"UNCBBY",
-21,
-"Commanders",
-"bigkountry2040",
-19,
-"Played"
-],
-[
-"Browns",
-"xdeedle84x",
-9,
-"Falcons",
-"MexicanFrog23",
-3,
-"Simulated"
-],
-[
-"Bengals",
-"Dj_Kibby",
-22,
-"Steelers",
-"THE_BlackMomba42",
-41,
-"Played"
-]
-],
-"7": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-1,
-"Raiders",
-"KnightTrain41",
-0,
-"Forfeit"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-36,
-"Panthers",
-"UNCBBY",
-12,
-"Played"
-],
-[
-"Patriots",
-"Luuda21",
-9,
-"49ers",
-"Jr_mastertater",
-13,
-"Played"
-],
-[
-"Ravens",
-"FreeTisMs",
-24,
-"Cowboys",
-"BillyBadBoy9010",
-0,
-"Played"
-],
-[
-"Lions",
-"CrumbsterPlayz",
-12,
-"Bills",
-"Opie1514",
-31,
-"Played"
-],
-[
-"Eagles",
-"sunshine542454",
-28,
-"Vikings",
-"xShefxBoyardeeX",
-19,
-"Played"
-],
-[
-"Titans",
-"xSHEFFx",
-41,
-"Bengals",
-"Dj_Kibby",
-27,
-"Played"
-],
-[
-"Browns",
-"xdeedle84x",
-21,
-"Commanders",
-"bigkountry2040",
-20,
-"Played"
-],
-[
-"Falcons",
-"MexicanFrog23",
-14,
-"Steelers",
-"THE_BlackMomba42",
-3,
-"Simulated"
-]
-],
-"8": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-31,
-"Cowboys",
-"BillyBadBoy9010",
-7,
-"Played"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-44,
-"Patriots",
-"Luuda21",
-34,
-"Played"
-],
-[
-"Ravens",
-"FreeTisMs",
-21,
-"Bills",
-"Opie1514",
-18,
-"Played"
-],
-[
-"Lions",
-"CrumbsterPlayz",
-35,
-"Titans",
-"xSHEFFx",
-52,
-"Played"
-],
-[
-"49ers",
-"Jr_mastertater",
-1,
-"Bengals",
-"Dj_Kibby",
-0,
-"Forfeit"
-],
-[
-"Panthers",
-"UNCBBY",
-34,
-"Steelers",
-"THE_BlackMomba42",
-40,
-"Played"
-],
-[
-"Raiders",
-"KnightTrain41",
-0,
-"Commanders",
-"bigkountry2040",
-1,
-"Forfeit"
-],
-[
-"Eagles",
-"sunshine542454",
-28,
-"Falcons",
-"MexicanFrog23",
-43,
-"Played"
-],
-[
-"Browns",
-"xdeedle84x",
-10,
-"Vikings",
-"xShefxBoyardeeX",
-13,
-"Simulated"
-]
-],
-"9": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-41,
-"Rams",
-"Tk_2Shiesty",
-30,
-"Played"
-],
-[
-"Patriots",
-"Luuda21",
-30,
-"Cowboys",
-"BillyBadBoy9010",
-0,
-"Played"
-],
-[
-"Ravens",
-"FreeTisMs",
-21,
-"Lions",
-"CrumbsterPlayz",
-7,
-"Played"
-],
-[
-"Bills",
-"Opie1514",
-27,
-"Panthers",
-"UNCBBY",
-21,
-"Played"
-],
-[
-"49ers",
-"Jr_mastertater",
-14,
-"Commanders",
-"bigkountry2040",
-3,
-"Played"
-],
-[
-"Raiders",
-"KnightTrain41",
-9,
-"Falcons",
-"MexicanFrog23",
-20,
-"Played"
-],
-[
-"Eagles",
-"sunshine542454",
-6,
-"Titans",
-"xSHEFFx",
-40,
-"Played"
-],
-[
-"Browns",
-"xdeedle84x",
-7,
-"Bengals",
-"Dj_Kibby",
-21,
-"Simulated"
-],
-[
-"Vikings",
-"xShefxBoyardeeX",
-7,
-"Steelers",
-"THE_BlackMomba42",
-28,
-"Played"
-]
-],
-"10": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-28,
-"Bills",
-"Opie1514",
-20,
-"Played"
-],
-[
-"Rams",
-"Tk_2Shiesty",
-23,
-"Ravens",
-"FreeTisMs",
-28,
-"Played"
-],
-[
-"Patriots",
-"Luuda21",
-23,
-"Panthers",
-"UNCBBY",
-14,
-"Played"
-],
-[
-"Lions",
-"CrumbsterPlayz",
-28,
-"Eagles",
-"sunshine542454",
-14,
-"Played"
-],
-[
-"Cowboys",
-"BillyBadBoy9010",
-20,
-"49ers",
-"Jr_mastertater",
-23,
-"Played"
-],
-[
-"Raiders",
-"KnightTrain41",
-1,
-"Bengals",
-"Dj_Kibby",
-0,
-"Forfeit"
-],
-[
-"Titans",
-"xSHEFFx",
-16,
-"Browns",
-"xdeedle84x",
-13,
-"Played"
-],
-[
-"Vikings",
-"xShefxBoyardeeX",
-33,
-"Falcons",
-"MexicanFrog23",
-10,
-"Played"
-],
-[
-"Commanders",
-"bigkountry2040",
-0,
-"Steelers",
-"THE_BlackMomba42",
-20,
-"Played"
-]
-],
-"11": []
-},
-"ow": {
-"Chiefs": 54.5,
-"Ravens": 46.5,
-"Titans": 48,
-"Bills": 55,
-"Rams": 51,
-"Steelers": 45,
-"Raiders": 51.5,
-"Patriots": 50.5,
-"49ers": 48.5,
-"Bengals": 41,
-"Falcons": 39,
-"Vikings": 46,
-"Cowboys": 59,
-"Lions": 51,
-"Eagles": 51,
-"Panthers": 55.5,
-"Browns": 43.5,
-"Commanders": 36
-},
-"playoffs": {
-"seeds": [
-"Chiefs",
-"Ravens",
-"Titans",
-"Bills",
-"Rams",
-"Steelers",
-"Patriots",
-"49ers"
-],
-"reseed": true,
-"ineligible": [
-"Raiders"
-],
-"rounds": [
-{
-"name": "Quarterfinals",
-"games": [
-[
-"Chiefs",
-"NWR_HellcatFin73",
-null,
-"49ers",
-"Jr_mastertater",
-null,
-"",
-"#1 vs #8",
-""
-],
-[
-"Bills",
-"Opie1514",
-null,
-"Rams",
-"Tk_2Shiesty",
-null,
-"",
-"#4 vs #5",
-""
-],
-[
-"Ravens",
-"FreeTisMs",
-null,
-"Patriots",
-"Luuda21",
-null,
-"",
-"#2 vs #7",
-""
-],
-[
-"Titans",
-"xSHEFFx",
-null,
-"Steelers",
-"THE_BlackMomba42",
-null,
-"",
-"#3 vs #6",
-""
-]
-]
-},
-{
-"name": "Semifinals",
-"games": []
-},
-{
-"name": "Championship",
-"games": []
-}
-],
-"champion": ""
-}
+ "note": "Backup copy of the Season 3 sheet, used only if the live sheet can't be reached.",
+ "asOf": "2026-12-07",
+ "weeks": {
+  "1": [
+   [
+    "Bengals",
+    "Dj_Kibby",
+    35,
+    "Vikings",
+    "xShefxBoyardeeX",
+    21,
+    "Played"
+   ],
+   [
+    "Titans",
+    "xSHEFFx",
+    3,
+    "Bills",
+    "Opie1514",
+    20,
+    "Played"
+   ],
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    26,
+    "Steelers",
+    "THE_BlackMomba42",
+    14,
+    "Played"
+   ],
+   [
+    "Ravens",
+    "FreeTisMs",
+    35,
+    "Raiders",
+    "KnightTrain41",
+    13,
+    "Played"
+   ],
+   [
+    "Cowboys",
+    "BillyBadBoy9010",
+    15,
+    "Rams",
+    "Tk_2Shiesty",
+    23,
+    "Played"
+   ],
+   [
+    "Eagles",
+    "sunshine542454",
+    27,
+    "Commanders",
+    "bigkountry2040",
+    24,
+    "Played"
+   ],
+   [
+    "Falcons",
+    "MexicanFrog23",
+    31,
+    "Patriots",
+    "Luuda21",
+    37,
+    "Played"
+   ],
+   [
+    "Panthers",
+    "UNCBBY",
+    7,
+    "Lions",
+    "CrumbsterPlayz",
+    8,
+    "Played"
+   ],
+   [
+    "Browns",
+    "xdeedle84x",
+    15,
+    "49ers",
+    "Jr_mastertater",
+    26,
+    "Played"
+   ]
+  ],
+  "2": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    13,
+    "Patriots",
+    "Luuda21",
+    20,
+    "Simulated"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    7,
+    "Bills",
+    "Opie1514",
+    14,
+    "Played"
+   ],
+   [
+    "Ravens",
+    "FreeTisMs",
+    7,
+    "Vikings",
+    "xShefxBoyardeeX",
+    3,
+    "Played"
+   ],
+   [
+    "Lions",
+    "CrumbsterPlayz",
+    9,
+    "Cowboys",
+    "BillyBadBoy9010",
+    20,
+    "Played"
+   ],
+   [
+    "Panthers",
+    "UNCBBY",
+    10,
+    "Bengals",
+    "Dj_Kibby",
+    7,
+    "Simulated"
+   ],
+   [
+    "Raiders",
+    "KnightTrain41",
+    28,
+    "Browns",
+    "xdeedle84x",
+    14,
+    "Played"
+   ],
+   [
+    "Eagles",
+    "sunshine542454",
+    14,
+    "Steelers",
+    "THE_BlackMomba42",
+    17,
+    "Played"
+   ],
+   [
+    "Titans",
+    "xSHEFFx",
+    10,
+    "49ers",
+    "Jr_mastertater",
+    7,
+    "Played"
+   ],
+   [
+    "Falcons",
+    "MexicanFrog23",
+    28,
+    "Commanders",
+    "bigkountry2040",
+    21,
+    "Played"
+   ]
+  ],
+  "3": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    10,
+    "Ravens",
+    "FreeTisMs",
+    6,
+    "Played"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    19,
+    "Raiders",
+    "KnightTrain41",
+    16,
+    "Played"
+   ],
+   [
+    "Patriots",
+    "Luuda21",
+    20,
+    "Lions",
+    "CrumbsterPlayz",
+    17,
+    "Played"
+   ],
+   [
+    "Bills",
+    "Opie1514",
+    21,
+    "49ers",
+    "Jr_mastertater",
+    0,
+    "Played"
+   ],
+   [
+    "Cowboys",
+    "BillyBadBoy9010",
+    31,
+    "Browns",
+    "xdeedle84x",
+    22,
+    "Played"
+   ],
+   [
+    "Panthers",
+    "UNCBBY",
+    20,
+    "Falcons",
+    "MexicanFrog23",
+    28,
+    "Played"
+   ],
+   [
+    "Eagles",
+    "sunshine542454",
+    20,
+    "Bengals",
+    "Dj_Kibby",
+    28,
+    "Played"
+   ],
+   [
+    "Titans",
+    "xSHEFFx",
+    19,
+    "Steelers",
+    "THE_BlackMomba42",
+    0,
+    "Played"
+   ],
+   [
+    "Vikings",
+    "xShefxBoyardeeX",
+    21,
+    "Commanders",
+    "bigkountry2040",
+    17,
+    "Played"
+   ]
+  ],
+  "4": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    24,
+    "Titans",
+    "xSHEFFx",
+    3,
+    "Played"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    34,
+    "49ers",
+    "Jr_mastertater",
+    31,
+    "Played"
+   ],
+   [
+    "Patriots",
+    "Luuda21",
+    18,
+    "Bills",
+    "Opie1514",
+    35,
+    "Played"
+   ],
+   [
+    "Ravens",
+    "FreeTisMs",
+    24,
+    "Panthers",
+    "UNCBBY",
+    7,
+    "Played"
+   ],
+   [
+    "Lions",
+    "CrumbsterPlayz",
+    3,
+    "Commanders",
+    "bigkountry2040",
+    7,
+    "Simulated"
+   ],
+   [
+    "Cowboys",
+    "BillyBadBoy9010",
+    26,
+    "Vikings",
+    "xShefxBoyardeeX",
+    20,
+    "Played"
+   ],
+   [
+    "Raiders",
+    "KnightTrain41",
+    25,
+    "Steelers",
+    "THE_BlackMomba42",
+    20,
+    "Played"
+   ],
+   [
+    "Eagles",
+    "sunshine542454",
+    27,
+    "Browns",
+    "xdeedle84x",
+    24,
+    "Played"
+   ],
+   [
+    "Falcons",
+    "MexicanFrog23",
+    30,
+    "Bengals",
+    "Dj_Kibby",
+    47,
+    "Played"
+   ]
+  ],
+  "5": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    21,
+    "Panthers",
+    "UNCBBY",
+    6,
+    "Played"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    34,
+    "Eagles",
+    "sunshine542454",
+    24,
+    "Played"
+   ],
+   [
+    "Patriots",
+    "Luuda21",
+    10,
+    "Ravens",
+    "FreeTisMs",
+    13,
+    "Played"
+   ],
+   [
+    "Lions",
+    "CrumbsterPlayz",
+    24,
+    "49ers",
+    "Jr_mastertater",
+    21,
+    "Played"
+   ],
+   [
+    "Bills",
+    "Opie1514",
+    35,
+    "Cowboys",
+    "BillyBadBoy9010",
+    6,
+    "Played"
+   ],
+   [
+    "Raiders",
+    "KnightTrain41",
+    19,
+    "Vikings",
+    "xShefxBoyardeeX",
+    13,
+    "Played"
+   ],
+   [
+    "Titans",
+    "xSHEFFx",
+    31,
+    "Falcons",
+    "MexicanFrog23",
+    6,
+    "Played"
+   ],
+   [
+    "Browns",
+    "xdeedle84x",
+    19,
+    "Steelers",
+    "THE_BlackMomba42",
+    38,
+    "Played"
+   ],
+   [
+    "Bengals",
+    "Dj_Kibby",
+    21,
+    "Commanders",
+    "bigkountry2040",
+    0,
+    "Played"
+   ]
+  ],
+  "6": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    24,
+    "49ers",
+    "Jr_mastertater",
+    20,
+    "Played"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    39,
+    "Lions",
+    "CrumbsterPlayz",
+    25,
+    "Played"
+   ],
+   [
+    "Patriots",
+    "Luuda21",
+    18,
+    "Raiders",
+    "KnightTrain41",
+    24,
+    "Played"
+   ],
+   [
+    "Ravens",
+    "FreeTisMs",
+    1,
+    "Eagles",
+    "sunshine542454",
+    0,
+    "Forfeit"
+   ],
+   [
+    "Bills",
+    "Opie1514",
+    13,
+    "Vikings",
+    "xShefxBoyardeeX",
+    14,
+    "Played"
+   ],
+   [
+    "Cowboys",
+    "BillyBadBoy9010",
+    17,
+    "Titans",
+    "xSHEFFx",
+    27,
+    "Played"
+   ],
+   [
+    "Panthers",
+    "UNCBBY",
+    21,
+    "Commanders",
+    "bigkountry2040",
+    19,
+    "Played"
+   ],
+   [
+    "Browns",
+    "xdeedle84x",
+    9,
+    "Falcons",
+    "MexicanFrog23",
+    3,
+    "Simulated"
+   ],
+   [
+    "Bengals",
+    "Dj_Kibby",
+    22,
+    "Steelers",
+    "THE_BlackMomba42",
+    41,
+    "Played"
+   ]
+  ],
+  "7": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    1,
+    "Raiders",
+    "KnightTrain41",
+    0,
+    "Forfeit"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    36,
+    "Panthers",
+    "UNCBBY",
+    12,
+    "Played"
+   ],
+   [
+    "Patriots",
+    "Luuda21",
+    9,
+    "49ers",
+    "Jr_mastertater",
+    13,
+    "Played"
+   ],
+   [
+    "Ravens",
+    "FreeTisMs",
+    24,
+    "Cowboys",
+    "BillyBadBoy9010",
+    0,
+    "Played"
+   ],
+   [
+    "Lions",
+    "CrumbsterPlayz",
+    12,
+    "Bills",
+    "Opie1514",
+    31,
+    "Played"
+   ],
+   [
+    "Eagles",
+    "sunshine542454",
+    28,
+    "Vikings",
+    "xShefxBoyardeeX",
+    19,
+    "Played"
+   ],
+   [
+    "Titans",
+    "xSHEFFx",
+    41,
+    "Bengals",
+    "Dj_Kibby",
+    27,
+    "Played"
+   ],
+   [
+    "Browns",
+    "xdeedle84x",
+    21,
+    "Commanders",
+    "bigkountry2040",
+    20,
+    "Played"
+   ],
+   [
+    "Falcons",
+    "MexicanFrog23",
+    14,
+    "Steelers",
+    "THE_BlackMomba42",
+    3,
+    "Simulated"
+   ]
+  ],
+  "8": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    31,
+    "Cowboys",
+    "BillyBadBoy9010",
+    7,
+    "Played"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    44,
+    "Patriots",
+    "Luuda21",
+    34,
+    "Played"
+   ],
+   [
+    "Ravens",
+    "FreeTisMs",
+    21,
+    "Bills",
+    "Opie1514",
+    18,
+    "Played"
+   ],
+   [
+    "Lions",
+    "CrumbsterPlayz",
+    35,
+    "Titans",
+    "xSHEFFx",
+    52,
+    "Played"
+   ],
+   [
+    "49ers",
+    "Jr_mastertater",
+    1,
+    "Bengals",
+    "Dj_Kibby",
+    0,
+    "Forfeit"
+   ],
+   [
+    "Panthers",
+    "UNCBBY",
+    34,
+    "Steelers",
+    "THE_BlackMomba42",
+    40,
+    "Played"
+   ],
+   [
+    "Raiders",
+    "KnightTrain41",
+    0,
+    "Commanders",
+    "bigkountry2040",
+    1,
+    "Forfeit"
+   ],
+   [
+    "Eagles",
+    "sunshine542454",
+    28,
+    "Falcons",
+    "MexicanFrog23",
+    43,
+    "Played"
+   ],
+   [
+    "Browns",
+    "xdeedle84x",
+    10,
+    "Vikings",
+    "xShefxBoyardeeX",
+    13,
+    "Simulated"
+   ]
+  ],
+  "9": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    41,
+    "Rams",
+    "Tk_2Shiesty",
+    30,
+    "Played"
+   ],
+   [
+    "Patriots",
+    "Luuda21",
+    30,
+    "Cowboys",
+    "BillyBadBoy9010",
+    0,
+    "Played"
+   ],
+   [
+    "Ravens",
+    "FreeTisMs",
+    21,
+    "Lions",
+    "CrumbsterPlayz",
+    7,
+    "Played"
+   ],
+   [
+    "Bills",
+    "Opie1514",
+    27,
+    "Panthers",
+    "UNCBBY",
+    21,
+    "Played"
+   ],
+   [
+    "49ers",
+    "Jr_mastertater",
+    14,
+    "Commanders",
+    "bigkountry2040",
+    3,
+    "Played"
+   ],
+   [
+    "Raiders",
+    "KnightTrain41",
+    9,
+    "Falcons",
+    "MexicanFrog23",
+    20,
+    "Played"
+   ],
+   [
+    "Eagles",
+    "sunshine542454",
+    6,
+    "Titans",
+    "xSHEFFx",
+    40,
+    "Played"
+   ],
+   [
+    "Browns",
+    "xdeedle84x",
+    7,
+    "Bengals",
+    "Dj_Kibby",
+    21,
+    "Simulated"
+   ],
+   [
+    "Vikings",
+    "xShefxBoyardeeX",
+    7,
+    "Steelers",
+    "THE_BlackMomba42",
+    28,
+    "Played"
+   ]
+  ],
+  "10": [
+   [
+    "Chiefs",
+    "NWR_HellcatFin73",
+    28,
+    "Bills",
+    "Opie1514",
+    20,
+    "Played"
+   ],
+   [
+    "Rams",
+    "Tk_2Shiesty",
+    23,
+    "Ravens",
+    "FreeTisMs",
+    28,
+    "Played"
+   ],
+   [
+    "Patriots",
+    "Luuda21",
+    23,
+    "Panthers",
+    "UNCBBY",
+    14,
+    "Played"
+   ],
+   [
+    "Lions",
+    "CrumbsterPlayz",
+    28,
+    "Eagles",
+    "sunshine542454",
+    14,
+    "Played"
+   ],
+   [
+    "Cowboys",
+    "BillyBadBoy9010",
+    20,
+    "49ers",
+    "Jr_mastertater",
+    23,
+    "Played"
+   ],
+   [
+    "Raiders",
+    "KnightTrain41",
+    1,
+    "Bengals",
+    "Dj_Kibby",
+    0,
+    "Forfeit"
+   ],
+   [
+    "Titans",
+    "xSHEFFx",
+    16,
+    "Browns",
+    "xdeedle84x",
+    13,
+    "Played"
+   ],
+   [
+    "Vikings",
+    "xShefxBoyardeeX",
+    33,
+    "Falcons",
+    "MexicanFrog23",
+    10,
+    "Played"
+   ],
+   [
+    "Commanders",
+    "bigkountry2040",
+    0,
+    "Steelers",
+    "THE_BlackMomba42",
+    20,
+    "Played"
+   ]
+  ],
+  "11": []
+ },
+ "ow": {
+  "Chiefs": 54.5,
+  "Ravens": 46.5,
+  "Titans": 48,
+  "Bills": 55,
+  "Rams": 51,
+  "Steelers": 45,
+  "Raiders": 51.5,
+  "Patriots": 50.5,
+  "49ers": 48.5,
+  "Bengals": 41,
+  "Falcons": 39,
+  "Vikings": 46,
+  "Cowboys": 59,
+  "Lions": 51,
+  "Eagles": 51,
+  "Panthers": 55.5,
+  "Browns": 43.5,
+  "Commanders": 36
+ },
+ "playoffs": {
+  "seeds": [
+   "Chiefs",
+   "Ravens",
+   "Titans",
+   "Bills",
+   "Rams",
+   "Steelers",
+   "Patriots",
+   "49ers"
+  ],
+  "reseed": true,
+  "ineligible": [
+   "Raiders"
+  ],
+  "rounds": [
+   {
+    "name": "Quarterfinals",
+    "games": [
+     [
+      "Chiefs",
+      "NWR_HellcatFin73",
+      13,
+      "49ers",
+      "Jr_mastertater",
+      16,
+      "Played",
+      "#1 vs #8",
+      "49ers"
+     ],
+     [
+      "Bills",
+      "Opie1514",
+      40,
+      "Rams",
+      "Tk_2Shiesty",
+      15,
+      "Played",
+      "#4 vs #5",
+      "Bills"
+     ],
+     [
+      "Ravens",
+      "FreeTisMs",
+      21,
+      "Patriots",
+      "Luuda21",
+      10,
+      "Played",
+      "#2 vs #7",
+      "Ravens"
+     ],
+     [
+      "Titans",
+      "xSHEFFx",
+      24,
+      "Steelers",
+      "THE_BlackMomba42",
+      7,
+      "Played",
+      "#3 vs #6",
+      "Titans"
+     ]
+    ]
+   },
+   {
+    "name": "Semifinals",
+    "games": [
+     [
+      "Ravens",
+      "FreeTisMs",
+      null,
+      "49ers",
+      "Jr_mastertater",
+      null,
+      "",
+      "#2 vs #8",
+      ""
+     ],
+     [
+      "Titans",
+      "xSHEFFx",
+      null,
+      "Bills",
+      "Opie1514",
+      null,
+      "",
+      "#3 vs #4",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Championship",
+    "games": []
+   }
+  ],
+  "champion": ""
+ }
 }

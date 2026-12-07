@@ -1,5 +1,69 @@
 [
  {
+  "id": "qfr-49ers-chiefs",
+  "week": 12,
+  "round": "Quarterfinal Recap",
+  "file": "articles/s3-qfr-49ers-chiefs.md",
+  "date": "2026-12-07",
+  "image": "assets/news/s3-qfr1.jpg",
+  "label": "Upset Alert",
+  "season": "s3",
+  "group": "qfr",
+  "teams": [
+   "49ers",
+   "Chiefs"
+  ],
+  "odds": "Final: 49ers 16, Chiefs 13"
+ },
+ {
+  "id": "qfr-bills-rams",
+  "week": 12,
+  "round": "Quarterfinal Recap",
+  "file": "articles/s3-qfr-bills-rams.md",
+  "date": "2026-12-07",
+  "image": "assets/news/s3-qfr2.jpg",
+  "label": "Playoff Recap",
+  "season": "s3",
+  "group": "qfr",
+  "teams": [
+   "Bills",
+   "Rams"
+  ],
+  "odds": "Final: Bills 40, Rams 15"
+ },
+ {
+  "id": "qfr-ravens-patriots",
+  "week": 12,
+  "round": "Quarterfinal Recap",
+  "file": "articles/s3-qfr-ravens-patriots.md",
+  "date": "2026-12-07",
+  "image": "assets/news/s3-qfr3.jpg",
+  "label": "Playoff Recap",
+  "season": "s3",
+  "group": "qfr",
+  "teams": [
+   "Ravens",
+   "Patriots"
+  ],
+  "odds": "Final: Ravens 21, Patriots 10"
+ },
+ {
+  "id": "qfr-titans-steelers",
+  "week": 12,
+  "round": "Quarterfinal Recap",
+  "file": "articles/s3-qfr-titans-steelers.md",
+  "date": "2026-12-07",
+  "image": "assets/news/s3-qfr4.jpg",
+  "label": "Playoff Recap",
+  "season": "s3",
+  "group": "qfr",
+  "teams": [
+   "Titans",
+   "Steelers"
+  ],
+  "odds": "Final: Titans 24, Steelers 7"
+ },
+ {
   "id": "qf-bills-rams",
   "week": 11,
   "round": "Quarterfinal Preview",
