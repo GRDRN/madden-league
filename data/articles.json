@@ -1,5 +1,21 @@
 [
  {
+  "id": "sfr-bills-titans",
+  "week": 13,
+  "round": "Semifinal Recap",
+  "file": "articles/s3-sfr-bills-titans.md",
+  "date": "2026-12-07",
+  "image": "assets/news/s3-sfr1.jpg",
+  "label": "Playoff Recap",
+  "season": "s3",
+  "group": "sfr",
+  "teams": [
+   "Bills",
+   "Titans"
+  ],
+  "odds": "Final: Bills 27, Titans 16"
+ },
+ {
   "id": "qfr-49ers-chiefs",
   "week": 12,
   "round": "Quarterfinal Recap",

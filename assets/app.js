@@ -257,7 +257,7 @@
 
   const akey = a => String(a.id || a.week);
   const aeyebrow = a => a.round ? esc(a.round) : 'Week ' + a.week;
-  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${akey(a)}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>${aeyebrow(a)} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>${a.round ? 'Read the preview' : 'Read the recap'} ›</span></div></a>`;
+  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${akey(a)}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>${aeyebrow(a)} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>${/recap/i.test(a.round || a.label || '') || !a.round ? 'Read the recap' : 'Read the preview'} ›</span></div></a>`;
   function news(wk) {
     if (wk) {
       const a = ARTICLES.find(x => akey(x) === String(wk)); if (!a) return head('News', 'Not found') ;
@@ -549,7 +549,7 @@
         ALL_ARTICLES = (await Promise.all(list.map(async a => {
           const text = await fetch(a.file, { cache: 'no-store' }).then(r => r.text());
           const title = (text.match(/^# (.+)$/m) || [, 'Week ' + a.week])[1].replace(/^Week \d+:\s*/, '');
-          const blurb = (text.split('\n').find(l => l.trim() && !/^[#*!|-]/.test(l.trim())) || '').slice(0, 220);
+          const blurb = (text.split('\n').find(l => l.trim() && !/^[#*!|-]/.test(l.trim())) || '').replace(/\*\*|__/g, '').slice(0, 220);
           return { season: CURRENT, ...a, text, title, blurb: blurb.length >= 220 ? blurb + '…' : blurb };
         }))).sort((a, b) => b.week - a.week);
       } catch (e) { ALL_ARTICLES = []; }
