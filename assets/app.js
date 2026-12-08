@@ -233,6 +233,14 @@
       const grp = art.group ? ARTICLES.filter(a => a.group === art.group && a !== art) : [];
       if (grp.length) h += `<div class=prevs>${grp.map(a => `<a class=prev href="#/news/${akey(a)}"><div class=pimg style="background-image:url('${esc(a.image || '')}')"></div><div class=pb><div class=eyebrow>${aeyebrow(a)}</div><div class=pm>${(a.teams || []).map(t => logo(t)).join('<span class=pv>vs</span>')}</div><div class=pt>${esc(a.title)}</div>${a.odds ? `<div class=po>${esc(a.odds)}</div>` : ''}</div></a>`).join('')}</div>`;
     }
+    if (!G.some(x => x.final)) {
+      // Preseason: no final scores yet (draft / schedule week)
+      const wk1 = G.filter(x => x.wk === 1);
+      h += wk1.length ? `<h2 class=sec>Week 1 Matchups <a href="#/schedule/1">Schedule ›</a></h2><div class=games>${wk1.map(x => gameCard(x, T)).join('')}</div>`
+        : `<div class="card gl preseason"><div class=eyebrow>${esc(C.season)} · ${esc(C.game || '')}</div><h2 class=sec style="margin-top:6px">Kickoff is coming</h2><p>The schedule goes up here as soon as the draft wraps. ${C.regularSeasonWeeks} regular-season weeks, then the top ${C.playoffSpots} make the playoffs.</p></div>`;
+      if (ARTICLES.length > 1) h += `<h2 class=sec>More News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(1, 4).map(x => newsItem(x, true)).join('')}</div>`;
+      return h;
+    }
     h += `<div class=leaders4>${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}${ld('Top Offense', off, f1(T[off].ppg), 'points per game')}${ld('Top Defense', def, f1(T[def].papg), 'allowed per game')}${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}</div>`;
     h += playoffStrip();
     h += `<h2 class=sec>Week ${w} Scoreboard <a href="#/schedule/${w}">All scores ›</a></h2><div class=games>${G.filter(x => x.wk === w).map(x => gameCard(x, Tb)).join('')}</div>`;
@@ -246,7 +254,7 @@
     if (ARCH && !G.length) return head(esc(C.season), 'Schedule', 'Game-by-game results weren\'t kept for this season. See the final standings and the playoff bracket.') ;
     w = w || (ARCH ? latestWeek() : nextWeek() || latestWeek());
     const gs = G.filter(g => g.wk === w), Tb = ARCH && ARCH.partial ? null : table(w - 1);
-    return head('Schedule & Scores', `Week ${w}`, w > C.regularSeasonWeeks ? 'Postseason' : `Regular season · ${gs.filter(g => g.final).length} of ${gs.length || 9} games final`) + weekPicker('schedule', w) +
+    return head('Schedule & Scores', `Week ${w}`, w > C.regularSeasonWeeks ? 'Postseason' : `Regular season · ${gs.filter(g => g.final).length} of ${gs.length || C.gamesPerWeek || 9} games final`) + weekPicker('schedule', w) +
       (gs.length ? `<div class=games>${gs.map(g => gameCard(g, Tb)).join('')}</div>` : `<div class="card loading">${ARCH ? `No scores were kept for week ${w}.` : `Matchups for week ${w} haven't been posted yet.`}</div>`) + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '');
   }
   function standings() {
@@ -263,7 +271,7 @@
   const ALL_TEAMS = ['49ers','Bears','Bengals','Bills','Broncos','Browns','Buccaneers','Cardinals','Chargers','Chiefs','Colts','Commanders','Cowboys','Dolphins','Eagles','Falcons','Giants','Jaguars','Jets','Lions','Packers','Panthers','Patriots','Raiders','Rams','Ravens','Saints','Seahawks','Steelers','Texans','Titans','Vikings'];
   async function loadDraft() {
     const cur = SEASONS.find(s => s.id === CURRENT) || {};
-    const id = sheetIdOf(cur.sheet);
+    const id = sheetIdOf(cur.draftSheet || cur.sheet);
     const norm = rows => rows.map(r => r.map(x => String(x ?? '').trim())).filter(r => r[1] && !/^user name$/i.test(r[1]))
       .map((r, i) => ({ pick: parseInt(r[0], 10) || i + 1, user: r[1], t3: r[2], rec: r[3], fin: r[4], t4: r[5] }));
     try {

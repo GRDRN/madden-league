@@ -29,7 +29,7 @@
       "Ravens",
       "Bills"
     ],
-    "odds": "Ravens 51% \u00b7 Bills 49%"
+    "odds": "Ravens 51% · Bills 49%"
   },
   {
     "id": "sfr-ravens-49ers",
@@ -55,7 +55,7 @@
     "date": "2026-12-07",
     "image": "assets/news/s4-draft-v2.jpg",
     "label": "Draft Central",
-    "season": "s3",
+    "season": "s4",
     "group": "draft"
   },
   {
@@ -152,7 +152,7 @@
       "Bills",
       "Rams"
     ],
-    "odds": "Bills 57% \u00b7 Rams 43%"
+    "odds": "Bills 57% · Rams 43%"
   },
   {
     "id": "qf-chiefs-49ers",
@@ -168,7 +168,7 @@
       "Chiefs",
       "49ers"
     ],
-    "odds": "Chiefs 88% \u00b7 49ers 12%"
+    "odds": "Chiefs 88% · 49ers 12%"
   },
   {
     "id": "qf-ravens-patriots",
@@ -184,7 +184,7 @@
       "Ravens",
       "Patriots"
     ],
-    "odds": "Ravens 69% \u00b7 Patriots 31%"
+    "odds": "Ravens 69% · Patriots 31%"
   },
   {
     "id": "qf-titans-steelers",
@@ -200,7 +200,7 @@
       "Titans",
       "Steelers"
     ],
-    "odds": "Titans 84% \u00b7 Steelers 16%"
+    "odds": "Titans 84% · Steelers 16%"
   },
   {
     "week": 10,

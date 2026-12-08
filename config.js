@@ -11,17 +11,21 @@ window.LEAGUE = {
 };
 
 // ===== Seasons: newest first. The first one is the season the site opens on. =====
-// To start a new season: copy the Season 3 block, put it at the top, change id/name/game,
-// and paste the new Google Sheet's link into "sheet" (share the sheet as "Anyone with the link: Viewer").
+// To start a new season: copy the Season 4 block, put it at the top, change id/name/game,
+// turn the old block into an archive (freeze it to data/seasons/sN.json) and paste the new Google Sheet's link into "sheet" (share the sheet as "Anyone with the link: Viewer").
 window.SEASONS = [
   {
-    id: "s3", name: "Season 3", game: "Madden 27",
-    sheet: "https://docs.google.com/spreadsheets/d/11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg/edit",
-    weeks: 10, regularSeasonWeeks: 10, playoffSpots: 8,
+    id: "s4", name: "Season 4", game: "Madden 27",
+    sheet: "https://docs.google.com/spreadsheets/d/1RleavAfxy4KUsQW-8lCtGyb86UeqB6p1-yu-DQGeEuo/edit",
+    // The Season 4 draft board lives on the Season 3 sheet's "S4 Draft" tab
+    draftSheet: "https://docs.google.com/spreadsheets/d/11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg/edit",
+    weeks: 12, regularSeasonWeeks: 12, playoffSpots: 8, gamesPerWeek: 11,
+    ineligible: []                        // extra teams that can't make the playoffs (the sheet's Playoffs tab also lists them)
+  },
+  {
+    id: "s3", name: "Season 3", game: "Madden 27", archive: "data/seasons/s3.json", ineligible: ["Raiders"],
     // A team that changed coaches mid-season: credit each week range to the right coach in League History
-    coaches: { "Raiders": [{ from: 1, to: 7, user: "BongR1P911" }] },
-    ineligible: [],                       // extra teams that can't make the playoffs (the sheet's Playoffs tab also lists them)
-    fallback: "data/fallback.json"        // backup copy used only if the sheet can't be reached
+    coaches: { "Raiders": [{ from: 1, to: 7, user: "BongR1P911" }] }
   },
   { id: "s2", name: "Season 2", game: "Madden 27", archive: "data/seasons/s2.json" },
   { id: "s1", name: "Season 1", game: "Madden 26", archive: "data/seasons/s1.json" }
