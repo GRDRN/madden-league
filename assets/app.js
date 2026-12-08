@@ -116,7 +116,8 @@
   }
   const owOf = (T, t) => OW[t] !== undefined ? OW[t] : +(T[t].sos * 100).toFixed(1);
   // Standings: wins, then opponent win % (OW%, same as the league sheet), then net points
-  const standingsOrder = T => STAND ? STAND.map(x => x.team).filter(t => T[t]) : [...TEAMS].sort((a, b) => T[b].w - T[a].w || T[a].l - T[b].l || (owOf(T, b) - owOf(T, a)) || (T[b].net - T[a].net));
+  const preOrder = () => !ARCH && PRE && PRE.season === SEASON && PRE.teams && !G.some(g => g.final) ? PRE.teams.map(r => r.team) : null;
+  const standingsOrder = T => preOrder() ? preOrder().filter(t => T[t]).concat(Object.keys(T).filter(t => !preOrder().includes(t))) : STAND ? STAND.map(x => x.team).filter(t => T[t]) : [...TEAMS].sort((a, b) => T[b].w - T[a].w || T[a].l - T[b].l || (owOf(T, b) - owOf(T, a)) || (T[b].net - T[a].net));
   function playoffStatus(T) {
     const elig = TEAMS.filter(t => !C.ineligible.includes(t)), N = C.playoffSpots;
     const left = t => Math.max(0, C.regularSeasonWeeks - (T[t].w + T[t].l));
@@ -315,7 +316,7 @@
   }
   function teams() {
     const T = table(latestWeek());
-    return head(esc(C.season), 'Teams', `${TEAMS.length} teams · sorted by standings`) + '<div class=teams>' + standingsOrder(T).map((t, i) => `<a class=teamcard href="${tlink(t)}">${logo(t, true)}<div class=tm><div><div class=n>${esc(t)}</div><div class=u>${esc(USER[t] || '')}</div><div class=rec style="margin:4px 0 0">${recAt(T, t)}</div></div></div><span class=seed>${i + 1}</span></a>`).join('') + '</div>';
+    return head(esc(C.season), 'Teams', `${TEAMS.length} teams · sorted by ${preOrder() ? "preseason ranking" : "standings"}`) + '<div class=teams>' + standingsOrder(T).map((t, i) => `<a class=teamcard href="${tlink(t)}">${logo(t, true)}<div class=tm><div><div class=n>${esc(t)}</div><div class=u>${esc(USER[t] || '')}</div><div class=rec style="margin:4px 0 0">${recAt(T, t)}</div></div></div><span class=seed>${i + 1}</span></a>`).join('') + '</div>';
   }
   function team(t) {
     if (!TEAMS.includes(t)) return head('Teams', 'Team not found');
