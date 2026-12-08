@@ -214,11 +214,28 @@
     o.forEach((t, i) => {
       const d = T[t], ok = !C.ineligible.includes(t); if (ok) elig++;
       const fin = STAND && (STAND.find(x => x.team === t) || {}).finish;
-      const st = fin ? `<span class="pill ${/champion/i.test(fin) ? 'p-cl' : 'p-el'}">${esc(fin)}</span>` : seedOf(t) ? `<span class="pill p-cl">No. ${seedOf(t)} seed</span>` : S[t] === 'CLINCHED' ? '<span class="pill p-cl">Clinched</span>' : S[t] === 'ELIMINATED' ? '<span class="pill p-el">Eliminated</span>' : S[t] === 'INELIGIBLE' ? '<span class="pill p-el">Ineligible</span>' : '';
+      const st = fin ? `<span class="pill ${/champion/i.test(fin) ? 'p-cl' : 'p-el'}">${esc(fin)}</span>` : seedOf(t) && !preOrder() ? `<span class="pill p-cl">No. ${seedOf(t)} seed</span>` : S[t] === 'CLINCHED' ? '<span class="pill p-cl">Clinched</span>' : S[t] === 'ELIMINATED' ? '<span class="pill p-el">Eliminated</span>' : S[t] === 'INELIGIBLE' ? '<span class="pill p-el">Ineligible</span>' : '';
       h += `<tr class="${ok && elig <= C.playoffSpots ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l>${teamLine(t)}</td><td class=big>${d.w}-${d.l}</td>${compact ? '' : `<td>${d.wp.toFixed(3).replace(/^0/, '')}</td><td>${d.pf}</td><td>${d.pa}</td>`}<td class="${d.net > 0 ? 'pos' : d.net < 0 ? 'neg' : ''}">${sign(d.net)}</td><td>${owOf(T, t).toFixed(1)}</td>${compact ? '' : `<td>${f1(d.ppg)}</td><td>${f1(d.papg)}</td><td>${d.ppgRk}</td><td>${d.papgRk}</td><td>${d.sosRk}</td>`}<td>${d.streak}</td>${compact ? '' : `<td class=l><div class=form style="margin:0">${d.res.slice(-5).map(r => `<span class=${r.r} title="Wk ${r.wk} vs ${esc(r.opp)} ${r.pf}-${r.pa}">${r.r}</span>`).join('')}</div></td><td class=l>${st}</td>`}</tr>`;
       if (ok && elig === C.playoffSpots && i < o.length - 1) h += `<tr class=cutlbl><td colspan=${cols}>▲ Playoff line</td></tr>`;
     });
     return h + '</tbody></table></div>' + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '');
+  }
+  /* Home page hub: a small preview of each tab */
+  function hub(T) {
+    const pre = !G.some(g => g.final), o = standingsOrder(T);
+    const card = (title, href, more, body) => `<div class="card gl hcard"><div class=hh><h3>${title}</h3><a href="${href}">${more} ›</a></div>${body}</div>`;
+    const preMap = {}; if (pre && PRE && PRE.season === SEASON) (PRE.teams || []).forEach(r => preMap[r.team] = r);
+    const stand = o.slice(0, 5).map((t, i) => `<a class=hrow href="${tlink(t)}"><span class=hrk>${i + 1}</span>${logo(t)}<span class=hn><b>${esc(t)}</b><small>${esc(USER[t] || '')}</small></span><span class=hv>${pre && preMap[t] ? f1(preMap[t].wins) + '<small> proj W</small>' : `${T[t].w}-${T[t].l}`}</span></a>`).join('');
+    const wk = ARCH ? latestWeek() : (nextWeek() || latestWeek()), gs = G.filter(g => g.wk === wk);
+    const sched = gs.length ? gs.slice(0, 4).map(g => `<a class="hrow hg" href="#/schedule/${wk}">${logo(g.a)}<span class=hn><b>${esc(g.a)}</b></span><span class=hs>${g.final ? `${g.sa}-${g.sb}` : 'at'}</span><span class="hn r"><b>${esc(g.b)}</b></span>${logo(g.b)}</a>`).join('') + (gs.length > 4 ? `<div class=hmore>+${gs.length - 4} more games in Week ${wk}</div>` : '')
+      : `<div class=hmore>No games posted yet.</div>`;
+    const news = ARTICLES.slice(1, 4).map(a => `<a class="hrow hnews" href="#/news/${akey(a)}"><span class=hn><small>${aeyebrow(a)}${a.date ? ' · ' + esc(a.date) : ''}</small><b>${esc(a.title)}</b></span></a>`).join('') || '<div class=hmore>More stories coming soon.</div>';
+    const teams = `<div class=hlogos>${o.map(t => `<a href="${tlink(t)}" title="${esc(t)}">${logo(t)}</a>`).join('')}</div>`;
+    return `<h2 class=sec>Around the League</h2><div class=hub>${card('Standings', '#/standings', 'Full table', stand)}${card(`Schedule · Week ${wk}`, `#/schedule/${wk}`, 'All games', sched)}${card('News', '#/news', 'All news', news)}${card('Coaches', '#/coaches', 'Leaderboard', '<div id=hubcoaches><div class=hmore>Loading…</div></div>')}${card('Teams', '#/teams', 'All teams', teams)}</div>`;
+  }
+  function fillHubCoaches() {
+    careers().then(({ list }) => setTimeout(() => { const el = document.getElementById('hubcoaches'); if (!el) return;
+      el.innerHTML = list.slice(0, 5).map(c => `<a class=hrow href="#/coach/${encodeURIComponent(c.c)}"><span class=hrk>${c.rank}</span>${ovrBadge(c.rating)}<span class=hn><b>${esc(c.c)}</b><small>${esc(c.rating.tier)} · ${c.w + c.pw}-${c.l + c.pl}</small></span>${c.titles ? `<span class="hv gold-t">${'★'.repeat(c.titles)}</span>` : ''}</a>`).join(''); }, 0)).catch(() => {});
   }
   function home() {
     const w = latestWeek(), T = table(w), Tb = table(w - 1), nw = nextWeek(), art = ARTICLES[0];
@@ -237,18 +254,15 @@
     if (!G.some(x => x.final)) {
       // Preseason: no final scores yet (draft / schedule week)
       const wk1 = G.filter(x => x.wk === 1);
-      h += wk1.length ? `<h2 class=sec>Week 1 Matchups <a href="#/schedule/1">Schedule ›</a></h2><div class=games>${wk1.map(x => gameCard(x, T)).join('')}</div>`
+      h += wk1.length ? (fillHubCoaches(), hub(T))
         : `<div class="card gl preseason"><div class=eyebrow>${esc(C.season)} · ${esc(C.game || '')}</div><h2 class=sec style="margin-top:6px">Kickoff is coming</h2><p>The schedule goes up here as soon as the draft wraps. ${C.regularSeasonWeeks} regular-season weeks, then the top ${C.playoffSpots} make the playoffs.</p></div>`;
-      if (ARTICLES.length > 1) h += `<h2 class=sec>More News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(1, 4).map(x => newsItem(x, true)).join('')}</div>`;
+      if (!wk1.length && ARTICLES.length > 1) h += `<h2 class=sec>More News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(1, 4).map(x => newsItem(x, true)).join('')}</div>`;
       return h;
     }
     h += `<div class=leaders4>${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}${ld('Top Offense', off, f1(T[off].ppg), 'points per game')}${ld('Top Defense', def, f1(T[def].papg), 'allowed per game')}${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}</div>`;
     h += playoffStrip();
-    h += `<h2 class=sec>Week ${w} Scoreboard <a href="#/schedule/${w}">All scores ›</a></h2><div class=games>${G.filter(x => x.wk === w).map(x => gameCard(x, Tb)).join('')}</div>`;
-    h += `<div class=grid2><div><h2 class=sec>Standings <a href="#/standings">Full table ›</a></h2>${standingsTable(T, true)}</div>
-      <div>${ARTICLES.length > 1 ? `<h2 class=sec>More News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(1, 3).map(x => newsItem(x, true)).join('')}</div>` : ''}
-      ${PO ? `<h2 class=sec>Playoff Seeds <a href="#/playoffs">Bracket ›</a></h2><div class="card gl">${PO.seeds.map((t, i) => t ? `<a class="seed flat" href="${tlink(t)}"><span class=n>${i + 1}</span>${logo(t)}<div><div class=t>${esc(t)}</div><div class=u>${esc(USER[t] || '')} · ${recAt(T, t)}</div></div></a>` : '').join('')}</div>` : ''}</div></div>`;
-    if (nw && G.some(x => x.wk === nw)) h += `<h2 class=sec>Up Next · Week ${nw} <a href="#/schedule">Schedule ›</a></h2><div class=games>${G.filter(x => x.wk === nw).map(x => gameCard(x, table(nw - 1))).join('')}</div>`;
+    fillHubCoaches();
+    h += hub(T);
     return h;
   }
   function scores(w) {
@@ -348,13 +362,25 @@
   const poGame = r => { const [a, ua, sa, b, ub, sb, type, matchup, winner] = r; const A = String(a || '').trim(), B = String(b || '').trim(), x = num(sa), y = num(sb);
     const final = x !== null && y !== null && !(x === 0 && y === 0 && !/forfeit/i.test(type || ''));
     return { a: A, b: B, ua, ub, sa: x, sb: y, type: String(type || '').trim() || 'Played', matchup: String(matchup || '').trim(), final, winner: String(winner || '').trim() || (final ? (x > y ? A : B) : '') }; };
-  const seedOf = t => PO && (ARCH || G.some(g => g.final)) ? PO.seeds.indexOf(t) + 1 : 0;
+  // Preseason: seeds come from the preseason rankings (the sheet's bracket is still sorted 0-0 alphabetically)
+  const projSeeds = () => { const o = preOrder(); return o ? o.filter(t => !C.ineligible.includes(t)).slice(0, C.playoffSpots) : null; };
+  const seedOf = t => { const ps = projSeeds(); if (ps) return ps.indexOf(t) + 1; return PO && (ARCH || G.some(g => g.final)) ? PO.seeds.indexOf(t) + 1 : 0; };
   function bracketGame(g) {
     const row = (t, s) => { const sd = seedOf(t), win = g.final && g.winner === t, lose = g.final && g.winner && g.winner !== t;
       return `<a class="brow ${win ? 'w' : ''} ${lose ? 'l' : ''}" href="${t ? tlink(t) : '#/playoffs'}"><span class=sd>${sd || ''}</span>${t ? logo(t) : '<span class="logo ph"></span>'}<span class=bn><b>${esc(t || 'TBD')}</b><small>${esc(USER[t] || '')}</small></span><span class=bs>${g.final ? s : ''}</span></a>`; };
     return `<div class=bgame><div class=bm>${[esc(g.matchup || ''), g.final ? 'Final' : ''].filter(Boolean).join(' · ')} ${g.final ? typePill(g) : ''}</div>${row(g.a, g.sa)}${row(g.b, g.sb)}</div>`;
   }
   function playoffs() {
+    const ps = projSeeds();
+    if (ps && ps.length === 8) {
+      const q = [[0, 7], [3, 4], [1, 6], [2, 5]].map(([x, y]) => ({ a: ps[x], b: ps[y], matchup: `#${x + 1} vs #${y + 1}`, final: false }));
+      const tb = (n, m) => Array.from({ length: n }, (_, i) => ({ a: '', b: '', matchup: m[i] || '', final: false }));
+      const cols = [{ name: 'Quarterfinals', games: q }, { name: 'Semifinals', games: tb(2, PO && !PO.reseed ? ['1/8 vs 4/5', '2/7 vs 3/6'] : ['Reseeded', 'Reseeded']) }, { name: 'Championship', games: tb(1, ['Title game']) }];
+      return head(esc(C.season), 'Playoffs', `Projected field from the preseason rankings · ${C.playoffSpots} teams make it`) +
+        `<div class=bracket style="grid-template-columns:repeat(3,1fr) .8fr">${cols.map((c, i) => `<div class="bcol${i < 2 ? ' hasnext' : ''}"><div class=bh>${esc(c.name)}</div><div class=bgames>${c.games.map(bracketGame).join('')}</div></div>`).join('')}
+        <div class="bcol champ"><div class=bh>Champion</div><div class=bgames><div class=trophy><img src="assets/crest.svg" alt=""><div class=cn>TBD</div><div class=cu>${esc(C.season)} champion</div></div></div></div></div>
+        <div class=note>This is a projection, not the real bracket. Seeds update from the standings once games are played.</div>`;
+    }
     if (!PO) return head(esc(C.season), 'Playoffs', 'The playoff field will appear here once seeds are set.');
     const R = PO.rounds.map(r => ({ name: r.name, note: r.note, games: r.games.map(poGame) }));
     const tbd = (n, m) => Array.from({ length: n }, (_, i) => ({ a: '', b: '', matchup: m[i] || '', final: false }));
@@ -375,7 +401,8 @@
     return h;
   }
   function playoffStrip() {
-    if (!PO) return '';
+    const rs = G.filter(g => g.wk <= C.regularSeasonWeeks);
+    if (!PO || (!ARCH && !(rs.length && rs.every(g => g.final)))) return '';
     const R = PO.rounds.map(r => r.games.map(poGame));
     let cur = R.length - 1; while (cur > 0 && !R[cur].length) cur--;
     if (!R[cur] || !R[cur].length) return '';
