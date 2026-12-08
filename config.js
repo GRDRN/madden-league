@@ -19,7 +19,7 @@ window.SEASONS = [
     sheet: "https://docs.google.com/spreadsheets/d/1RleavAfxy4KUsQW-8lCtGyb86UeqB6p1-yu-DQGeEuo/edit",
     // The Season 4 draft board lives on the Season 3 sheet's "S4 Draft" tab
     draftSheet: "https://docs.google.com/spreadsheets/d/11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg/edit",
-    weeks: 12, regularSeasonWeeks: 12, playoffSpots: 8, gamesPerWeek: 11,
+    weeks: 12, regularSeasonWeeks: 12, playoffSpots: 8, gamesPerWeek: 12,
     ineligible: []                        // extra teams that can't make the playoffs (the sheet's Playoffs tab also lists them)
   },
   {
