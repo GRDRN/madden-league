@@ -232,8 +232,12 @@ footer .admin{margin-left:auto;color:#151515;font-size:12px}
   nav a{flex:none;padding:10px 11px;font-size:14px}
   header{position:static}
   main{padding:24px 14px 40px}
-  .games{grid-template-columns:1fr}
-  .game{padding:6px 14px 0}.game .tag{margin:0 -14px;padding:8px 14px}.game .row.w::before{left:-14px}
+  .games{grid-template-columns:1fr 1fr;gap:8px}
+  .game{padding:2px 9px 0;min-width:0}.game .tag{margin:0 -9px;padding:6px 9px;font-size:9.5px;letter-spacing:1.2px;gap:4px}
+  .game .row{padding:8px 0;gap:4px}.game .row.w::before{left:-9px;border-width:4px;margin-top:-4px}
+  .game .tm{gap:7px}.game .tm>div{min-width:0}.game .logo{width:30px;height:13px}
+  .game .tm .n{font-size:14.5px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game .tm .u{font-size:10.5px}.game .tm .rec{font-size:11px}
+  .game .sc{font-size:22px;min-width:24px}.game .tag .pill{font-size:8.5px;padding:2px 4px;letter-spacing:1px}
 }
 
 /* playoffs */
