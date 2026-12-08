@@ -1,0 +1,224 @@
+{
+ "season": "s4",
+ "title": "Preseason Rankings",
+ "updated": "2026-12-08",
+ "note": "Projected from every regular-season game of Seasons 1-3, simulated 20,000 times over the Season 4 schedule. Coaches with no GML games are treated as average.",
+ "teams": [
+  {
+   "rank": 1,
+   "team": "Patriots",
+   "user": "xSHEFFx",
+   "wins": 9.6,
+   "playoffs": 98,
+   "title": 34.1,
+   "note": "25-3 career and back in New England, where he went 12-0. The bar everyone else is measured against."
+  },
+  {
+   "rank": 2,
+   "team": "Lions",
+   "user": "NWR_HellcatFin73",
+   "wins": 9.4,
+   "playoffs": 98,
+   "title": 30.7,
+   "note": "24-4 with four different teams and still no ring. Week 4 in Foxborough decides the No. 1 seed."
+  },
+  {
+   "rank": 3,
+   "team": "Eagles",
+   "user": "FreeTisMs",
+   "wins": 7.8,
+   "playoffs": 80,
+   "title": 8.3,
+   "note": "9-1 and a title-game trip last year. 0-4 with 21 points against the top two coaches, and he sees both by Week 7."
+  },
+  {
+   "rank": 4,
+   "team": "Titans",
+   "user": "Opie1514",
+   "wins": 7.8,
+   "playoffs": 79,
+   "title": 8.4,
+   "note": "The defending champ takes over the Titans. 2-0 against xSHEFFx, who visits in Week 12."
+  },
+  {
+   "rank": 5,
+   "team": "Bears",
+   "user": "Tk_2Shiesty",
+   "wins": 7.7,
+   "playoffs": 74,
+   "title": 5.7,
+   "note": "18-10 and three straight playoff trips. Quietly one of the safest bets in the league."
+  },
+  {
+   "rank": 6,
+   "team": "Broncos",
+   "user": "BongR1P911",
+   "wins": 7.2,
+   "playoffs": 63,
+   "title": 3.5,
+   "note": "Back after leaving mid-Season 3, and 10-5 for his career. Tk_2Shiesty is 2-0 against him."
+  },
+  {
+   "rank": 7,
+   "team": "Texans",
+   "user": "Luuda21",
+   "wins": 6.8,
+   "playoffs": 54,
+   "title": 2.8,
+   "note": "Two playoff trips in two seasons. Opens with a quarterfinal rematch against FreeTisMs."
+  },
+  {
+   "rank": 8,
+   "team": "Jaguars",
+   "user": "PookieJones89",
+   "wins": 6.5,
+   "playoffs": 38,
+   "title": 1.1,
+   "note": "No GML games on the books yet, so the model calls it a coin flip. Lands at the 8 line."
+  },
+  {
+   "rank": 9,
+   "team": "Raiders",
+   "user": "MYSTIC_2k",
+   "wins": 6.2,
+   "playoffs": 32,
+   "title": 0.9,
+   "note": "Another blank slate. The model has nothing to go on, and the Raiders have something to prove."
+  },
+  {
+   "rank": 10,
+   "team": "Rams",
+   "user": "Jr_mastertater",
+   "wins": 6.0,
+   "playoffs": 28,
+   "title": 0.8,
+   "note": "The 8 seed who knocked out the 9-1 Chiefs last year. Gets Hellcat again in Week 12."
+  },
+  {
+   "rank": 11,
+   "team": "Chargers",
+   "user": "",
+   "wins": 5.9,
+   "playoffs": 24,
+   "title": 0.8,
+   "note": "Coach to be named. Ranked on a coin-flip projection until someone takes the job."
+  },
+  {
+   "rank": 12,
+   "team": "Giants",
+   "user": "HitEmUpGunzZ",
+   "wins": 5.8,
+   "playoffs": 25,
+   "title": 0.8,
+   "note": "No GML record under this gamertag yet. A coin-flip projection for now."
+  },
+  {
+   "rank": 13,
+   "team": "Vikings",
+   "user": "xShefxBoyardeeX",
+   "wins": 5.8,
+   "playoffs": 23,
+   "title": 0.6,
+   "note": "14-14 career with a Season 1 title-game trip. Hosts the champ in Week 1 and beat him 14-13 last year."
+  },
+  {
+   "rank": 14,
+   "team": "Ravens",
+   "user": "Dj_Kibby",
+   "wins": 5.6,
+   "playoffs": 17,
+   "title": 0.4,
+   "note": "Takes over a Ravens team that went 9-1. The roster is good. Now the defense has to show up."
+  },
+  {
+   "rank": 15,
+   "team": "Packers",
+   "user": "Ofcitslogan",
+   "wins": 5.5,
+   "playoffs": 20,
+   "title": 0.7,
+   "note": "Last pick in the draft and the toughest schedule in the league. Nowhere to go but up."
+  },
+  {
+   "rank": 16,
+   "team": "Steelers",
+   "user": "THE_BlackMomba42",
+   "wins": 5.5,
+   "playoffs": 14,
+   "title": 0.2,
+   "note": "From 2-8 to 6-4 and a playoff trip last year. Another jump like that changes this list."
+  },
+  {
+   "rank": 17,
+   "team": "Seahawks",
+   "user": "KnightTrain41",
+   "wins": 5.2,
+   "playoffs": 11,
+   "title": 0.1,
+   "note": "Moves from the Raiders to the Seahawks. Needs a fast start to get into the race."
+  },
+  {
+   "rank": 18,
+   "team": "Chiefs",
+   "user": "CrumbsterPlayz",
+   "wins": 5.0,
+   "playoffs": 8,
+   "title": 0.1,
+   "note": "Inherits Hellcat's 9-1 Chiefs. Lost 7-3 to the Commanders last year, and has to visit them in Week 9."
+  },
+  {
+   "rank": 19,
+   "team": "Bills",
+   "user": "MexicanFrog23",
+   "wins": 4.8,
+   "playoffs": 7,
+   "title": 0.1,
+   "note": "Inherits the champion Bills. Fourth team in four seasons. The roster says contender, the record says prove it."
+  },
+  {
+   "rank": 20,
+   "team": "Cowboys",
+   "user": "BillyBadBoy9010",
+   "wins": 4.3,
+   "playoffs": 3,
+   "title": 0.0,
+   "note": "Played the toughest schedule in the league as a rookie. Year two is the time to jump."
+  },
+  {
+   "rank": 21,
+   "team": "Falcons",
+   "user": "xdeedle84x",
+   "wins": 4.1,
+   "playoffs": 2,
+   "title": 0.0,
+   "note": "Three losses by a field goal or less last year. Close the close ones and this number moves."
+  },
+  {
+   "rank": 22,
+   "team": "Bengals",
+   "user": "UNCBBY",
+   "wins": 3.9,
+   "playoffs": 2,
+   "title": 0.0,
+   "note": "2-8 as a rookie against a brutal schedule. The Bengals are a fresh start."
+  },
+  {
+   "rank": 23,
+   "team": "49ers",
+   "user": "sunshine542454",
+   "wins": 3.9,
+   "playoffs": 1,
+   "title": 0.0,
+   "note": "Back with the 49ers, the team from Season 1. Projects at the bottom. Loves proving models wrong, hopefully."
+  },
+  {
+   "rank": 24,
+   "team": "Commanders",
+   "user": "bigkountry2040",
+   "wins": 3.8,
+   "playoffs": 1,
+   "title": 0.0,
+   "note": "Had the No. 1 pick and took the Commanders again. Fourth straight season. We respect it. The model doesn't."
+  }
+ ]
+}

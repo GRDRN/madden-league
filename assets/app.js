@@ -257,9 +257,15 @@
     return head('Schedule & Scores', `Week ${w}`, w > C.regularSeasonWeeks ? 'Postseason' : `Regular season · ${gs.filter(g => g.final).length} of ${gs.length || C.gamesPerWeek || 9} games final`) + weekPicker('schedule', w) +
       (gs.length ? `<div class=games>${gs.map(g => gameCard(g, Tb)).join('')}</div>` : `<div class="card loading">${ARCH ? `No scores were kept for week ${w}.` : `Matchups for week ${w} haven't been posted yet.`}</div>`) + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '');
   }
+  function preseasonTable() {
+    if (ARCH || G.some(g => g.final) || !PRE || PRE.season !== SEASON || !PRE.teams) return '';
+    return `<h2 class=sec>${esc(PRE.title || 'Preseason Rankings')}</h2><div class="card gl tblwrap"><table class="tbl pre"><thead><tr><th>#</th><th class=l>Team</th><th>Proj. Wins</th><th>Playoffs</th><th>Title</th><th class=l>The Take</th></tr></thead><tbody>` +
+      PRE.teams.map(r => `<tr class="${r.rank <= C.playoffSpots ? 'in' : ''}"><td class=rk>${r.rank}</td><td class=l>${teamLine(r.team)}</td><td class=big>${f1(r.wins)}</td><td>${r.playoffs < 1 ? '<1' : r.playoffs}%</td><td>${r.title < 1 ? '<1' : Math.round(r.title)}%</td><td class="l take">${esc(r.note || '')}</td></tr>` + (r.rank === C.playoffSpots ? `<tr class=cutlbl><td colspan=6>▲ Projected playoff line</td></tr>` : '')).join('') +
+      `</tbody></table></div>${PRE.note ? `<div class=note>${esc(PRE.note)}</div>` : ''}<h2 class=sec>Standings</h2>`;
+  }
   function standings() {
     const w = latestWeek(), T = table(w);
-    return head(esc(C.season), 'Standings', ARCH ? `Final regular season · ${esc(C.game || '')}` : `Through week <b>${w}</b> · Top <b>${C.playoffSpots}</b> make the playoffs`) + standingsTable(T) +
+    return head(esc(C.season), 'Standings', ARCH ? `Final regular season · ${esc(C.game || '')}` : (G.some(g => g.final) ? `Through week <b>${w}</b>` : 'Preseason') + ` · Top <b>${C.playoffSpots}</b> make the playoffs`) + preseasonTable() + standingsTable(T) +
       `<div class=note>Ties are broken by opponent win % (OW%, the average record of the teams you've played), then net points, the same as the league sheet. Forfeits count as a win or loss in the record but are left out of per-game averages and offense/defense ranks.${ARCH ? '' : ' This season scores them 1-0, so they add 1 to net points.'}</div>`;
   }
 
@@ -341,7 +347,7 @@
   const poGame = r => { const [a, ua, sa, b, ub, sb, type, matchup, winner] = r; const A = String(a || '').trim(), B = String(b || '').trim(), x = num(sa), y = num(sb);
     const final = x !== null && y !== null && !(x === 0 && y === 0 && !/forfeit/i.test(type || ''));
     return { a: A, b: B, ua, ub, sa: x, sb: y, type: String(type || '').trim() || 'Played', matchup: String(matchup || '').trim(), final, winner: String(winner || '').trim() || (final ? (x > y ? A : B) : '') }; };
-  const seedOf = t => PO ? PO.seeds.indexOf(t) + 1 : 0;
+  const seedOf = t => PO && (ARCH || G.some(g => g.final)) ? PO.seeds.indexOf(t) + 1 : 0;
   function bracketGame(g) {
     const row = (t, s) => { const sd = seedOf(t), win = g.final && g.winner === t, lose = g.final && g.winner && g.winner !== t;
       return `<a class="brow ${win ? 'w' : ''} ${lose ? 'l' : ''}" href="${t ? tlink(t) : '#/playoffs'}"><span class=sd>${sd || ''}</span>${t ? logo(t) : '<span class="logo ph"></span>'}<span class=bn><b>${esc(t || 'TBD')}</b><small>${esc(USER[t] || '')}</small></span><span class=bs>${g.final ? s : ''}</span></a>`; };
@@ -397,7 +403,7 @@
     return d;
   }
   /* ---------- careers (all seasons, by coach) ---------- */
-  let BIOS = null, CAREERS = null;
+  let BIOS = null, CAREERS = null, PRE = null;
   const clink = u => u ? `<a class=coach href="#/coach/${encodeURIComponent(canon(u))}">${esc(canon(u))}</a>` : '';
   async function careers() {
     if (CAREERS) return CAREERS;
@@ -434,7 +440,8 @@
       // finishes from the recorded standings
       (d.STAND || []).forEach(x => { const u = userOf(x.team); const c = coaches[u]; const ln = c && c.lines.find(y => y.s === s && y.team === x.team); if (ln && x.finish) ln.finish = x.finish; });
       // playoffs
-      if (d.PO) {
+      const regDone = !!d.ARCH || (d.G.some(g => g.wk <= (s.regularSeasonWeeks || s.weeks)) && d.G.filter(g => g.wk <= (s.regularSeasonWeeks || s.weeks)).every(g => g.final));
+      if (d.PO && regDone) {
         const R = d.PO.rounds.map(r => ({ name: r.name, games: r.games.map(poGame) }));
         const inPO = new Set();
         (d.PO.seeds || []).forEach((t, i) => { if (!t) return; inPO.add(t); const u = userOf(t); const ln = coaches[u] && coaches[u].lines.find(y => y.s === s && y.team === t); if (ln) ln.seed = i + 1; });
@@ -639,6 +646,7 @@
 
   async function init() {
     try { BIOS = await fetch('data/coach-bios.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { BIOS = null; }
+    try { PRE = await fetch('data/preseason.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { PRE = null; }
     try { SUM = await fetch('data/team-summaries.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { SUM = null; }
     if (L.adminUrl) { const a = document.getElementById('admin'); a.href = L.adminUrl; a.hidden = false; }
     window.addEventListener('hashchange', () => route());
