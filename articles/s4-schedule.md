@@ -2,7 +2,7 @@
 
 **Season 4 · Schedule Release · 24 teams, 12 weeks, 144 games**
 
-Clear your Sundays. The Season 4 schedule is out: **24 coaches, 12 weeks, 12 games a week, and nobody plays the same team twice.** Top 8 make the playoffs. Everyone else gets to explain themselves in the group chat.
+Clear your Sundays. The Season 4 schedule is out: **24 coaches, 12 weeks, 12 games a week, and nobody plays the same team twice.** **Top 12 make the playoffs, and the top 4 get a first-round bye.** Everyone else gets to explain themselves in the group chat.
 
 I ran the whole thing through the machine. Every regular-season game from the first three seasons went in: each coach's win rate, scoring margin, and how much of it is real versus a small sample. Then I played the Season 4 schedule **20,000 times.** The numbers below come from that. The jokes are all mine.
 
@@ -25,7 +25,7 @@ Here's the part that makes this fun. The schedule handed these two **nine of the
 
 xSHEFFx leads the series 2-1. Both of his wins came in Season 2: 10-3 in Week 9, then **24-13 in the championship game.** Hellcat got one back last year, when his Chiefs smacked xSHEFFx's Titans 24-3.
 
-The model gives the Patriots a 47% chance at the No. 1 seed and the Lions 34%. Whoever wins in Foxborough probably takes the bye spot and home field with it. Hellcat has been waiting two years for this one.
+The model gives the Patriots a 46% chance at the No. 1 seed and the Lions 34%. Both should get a bye, but whoever wins in Foxborough probably takes the top seed and home field with it. Hellcat has been waiting two years for this one.
 
 ## Week 12: Patriots at Titans
 
@@ -77,40 +77,52 @@ Ofcitslogan took the last pick of the draft, and the schedule had more jokes rea
 
 ## The projections
 
-Here's how 20,000 simulated seasons shook out. "Playoffs" is the chance of finishing in the top 8.
+Here's how 20,000 simulated seasons shook out. "Playoffs" is the chance of finishing in the top 12.
 
+No GML games on the books yet, so the model calls it a coin flip. Projects as the 8 seed.
+No GML record under this gamertag yet. A coin-flip projection puts the Giants right on the 12 line.
 | # | Team | Coach | Proj. wins | Playoffs | Title |
 |---|---|---|---|---|---|
-| 1 | Patriots | xSHEFFx | 9.6 | 98% | 34% |
-| 2 | Lions | NWR_HellcatFin73 | 9.4 | 98% | 31% |
-| 3 | Eagles | FreeTisMs | 7.8 | 80% | 8% |
-| 4 | Titans | Opie1514 | 7.8 | 79% | 8% |
-| 5 | Bears | Tk_2Shiesty | 7.7 | 74% | 6% |
-| 6 | Broncos | BongR1P911 | 7.2 | 63% | 4% |
-| 7 | Texans | Luuda21 | 6.8 | 54% | 3% |
-| 8 | Jaguars | PookieJones89 | 6.5 | 38% | 1% |
-| 9 | Raiders | MYSTIC_2k | 6.2 | 32% | 1% |
-| 10 | Rams | Jr_mastertater | 6.0 | 28% | 1% |
-| 11 | Chargers | Coach TBA | 5.9 | 24% | 1% |
-| 12 | Giants | HitEmUpGunzZ | 5.8 | 25% | 1% |
-| 13 | Vikings | xShefxBoyardeeX | 5.8 | 23% | 1% |
-| 14 | Ravens | Dj_Kibby | 5.6 | 17% | <1% |
-| 15 | Packers | Ofcitslogan | 5.5 | 20% | 1% |
-| 16 | Steelers | THE_BlackMomba42 | 5.5 | 14% | <1% |
-| 17 | Seahawks | KnightTrain41 | 5.2 | 11% | <1% |
-| 18 | Chiefs | CrumbsterPlayz | 5.0 | 8% | <1% |
-| 19 | Bills | MexicanFrog23 | 4.8 | 7% | <1% |
-| 20 | Cowboys | BillyBadBoy9010 | 4.3 | 3% | <1% |
-| 21 | Falcons | xdeedle84x | 4.1 | 2% | <1% |
-| 22 | Bengals | UNCBBY | 3.9 | 2% | <1% |
-| 23 | 49ers | sunshine542454 | 3.9 | 1% | <1% |
-| 24 | Commanders | bigkountry2040 | 3.8 | 1% | <1% |
+| 1 | Patriots | xSHEFFx | 9.6 | >99% | 36% |
+| 2 | Lions | NWR_HellcatFin73 | 9.4 | >99% | 32% |
+| 3 | Eagles | FreeTisMs | 7.8 | 93% | 8% |
+| 4 | Titans | Opie1514 | 7.8 | 93% | 8% |
+| 5 | Bears | Tk_2Shiesty | 7.7 | 90% | 5% |
+| 6 | Broncos | BongR1P911 | 7.2 | 84% | 3% |
+| 7 | Texans | Luuda21 | 6.8 | 79% | 2% |
+| 8 | Jaguars | PookieJones89 | 6.4 | 66% | 1% |
+| 9 | Raiders | MYSTIC_2k | 6.2 | 60% | <1% |
+| 10 | Rams | Jr_mastertater | 6.0 | 56% | <1% |
+| 11 | Chargers | Coach TBA | 5.9 | 53% | <1% |
+| 12 | Giants | HitEmUpGunzZ | 5.8 | 52% | <1% |
+| 13 | Vikings | xShefxBoyardeeX | 5.8 | 49% | <1% |
+| 14 | Ravens | Dj_Kibby | 5.6 | 39% | <1% |
+| 15 | Packers | Ofcitslogan | 5.5 | 45% | <1% |
+| 16 | Steelers | THE_BlackMomba42 | 5.5 | 34% | <1% |
+| 17 | Seahawks | KnightTrain41 | 5.2 | 28% | <1% |
+| 18 | Chiefs | CrumbsterPlayz | 5.0 | 22% | <1% |
+| 19 | Bills | MexicanFrog23 | 4.8 | 20% | <1% |
+| 20 | Cowboys | BillyBadBoy9010 | 4.3 | 10% | <1% |
+| 21 | Falcons | xdeedle84x | 4.1 | 9% | <1% |
+| 22 | Bengals | UNCBBY | 3.9 | 6% | <1% |
+| 23 | 49ers | sunshine542454 | 3.9 | 6% | <1% |
+| 24 | Commanders | bigkountry2040 | 3.8 | 5% | <1% |
 
 A word of warning about the middle of that table. The model has no GML games for the Jaguars, Raiders, Giants and Packers coaches, and the Chargers don't have a coach yet. It treats them all as a coin flip. That's why they sit in the middle. Any one of them could be this year's Opie1514, who arrived with no history and left with the trophy.
 
 ## The bracket, if it plays out like this
 
-**Quarterfinals**
+Twelve teams get in. Seeds 1 through 4 sit out the first weekend, and the bracket reseeds after every round, so the top seed always gets the lowest team left.
+
+**Byes:** No. 1 Patriots, No. 2 Lions, No. 3 Eagles, No. 4 Titans.
+
+**Wild Card**
+- No. 5 Bears over No. 12 Giants
+- No. 6 Broncos over No. 11 Chargers
+- No. 7 Texans over No. 10 Rams
+- No. 8 Jaguars over No. 9 Raiders. A true coin flip between two coaches the model knows nothing about.
+
+**Divisional**
 - No. 1 Patriots over No. 8 Jaguars
 - No. 4 Titans over No. 5 Bears
 - No. 2 Lions over No. 7 Texans
@@ -124,7 +136,7 @@ A word of warning about the middle of that table. The model has no GML games for
 
 ## The official pick
 
-The computer takes the **Patriots, 34% to 31%.** That's basically a coin flip with a slightly heavier side.
+The computer takes the **Patriots, 36% to 32%.** That's basically a coin flip with a slightly heavier side.
 
 My pick? **The Lions.** Hellcat has done everything in this league except finish. Four teams, three playoff trips, 24 wins in 28 games, and no ring. Someone who wins that often isn't going to keep losing in January forever. Week 4 tells us a lot. Week 12 tells us more.
 

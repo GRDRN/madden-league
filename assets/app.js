@@ -275,7 +275,7 @@
   function preseasonTable() {
     if (ARCH || G.some(g => g.final) || !PRE || PRE.season !== SEASON || !PRE.teams) return '';
     return `<h2 class=sec>${esc(PRE.title || 'Preseason Rankings')}</h2><div class="card gl tblwrap"><table class="tbl pre"><thead><tr><th>#</th><th class=l>Team</th><th>Proj. Wins</th><th>Playoffs</th><th>Title</th><th class=l>The Take</th></tr></thead><tbody>` +
-      PRE.teams.map(r => `<tr class="${r.rank <= C.playoffSpots ? 'in' : ''}"><td class=rk>${r.rank}</td><td class=l>${teamLine(r.team)}</td><td class=big>${f1(r.wins)}</td><td>${r.playoffs < 1 ? '<1' : r.playoffs}%</td><td>${r.title < 1 ? '<1' : Math.round(r.title)}%</td><td class="l take">${esc(r.note || '')}</td></tr>` + (r.rank === C.playoffSpots ? `<tr class=cutlbl><td colspan=6>▲ Projected playoff line</td></tr>` : '')).join('') +
+      PRE.teams.map(r => `<tr class="${r.rank <= C.playoffSpots ? 'in' : ''}"><td class=rk>${r.rank}</td><td class=l>${teamLine(r.team)}</td><td class=big>${f1(r.wins)}</td><td>${r.playoffs < 1 ? '<1' : r.playoffs > 99 ? '>99' : Math.round(r.playoffs)}%</td><td>${r.title < 1 ? '<1' : Math.round(r.title)}%</td><td class="l take">${esc(r.note || '')}</td></tr>` + (r.rank === C.playoffSpots ? `<tr class=cutlbl><td colspan=6>▲ Projected playoff line</td></tr>` : '')).join('') +
       `</tbody></table></div>${PRE.note ? `<div class=note>${esc(PRE.note)}</div>` : ''}<h2 class=sec>Standings</h2>`;
   }
   function standings() {
@@ -372,14 +372,18 @@
   }
   function playoffs() {
     const ps = projSeeds();
-    if (ps && ps.length === 8) {
-      const q = [[0, 7], [3, 4], [1, 6], [2, 5]].map(([x, y]) => ({ a: ps[x], b: ps[y], matchup: `#${x + 1} vs #${y + 1}`, final: false }));
+    if (ps && (ps.length === 8 || ps.length === 12)) {
       const tb = (n, m) => Array.from({ length: n }, (_, i) => ({ a: '', b: '', matchup: m[i] || '', final: false }));
-      const cols = [{ name: 'Quarterfinals', games: q }, { name: 'Semifinals', games: tb(2, PO && !PO.reseed ? ['1/8 vs 4/5', '2/7 vs 3/6'] : ['Reseeded', 'Reseeded']) }, { name: 'Championship', games: tb(1, ['Title game']) }];
-      return head(esc(C.season), 'Playoffs', `Projected field from the preseason rankings · ${C.playoffSpots} teams make it`) +
-        `<div class=bracket style="grid-template-columns:repeat(3,1fr) .8fr">${cols.map((c, i) => `<div class="bcol${i < 2 ? ' hasnext' : ''}"><div class=bh>${esc(c.name)}</div><div class=bgames>${c.games.map(bracketGame).join('')}</div></div>`).join('')}
+      const pair = ([x, y]) => ({ a: ps[x], b: ps[y], matchup: `#${x + 1} vs #${y + 1}`, final: false });
+      const cols = ps.length === 12
+        ? [{ name: 'Wild Card', games: [[4, 11], [7, 8], [5, 10], [6, 9]].map(pair) },
+           { name: 'Divisional', games: [0, 3, 1, 2].map(x => ({ a: ps[x], b: '', matchup: `#${x + 1} seed · bye`, final: false })) },
+           { name: 'Semifinals', games: tb(2, ['Reseeded', 'Reseeded']) }, { name: 'Championship', games: tb(1, ['Title game']) }]
+        : [{ name: 'Quarterfinals', games: [[0, 7], [3, 4], [1, 6], [2, 5]].map(pair) }, { name: 'Semifinals', games: tb(2, PO && !PO.reseed ? ['1/8 vs 4/5', '2/7 vs 3/6'] : ['Reseeded', 'Reseeded']) }, { name: 'Championship', games: tb(1, ['Title game']) }];
+      return head(esc(C.season), 'Playoffs', `Projected field from the preseason rankings · ${C.playoffSpots} teams make it${ps.length === 12 ? ' · top 4 get a bye · reseeded every round' : ''}`) +
+        `<div class=bracket style="grid-template-columns:repeat(${cols.length},1fr) .8fr">${cols.map((c, i) => `<div class="bcol${i < cols.length - 1 ? ' hasnext' : ''}"><div class=bh>${esc(c.name)}</div><div class=bgames>${c.games.map(bracketGame).join('')}</div></div>`).join('')}
         <div class="bcol champ"><div class=bh>Champion</div><div class=bgames><div class=trophy><img src="assets/crest.svg" alt=""><div class=cn>TBD</div><div class=cu>${esc(C.season)} champion</div></div></div></div></div>
-        <div class=note>This is a projection, not the real bracket. Seeds update from the standings once games are played.</div>`;
+        <div class=note>This is a projection, not the real bracket. Seeds update from the standings once games are played.${ps.length === 12 ? ' After the Wild Card round, the No. 1 seed plays the lowest seed left, No. 2 the next lowest, and so on.' : ''}</div>`;
     }
     if (!PO) return head(esc(C.season), 'Playoffs', 'The playoff field will appear here once seeds are set.');
     const R = PO.rounds.map(r => ({ name: r.name, note: r.note, games: r.games.map(poGame) }));
