@@ -767,8 +767,8 @@
      {
       "a": "Eagles",
       "b": "Chiefs",
-      "sa": 34,
-      "sb": 23,
+      "sa": 38,
+      "sb": 10,
       "winner": "Eagles",
       "matchup": "Title game"
      }
@@ -778,7 +778,7 @@
   "champion": "Eagles",
   "note": "Six seeds per conference (Skill Issue and Couch Potato), top seeds on byes. Game-by-game regular season results weren't kept."
  },
- "recap": "XL and the Eagles went 8-0 and beat xShefxBoyardeeX's Chiefs 34-23 for the first GML title.",
+ "recap": "XL and the Eagles went 8-0 and beat xShefxBoyardeeX's Chiefs 38-10 for the first GML title.",
  "partial": true,
  "gamesNote": "Scores come from the weekly recap graphics for Weeks 1-7. The final week wasn't recorded, and a few games are missing: one in Week 1, two in Week 3 and three in Week 4. Final records come from the league almanac. The Ravens (FreeTisMs) weren't in the almanac, so their record shows only their recorded games.",
  "weekCount": 8
