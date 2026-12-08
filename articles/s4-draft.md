@@ -64,7 +64,9 @@ The league is growing, and the late additions go to the back of the line.
 
 **20. MYSTIC_2k.** Brand new to the GML. No record, no history, no excuses. You get whatever the first 19 leave behind, and you get to prove everybody wrong with it.
 
-**21. PookieJones89.** Also new, and holding the final pick. Every great run in this league started with somebody nobody was watching. Just ask Opie1514.
+**21. PookieJones89.** Also new to the league. Every great run in this league started with somebody nobody was watching. Just ask Opie1514.
+
+**22. Ofcitslogan.** The newest member of the GML and the owner of the final pick. Eleven teams will still be on the board, and some of them are better than people think. Last pick, nothing to lose.
 
 ## Follow along
 
