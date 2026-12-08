@@ -2,9 +2,9 @@
 
 **Season 3 · Semifinal Recap · No. 2 Ravens 35, No. 8 49ers 25**
 
-Hold on. Hold on, hold on, hold on. The best defense in this league, the team that gave up **10.1 points a game**, just won a playoff game by scoring 35 points.
+For nine weeks the Ravens won by strangling people. Tonight they won by outscoring them. The best defense in the league, a team that gave up **10.1 points a game**, needed 35 points to survive, and found every one of them.
 
-I've been telling you for weeks that the Ravens win ugly. Seven-to-three ugly. Thirteen-to-ten ugly. And in the biggest game of FreeTisMs's career, Baltimore went out and won a shootout. Ravens 35, 49ers 25. Three seasons in the same uniform, and FreeTisMs is finally going to the title game.
+Seven-to-three. Thirteen-to-ten. That's what Ravens football has looked like all season. Then came the biggest game of FreeTisMs's career, and Baltimore won a shootout. Ravens 35, 49ers 25. Three seasons in the same uniform, and FreeTisMs is finally going to the title game.
 
 ## How it happened
 

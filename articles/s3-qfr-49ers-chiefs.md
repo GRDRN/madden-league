@@ -2,7 +2,7 @@
 
 **Season 3 · Quarterfinal Recap · No. 8 49ers 16, No. 1 Chiefs 13**
 
-Stop it. Stop it right now. I need everybody to sit down, because what Jr_mastertater just did is the stuff of LEGEND.
+The Chiefs lost one game in ten weeks. They just lost their second in the first round, at home, to the last team that got into the bracket.
 
 We gave the 49ers a **12% chance**. Twelve! We had the Chiefs as an eight-point favorite. We picked Kansas City 27-17 and felt good about it. We said Kansas City was "too complete." And a rookie in a first playoff game walked into the house of the No. 1 seed and took it. **16-13.** Season over.
 

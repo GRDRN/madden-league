@@ -12,7 +12,7 @@ And Opie1514 said, "No thank you."
 
 We wrote it plain as day: if the game sits in the teens, it belongs to Buffalo. The Rams sat in the teens. **15 points** from an offense that averaged 28.9 a game. In two meetings this year, Tk_2Shiesty's Rams scored **22 total points** against this Bills defense. Opie1514 has Tk_2Shiesty's number, period.
 
-And the Bills offense? Forty points is the second-most the Rams allowed all season. Only three teams have ever scored more in a league playoff game, all of them back in Season 1. A rookie coach. A first playoff game. **Forty points.** Come on!
+And the Bills offense? Forty points is the second-most the Rams allowed all season. Only three teams have ever scored more in a league playoff game, all of them back in Season 1. A rookie coach. A first playoff game. **Forty points.**
 
 ## The heartbreak
 

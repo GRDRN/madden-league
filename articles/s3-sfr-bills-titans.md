@@ -1,8 +1,8 @@
-# Bills 27, Titans 16: Opie1514 beat the champ TWICE. Somebody explain this to me.
+# Bills 27, Titans 16: Opie1514 beat the champ TWICE. Lightning strikes twice.
 
 **Season 3 · Semifinal Recap · No. 4 Bills 27, No. 3 Titans 16**
 
-I need answers. I need somebody, ANYBODY, to explain to me how a coach in a first season in this league has now beaten the No. 1-rated coach in league history **two times**.
+Beating the No. 1-rated coach in league history once is a story you tell for years. Opie1514 just did it for the **second time**, in a first season, with a title-game ticket on the line.
 
 Week 1: **Bills 20, Titans 3.** People said fluke. People said opening-week rust. Tonight: **Bills 27, Titans 16**, in the semifinals, with a trip to the championship on the line. That's not a fluke. That's a problem. And that problem is going to the title game.
 
@@ -18,7 +18,7 @@ xSHEFFx: 25-3 in the regular season, a perfect 12-0 title run in Season 2, a 94 
 
 ## What it means
 
-Opie1514 is in the championship game in a **first season**. Let me say that slowly. First. Season. The Bills went 7-3, scored 40 on the best offense in the league, then took down the defending champion. That's 67 points in two playoff games.
+Opie1514 is in the championship game in a **first season**. In year one. The Bills went 7-3, scored 40 on the best offense in the league, then took down the defending champion. That's 67 points in two playoff games.
 
 They'll face the winner of **Ravens vs. 49ers**: either the best defense in the league or the 8 seed that won't go away. Either way, I've stopped doubting this team, and so should you.
 

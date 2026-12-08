@@ -6,7 +6,7 @@ Ten weeks. Eighteen teams. Two rounds of playoffs. A No. 1 seed knocked out in t
 
 **The Baltimore Ravens and the Buffalo Bills. For the Season 3 crown.**
 
-And I need you to understand what that means. Season 1 belonged to XL's Eagles. Season 2 belonged to xSHEFFx's Patriots. Neither of those coaches is in this game. **Whoever wins this one becomes a first-time GML champion.** Somebody's name is about to go in the history books for the first time, and I cannot WAIT.
+Here's what makes this one different. Season 1 belonged to XL's Eagles. Season 2 belonged to xSHEFFx's Patriots. Neither of those coaches is in this game. **Whoever wins this one becomes a first-time GML champion.** Somebody's name is about to go in the history books for the first time, and I cannot WAIT.
 
 ## The odds
 
@@ -40,7 +40,7 @@ Want to know how close these teams are? Look at who they both played.
 - **Both lost** to the Chiefs, the only team to beat the Ravens all season.
 - **The difference:** the Vikings. The Ravens won 7-3. The Bills lost 14-13.
 
-That's one point. Between two teams that played seven common opponents. Come on!
+Seven common opponents, and the whole difference between these teams comes down to one point against Minnesota.
 
 ## The coaches
 
