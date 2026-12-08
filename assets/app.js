@@ -52,15 +52,18 @@
     // Playoffs tab (each block fetched on its own so Google doesn't mix up text and number columns)
     try {
       const q = (range) => fetch(base.replace('range=A4:J30', 'range=' + range) + 'Playoffs', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => /<html/i.test(t.slice(0, 200)) ? [] : parseCSV(t));
-      const [qf, sf, ch, champ, seeds, settings] = await Promise.all(['A5:L8', 'A12:L13', 'A17:L17', 'A19:L20', 'N5:Q12', 'N15:Z16'].map(q));
-      const games = rows => rows.filter(r => (r[0] || '').trim() && (r[4] || '').trim()).map(r => [r[0], r[1], r[3], r[4], r[5], r[7], r[9], r[10], r[11]]);
+      // 12-team layout (Season 4+): Wild Card A5:L8, Divisional A12:L15 (bye teams in A), Semis A19:L20, Final A24:L24, champion row 26, seeds N5:Q16, settings N19:Z20, ineligible T20:T23
+      const big = C.playoffSpots === 12;
+      const [qf, sf, ch, champ, seeds, settings, wc, inel] = await Promise.all((big ? ['A12:L15', 'A19:L20', 'A24:L24', 'A26:L26', 'N5:Q16', 'N19:Z20', 'A5:L8', 'T20:T23'] : ['A5:L8', 'A12:L13', 'A17:L17', 'A19:L20', 'N5:Q12', 'N15:Z16']).map(q));
+      const games = (rows, byes) => rows.filter(r => (r[0] || '').trim() && (byes || (r[4] || '').trim())).map(r => [r[0], r[1], r[3], r[4], r[5], r[7], r[9], r[10], r[11]]);
       const flat = rows => rows.flat().map(x => String(x || '').trim()).filter(Boolean);
       const set = settings.map(r => r.slice(1).map(x => String(x || '').trim()).filter(Boolean));
       PO = {
         seeds: seeds.map(r => String(r[3] || r[2] || r[1] || '').trim()),
         reseed: !/^no/i.test((set[0] || [])[0] || 'yes'),
-        ineligible: (set[1] || []).filter(x => !/ineligible/i.test(x)),
-        rounds: [{ name: 'Quarterfinals', games: games(qf) }, { name: 'Semifinals', games: games(sf) }, { name: 'Championship', games: games(ch) }],
+        ineligible: big ? (inel || []).flat().map(x => String(x || '').trim()).filter(x => x && !/ineligible/i.test(x)) : (set[1] || []).filter(x => !/ineligible/i.test(x)),
+        rounds: big ? [{ name: 'Wild Card', games: games(wc) }, { name: 'Divisional', games: games(qf, true) }, { name: 'Semifinals', games: games(sf) }, { name: 'Championship', games: games(ch) }]
+          : [{ name: 'Quarterfinals', games: games(qf) }, { name: 'Semifinals', games: games(sf) }, { name: 'Championship', games: games(ch) }],
         champion: flat(champ).filter(x => !/^champion$/i.test(x))[0] || ''
       };
       if (!PO.seeds.some(Boolean)) PO = null;
@@ -390,13 +393,19 @@
     const tbd = (n, m) => Array.from({ length: n }, (_, i) => ({ a: '', b: '', matchup: m[i] || '', final: false }));
     let cols;
     if (ARCH) cols = R;
+    else if (R.length === 4) cols = [
+      { name: 'Wild Card', games: R[0].games.length ? R[0].games : tbd(4, ['#5 vs #12', '#6 vs #11', '#7 vs #10', '#8 vs #9']) },
+      { name: 'Divisional', games: R[1].games.length ? R[1].games : tbd(4, ['#1 seed', '#2 seed', '#3 seed', '#4 seed']) },
+      { name: 'Semifinals', games: R[2].games.length ? R[2].games : tbd(2, PO.reseed ? ['Reseeded', 'Reseeded'] : ['', '']) },
+      { name: 'Championship', games: R[3].games.length ? R[3].games : tbd(1, ['Title game']) }
+    ];
     else cols = [
       { name: 'Quarterfinals', games: R[0].games.length ? R[0].games : tbd(4, ['#1 vs #8', '#4 vs #5', '#2 vs #7', '#3 vs #6']) },
       { name: 'Semifinals', games: R[1].games.length ? R[1].games : tbd(2, PO.reseed ? ['Reseeded', 'Reseeded'] : ['1/8 vs 4/5', '2/7 vs 3/6']) },
       { name: 'Championship', games: R[2].games.length ? R[2].games : tbd(1, ['Title game']) }
     ];
     const champ = PO.champion;
-    const sub = ARCH ? (ARCH.playoffs.note || '') : `${PO.seeds.filter(Boolean).length} teams · single elimination${PO.reseed ? ' · reseeded after the quarterfinals' : ''}`;
+    const sub = ARCH ? (ARCH.playoffs.note || '') : `${PO.seeds.filter(Boolean).length} teams · single elimination${PO.reseed ? (PO.rounds.length === 4 ? ' · top 4 get a bye · reseeded every round' : ' · reseeded after the quarterfinals') : ''}`;
     let h = head(esc(C.season), 'Playoffs', esc(sub));
     h += `<div class=bracket style="grid-template-columns:repeat(${cols.length},1fr) .8fr">${cols.map((c, i) => `<div class="bcol${i < cols.length - 1 ? ' hasnext' : ''}"><div class=bh>${esc(c.name)}</div><div class=bgames>${c.games.map(bracketGame).join('')}${c.note ? `<div class=bnote>${esc(c.note)}</div>` : ''}</div></div>`).join('')}
       <div class="bcol champ"><div class=bh>Champion</div><div class=bgames><div class="trophy ${champ ? 'won' : ''}">
