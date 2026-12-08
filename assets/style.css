@@ -480,3 +480,12 @@ a.coach:hover{color:#fff;border-bottom-color:#fff}
 .hlogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;padding-top:8px;border-top:1px solid #17150f}
 .hlogos a{display:flex;justify-content:center}.hlogos .logo{width:52px;height:22px}
 @media(max-width:860px){.hub{grid-template-columns:1fr;gap:12px}.hcard{padding:12px 14px 10px}.hlogos{grid-template-columns:repeat(6,1fr);gap:6px}.hlogos .logo{width:100%;height:auto;aspect-ratio:52/22}}
+
+/* phones: keep the League Hub switcher clear of camera cutouts / notches, and give it a full-size tap target */
+.sister{height:auto;min-height:34px;padding-top:env(safe-area-inset-top,0px)}
+.sister a{min-height:34px}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media(max-width:860px){.sister a{min-height:44px;font-size:14px}}
+.fhub{text-align:center;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));font:700 12px var(--H);letter-spacing:2px;text-transform:uppercase;color:#6b6b6b;border-top:1px solid #1c1c1c}
+.fhub a{color:#d8d8d8;text-decoration:none;margin-left:6px}
+@media(max-width:860px){.sister{padding-top:max(env(safe-area-inset-top,0px),28px)}}
