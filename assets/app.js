@@ -501,8 +501,6 @@
   async function coachesPage() {
     const { list } = await careers();
     let h = head('All Seasons', 'Coach Leaderboard', 'Every coach in league history, ranked by the GML Coach Rating');
-    const top = list.slice(0, 3);
-    h += `<div class=podium>${top.map((c, i) => `<a class="pod p${i + 1}" href="#/coach/${encodeURIComponent(c.c)}"><div class=pr>#${i + 1}</div>${ovrBadge(c.rating, true)}<div class=pn>${esc(c.c)}</div><div class=pt>${esc(c.rating.tier)} · ${c.w + c.pw}-${c.l + c.pl}${c.titles ? ' · <span class=gold-t>' + '★'.repeat(c.titles) + '</span>' : ''}</div></a>`).join('')}</div>`;
     h += `<div class="card gl tblwrap"><table class="tbl lb"><thead><tr><th>#</th><th>OVR</th><th class=l>Coach</th><th class=l>Tier</th><th>Seasons</th><th>Reg. W-L</th><th>Playoff W-L</th><th>Win %</th><th>Avg Margin</th><th>Titles</th><th class=l>Teams</th></tr></thead><tbody>
       ${list.map(c => { const n = c.w + c.l + c.pw + c.pl; return `<tr class="${c.titles ? 'in' : ''}"><td class=rk>${c.rank}</td><td>${ovrBadge(c.rating)}</td><td class=l><b>${clink(c.c)}</b></td><td class="l small">${c.rating.tier}</td><td>${c.seasons.length}</td><td class=big>${c.w}-${c.l}</td><td>${c.pw}-${c.pl}</td><td>${pct3(c.w + c.pw, n)}</td><td>${c.mn ? sign(+(c.rating.m).toFixed(1)) : '–'}</td><td class=big>${c.titles ? '<span class=gold-t>' + '★'.repeat(c.titles) + '</span>' : '–'}</td><td class="l small">${esc(c.teams.join(' · '))}</td></tr>`; }).join('')}
       </tbody></table></div>` + RATING_HELP;
