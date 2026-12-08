@@ -17,7 +17,7 @@ Let's not pretend. This season has two favorites, and they've been on a collisio
 
 That's **49-7** between them. xSHEFFx goes back to New England, where he went a perfect 12-0 and won the Season 2 ring. Hellcat has now coached four different teams in four seasons (Dolphins, Rams, Chiefs, Lions) and has won everywhere except the last game of the year: a semifinal loss, a title-game loss, and last season, a first-round exit as the No. 1 seed.
 
-Here's the part that makes this fun. The schedule handed these two **nine of the same opponents.** 49ers, Packers, Cowboys, Eagles, Chargers, Bills, Bengals, Falcons, Titans. Every week you'll be able to line their scores up side by side and argue about it.
+Here's the part that makes this fun. The schedule handed these two **nine of the same opponents.** 49ers, Packers, Cowboys, Eagles, Buccaneers, Bills, Bengals, Falcons, Titans. Every week you'll be able to line their scores up side by side and argue about it.
 
 ## Week 4: Lions at Patriots
 
@@ -93,7 +93,7 @@ No GML record under this gamertag yet. A coin-flip projection puts the Giants ri
 | 8 | Jaguars | PookieJones89 | 6.4 | 66% | 1% |
 | 9 | Raiders | MYSTIC_2k | 6.2 | 60% | <1% |
 | 10 | Rams | Jr_mastertater | 6.0 | 56% | <1% |
-| 11 | Chargers | Coach TBA | 5.9 | 53% | <1% |
+| 11 | Buccaneers | Killa_K_Sho | 5.9 | 53% | <1% |
 | 12 | Giants | HitEmUpGunzZ | 5.8 | 52% | <1% |
 | 13 | Vikings | xShefxBoyardeeX | 5.8 | 49% | <1% |
 | 14 | Ravens | Dj_Kibby | 5.6 | 39% | <1% |
@@ -108,7 +108,7 @@ No GML record under this gamertag yet. A coin-flip projection puts the Giants ri
 | 23 | 49ers | sunshine542454 | 3.9 | 6% | <1% |
 | 24 | Commanders | bigkountry2040 | 3.8 | 5% | <1% |
 
-A word of warning about the middle of that table. The model has no GML games for the Jaguars, Raiders, Giants and Packers coaches, and the Chargers don't have a coach yet. It treats them all as a coin flip. That's why they sit in the middle. Any one of them could be this year's Opie1514, who arrived with no history and left with the trophy.
+A word of warning about the middle of that table. The model has no GML games for the Jaguars, Raiders, Giants, Packers and Buccaneers coaches (welcome aboard, Killa_K_Sho). It treats them all as a coin flip. That's why they sit in the middle. Any one of them could be this year's Opie1514, who arrived with no history and left with the trophy.
 
 ## The bracket, if it plays out like this
 
@@ -118,7 +118,7 @@ Twelve teams get in. Seeds 1 through 4 sit out the first weekend, and the bracke
 
 **Wild Card**
 - No. 5 Bears over No. 12 Giants
-- No. 6 Broncos over No. 11 Chargers
+- No. 6 Broncos over No. 11 Buccaneers
 - No. 7 Texans over No. 10 Rams
 - No. 8 Jaguars over No. 9 Raiders. A true coin flip between two coaches the model knows nothing about.
 
