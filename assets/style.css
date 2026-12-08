@@ -457,3 +457,26 @@ a.coach:hover{color:#fff;border-bottom-color:#fff}
 @media(max-width:640px){.tbl.draft{font-size:12px;width:100%;table-layout:fixed}.tbl.draft th,.tbl.draft td{padding:8px 4px}.tbl.draft th{font-size:10px}.tbl.draft .pk{width:30px;font-size:16px}.tbl.draft td.l{overflow-wrap:anywhere;word-break:break-word;white-space:normal}.tbl.draft th:nth-child(1){width:30px}.tbl.draft th:nth-child(2){width:36%}.tbl.draft th:nth-child(3),.tbl.draft th:nth-child(4){width:auto}.tbl.draft th{white-space:normal}.dteam{flex-direction:column;align-items:flex-start;gap:3px}.dteam .logo{width:40px;height:17px}.tbl.draft small{display:block;margin:2px 0 0;font-size:11px}.dboard{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.dt{font-size:10px;padding:6px 2px}.dt .logo{width:54px;height:23px}.otc{font-size:9px;padding:2px 5px}}
 
 .tbl td.take{white-space:normal;min-width:280px;max-width:520px;font-size:13px;color:var(--dim);line-height:1.4}
+
+/* home hub */
+.hub{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.hcard{padding:14px 18px 12px;min-width:0}
+.hcard:last-child:nth-child(odd){grid-column:1/-1}
+.hh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.hh h3{font:900 20px var(--H);letter-spacing:2px;text-transform:uppercase;color:#fff;margin:0}
+.hh a{font:800 12px var(--H);letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.hrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #17150f;color:var(--txt);text-decoration:none;min-width:0}
+.hrow:hover b{color:var(--gold2)}
+.hrk{font:900 22px var(--H);color:var(--gold);width:26px;text-align:center;flex:none}
+.hn{display:flex;flex-direction:column;min-width:0;flex:1}
+.hn b{font:800 16px/1.15 var(--H);text-transform:uppercase;letter-spacing:.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn.r{text-align:right}
+.hv{font:900 20px var(--H);color:#fff;flex:none}.hv small{font:700 11px var(--H);color:var(--mut);letter-spacing:1px}
+.hs{font:900 15px var(--H);color:var(--gold);flex:none;min-width:34px;text-align:center}
+.hg .logo{width:38px;height:16px}
+.hnews .hn b{white-space:normal;font-size:15px}.hnews .hn small{color:var(--gold);font:800 11px var(--H);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.hmore{color:var(--dim);font-size:12.5px;padding:8px 0 2px;border-top:1px solid #17150f}
+.hlogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;padding-top:8px;border-top:1px solid #17150f}
+.hlogos a{display:flex;justify-content:center}.hlogos .logo{width:52px;height:22px}
+@media(max-width:860px){.hub{grid-template-columns:1fr;gap:12px}.hcard{padding:12px 14px 10px}.hlogos{grid-template-columns:repeat(6,1fr);gap:6px}.hlogos .logo{width:100%;height:auto;aspect-ratio:52/22}}
