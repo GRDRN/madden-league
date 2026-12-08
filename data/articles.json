@@ -1,5 +1,16 @@
 [
   {
+    "id": "s4-schedule",
+    "week": 15,
+    "round": "Schedule Release",
+    "file": "articles/s4-schedule.md",
+    "date": "2026-12-08",
+    "image": "assets/news/s4-schedule.jpg",
+    "label": "Season Preview",
+    "season": "s4",
+    "group": "s4-preseason"
+  },
+  {
     "id": "final-recap",
     "week": 15,
     "round": "Championship Recap",
