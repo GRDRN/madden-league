@@ -52,7 +52,7 @@ Ties are broken exactly the way the standings break them: wins first, then OW% (
 
 **15. xSHEFFx.** Number one in league history. A 94 rating. 25-3 in the regular season. Bounced by the Bills in the semis, and now the 15th pick. By the time you're up, the obvious choices will be gone. We find out this year whether it's the team or the coach. My money is on the coach.
 
-**16 and 17. FreeTisMs and Opie1514.** The title game sets these two picks. The loser goes 16th, and the new champion goes 17th and gets whatever's left. FreeTisMs has coached the Ravens all three seasons. Opie1514 is in a first season and already a finalist. One of them is about to trade a high pick for a trophy, and they'll both take that deal.
+**16 and 17. FreeTisMs and Opie1514.** The title game settled these two. FreeTisMs and the Ravens went 9-1, won two playoff games and fell 14-7 in the final, so they pick 16th. Opie1514 and the Bills are the Season 3 champions, so they pick 17th and take whatever's left. Both of them will tell you that trade was worth it.
 
 ## Late additions
 

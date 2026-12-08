@@ -1,5 +1,21 @@
 [
   {
+    "id": "final-recap",
+    "week": 15,
+    "round": "Championship Recap",
+    "file": "articles/s3-champ.md",
+    "date": "2026-12-08",
+    "image": "assets/news/s3-champ.jpg",
+    "label": "Champions",
+    "season": "s3",
+    "group": "champ",
+    "teams": [
+      "Bills",
+      "Ravens"
+    ],
+    "odds": "Final: Bills 14, Ravens 7"
+  },
+  {
     "id": "final-preview",
     "week": 14,
     "round": "Championship Preview",
