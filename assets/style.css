@@ -152,7 +152,7 @@ h2.sec a:hover{color:var(--gold2)}
 .pr{display:grid;grid-template-columns:76px 40px 112px 1fr auto;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #17150f;position:relative;transition:background .12s}
 .pr:hover{background:#100e0a}
 .pr:last-child{border-bottom:0}
-.pr .rk{font:900 54px/.8 var(--H);text-align:center;color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.pr .rk{font:900 54px/.8 var(--H);text-align:center;color:var(--gold)}
 .pr:nth-child(-n+3) .rk{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0}
 .pr .mv{font:800 14px var(--H);letter-spacing:1px;text-align:center}
 .pr .info{min-width:0}
@@ -187,8 +187,8 @@ h2.sec a:hover{color:var(--gold2)}
 .newsitem{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:24px 26px;border-bottom:1px solid var(--line);transition:background .12s}
 .newsitem:last-child{border-bottom:0}
 .newsitem:hover{background:#100e0a}
-.newsitem .wk{font:900 64px/.8 var(--H);text-align:center;color:transparent;-webkit-text-stroke:1.2px var(--gold)}
-.newsitem .wk small{display:block;font:800 11px var(--H);letter-spacing:3px;-webkit-text-stroke:0;color:var(--gold);margin-bottom:8px}
+.newsitem .wk{font:900 64px/.8 var(--H);text-align:center;color:var(--gold)}
+.newsitem .wk small{display:block;font:800 11px var(--H);letter-spacing:3px;color:var(--gold);margin-bottom:8px}
 .newsitem .k{font:800 12px var(--H);letter-spacing:3px;color:var(--gold);text-transform:uppercase}
 .newsitem .t{font:900 30px/1 var(--H);text-transform:uppercase;color:#fff;margin:6px 0 8px;letter-spacing:.5px}
 .newsitem .x{color:var(--mut);font-size:15px}
@@ -202,13 +202,13 @@ h2.sec a:hover{color:var(--gold2)}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .teamcard{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;transition:border-color .15s}
 .teamcard:hover{border-color:var(--gold3)}
-.teamcard .seed{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:900 46px var(--H);color:transparent;-webkit-text-stroke:1px #2c281f}
+.teamcard .seed{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:900 46px var(--H);color:var(--gold)}
 .thero{display:flex;align-items:center;gap:24px;padding:30px 32px;border:1px solid var(--line2);border-top:2px solid var(--gold);background:linear-gradient(135deg,#14110b,#060606 65%);margin-bottom:20px;position:relative;overflow:hidden}
 .thero .logo.lg{width:156px;height:66px}
 .thero .n{font:900 clamp(44px,7vw,72px)/.9 var(--H);text-transform:uppercase;color:#fff;letter-spacing:1px}
 .thero .u{color:var(--mut);font-size:15px;margin-top:8px}
 .thero .u b{color:var(--gold2);font-weight:600}
-.thero .big{position:absolute;right:28px;top:50%;transform:translateY(-50%);font:900 120px/1 var(--H);color:transparent;-webkit-text-stroke:1px rgba(212,166,63,.35)}
+.thero .big{position:absolute;right:28px;top:50%;transform:translateY(-50%);font:900 120px/1 var(--H);color:rgba(212,166,63,.55)}
 @media(max-width:700px){.thero{flex-direction:column;align-items:flex-start;padding:22px}.thero .big{font-size:80px;top:16px;transform:none}}
 .statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid var(--line);border-right:0;margin-bottom:10px}
 .stat{padding:16px 18px;border-right:1px solid var(--line);background:var(--card)}
