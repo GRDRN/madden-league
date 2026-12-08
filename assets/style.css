@@ -488,3 +488,4 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 @media(max-width:860px){.sister a{min-height:44px;font-size:14px}}
 .fhub{text-align:center;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));font:700 12px var(--H);letter-spacing:2px;text-transform:uppercase;color:#6b6b6b;border-top:1px solid #1c1c1c}
 .fhub a{color:#d8d8d8;text-decoration:none;margin-left:6px}
+@media(max-width:860px){.sister{padding-top:max(env(safe-area-inset-top,0px),28px)}}
