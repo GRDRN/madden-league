@@ -544,3 +544,17 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   .sfilters{gap:10px}.sfilters label{width:100%}.sfilters select{flex:1}
 }
 @media(max-width:700px){.stbl .tn{display:none}.stbl td,.stbl th{padding:9px 8px}.stbl td.rk{width:28px;font-size:15px}}
+
+/* Players of the Week */
+.potws{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:8px}
+.potw{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;padding:14px 16px;border:1px solid rgba(212,175,55,.35);border-radius:6px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(255,255,255,.02));color:var(--txt);text-decoration:none;min-width:0}
+.potw:hover .pn{color:var(--gold2)}
+.potw .pwk{grid-column:1/-1;font:800 11px var(--H);letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.potw .logo{grid-row:span 3}
+.potw .pn{font:900 22px/1.1 var(--H);text-transform:uppercase;color:#fff;min-width:0;overflow-wrap:anywhere}.potw .pn small{font:700 12px var(--H);color:var(--mut);letter-spacing:1px}
+.potw .pt{color:var(--mut);font-size:12.5px}
+.potw .pl2{color:var(--txt);font-size:13px;line-height:1.35}
+.potw .ph{grid-column:1/-1;margin-top:6px;font:800 14px/1.25 var(--H);letter-spacing:.5px;text-transform:uppercase;color:var(--gold2)}
+.pblurb{color:var(--dim);font-size:14px;line-height:1.5;margin:10px 2px 0}
+.pbadges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+@media(max-width:860px){.potws{grid-template-columns:1fr;gap:12px}.potw .pn{font-size:19px}}
