@@ -572,6 +572,8 @@
     let h = `<div class="thero chero"><div class=chbadge>${ovrBadge(r, true)}<div class=tier>${r.tier}</div></div><div><div class=eyebrow>Coach Profile · #${c.rank} of ${list.length}</div><div class=n>${esc(c.c)}</div>
       <div class=u>${lines.map(l => `<a href="#/${l.s.id}/team/${encodeURIComponent(l.team)}" class=chip>${logo(l.team)}<span>${esc(l.sn)} ${esc(l.team)}</span></a>`).join('')}</div></div>
       <div class=big>${c.w + c.pw}-${c.l + c.pl}<small>all games</small></div></div>`;
+    const uw = potwList().filter(r => r.kind === 'user' && canon(r.Player) === c.c).sort((a, b) => a.wk - b.wk);
+    if (uw.length) h += `<div class=pbadges>${uw.map(r => `<span class="pill p-cl">🎮 ${esc(C.season)} Week ${r.wk} User of the Week</span>`).join('')}</div>`;
     const st = [['Regular Season', `${c.w}-${c.l}`], ['Win %', pct3(c.w + c.pw, n)], ['Playoff Record', `${c.pw}-${c.pl}`], ['Playoff Trips', c.apps], ['Titles', c.titles ? '★'.repeat(c.titles) : '0'],
       ['Avg Margin', c.mn ? sign(+r.m.toFixed(1)) : '–'], ['Points / Game', c.mn ? f1(c.pf / c.mn) : '–'], ['Allowed / Game', c.mn ? f1(c.pa / c.mn) : '–']];
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
@@ -632,28 +634,31 @@
     const team = objs(ts).filter(r => num(r.Week) && r.Team), player = objs(ps).filter(r => num(r.Week) && r.Team && r.Player && r.Category);
     const recaps = objs(rc).filter(r => num(r.Week) && r.Away && r.Home && (r.Recap || r.Headline));
     const pos = {}; objs(po).forEach(r => { if (r.Team && r.Player && r.Pos) pos[r.Team + '|' + r.Player] = r.Pos.toUpperCase(); });
-    const potw = objs(pw).filter(r => num(r.Week) && r.Player && /^(off|def)/i.test(r.Award)).map(r => ({ ...r, wk: +r.Week, off: /^off/i.test(r.Award) }));
+    const potw = objs(pw).filter(r => num(r.Week) && r.Player && /^(off|def|user|coach)/i.test(r.Award)).map(r => { const kind = /^off/i.test(r.Award) ? 'off' : /^def/i.test(r.Award) ? 'def' : 'user'; return { ...r, wk: +r.Week, kind, off: kind === 'off' }; });
     STATS = team.length || player.length || recaps.length || potw.length ? { team, player, recaps, pos, potw } : null;
   }
   const n0 = v => { const x = parseFloat(String(v ?? '').replace(/,/g, '')); return isNaN(x) ? 0 : x; };
   const blank = v => String(v ?? '').trim() === '';
   const glink = g => `#/game/${g.wk}/${encodeURIComponent(g.a)}-at-${encodeURIComponent(g.b)}`;
   const plink = (t, p) => `#/player/${encodeURIComponent(t)}/${encodeURIComponent(p)}`;
-  /* Players of the Week (sheet tab "Players of the Week": Week, Award Offense/Defense, Player, Team, Coach, Pos, Stat Line, Headline, Blurb) */
+  /* Weekly awards (sheet tab "Players of the Week": Week, Award Offense/Defense/User, Player (coach gamertag for User), Team, Coach, Pos, Stat Line, Headline, Blurb) */
+  const AWN = { off: 'Offensive Player', def: 'Defensive Player', user: 'User' };
+  const KORD = ['off', 'def', 'user'];
   const potwList = () => STATS && STATS.potw ? STATS.potw : [];
   function potwTile(r, big) {
-    return `<a class="potw${big ? ' big' : ''}" href="${plink(r.Team, r.Player)}"><span class=pwk>${r.off ? 'Offensive' : 'Defensive'} Player · Week ${r.wk}</span>${logo(r.Team, big)}<span class=pn>${esc(r.Player)}${r.Pos ? ` <small>${esc(r.Pos)}</small>` : ''}</span><span class=pt>${esc(r.Team)} · ${esc(r.Coach || USER[r.Team] || '')}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${big && r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}</a>`;
+    const u = r.kind === 'user', href = u ? `#/coach/${encodeURIComponent(canon(r.Player))}` : plink(r.Team, r.Player);
+    return `<a class="potw${big ? ' big' : ''}${u ? ' user' : ''}" href="${href}"><span class=pwk>${AWN[r.kind]} of the Week · Week ${r.wk}</span>${logo(r.Team, big)}<span class=pn>${esc(r.Player)}${r.Pos && !u ? ` <small>${esc(r.Pos)}</small>` : ''}</span><span class=pt>${u ? esc(r.Team) : `${esc(r.Team)} · ${esc(r.Coach || USER[r.Team] || '')}`}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${big && r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}</a>`;
   }
   function potwLatest() {
     const L = potwList(); if (!L.length) return '';
-    const wk = Math.max(...L.map(r => r.wk)), two = ['off', 'def'].map(k => L.find(r => r.wk === wk && (k === 'off') === r.off)).filter(Boolean);
-    return `<div class=hh style="margin-top:26px"><h3>🏅 Players of the Week · Week ${wk}</h3><a href="#/stats/awards">All weeks ›</a></div><div class=potws>${two.map(r => potwTile(r, true)).join('')}</div>`;
+    const wk = Math.max(...L.map(r => r.wk)), aw = KORD.map(k => L.find(r => r.wk === wk && r.kind === k)).filter(Boolean);
+    return `<div class=hh style="margin-top:26px"><h3>🏅 Week ${wk} Awards</h3><a href="#/stats/awards">All weeks ›</a></div><div class="potws n${aw.length}">${aw.map(r => potwTile(r, true)).join('')}</div>`;
   }
   function potwPage() {
     const L = potwList(), wks = [...new Set(L.map(r => r.wk))].sort((a, b) => b - a);
-    if (!wks.length) return `<div class=loading>The first Players of the Week are named once Week 1 wraps up.</div>`;
-    return wks.map(w => { const two = [L.find(r => r.wk === w && r.off), L.find(r => r.wk === w && !r.off)].filter(Boolean);
-      return `<h2 class=sec>Week ${w}</h2><div class=potws>${two.map(r => `<div>${potwTile(r, true)}${r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>` : ''}</div>`).join('')}</div>`; }).join('');
+    if (!wks.length) return `<div class=loading>The first weekly awards are named once every Week 1 game is done.</div>`;
+    return wks.map(w => { const two = KORD.map(k => L.find(r => r.wk === w && r.kind === k)).filter(Boolean);
+      return `<h2 class=sec>Week ${w}</h2><div class="potws n${two.length}">${two.map(r => `<div>${potwTile(r, true)}${r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>` : ''}</div>`).join('')}</div>`; }).join('');
   }
   const teamStat = (wk, t) => STATS ? STATS.team.find(r => +r.Week === wk && r.Team === t) : null;
   const recapOf = g => STATS ? STATS.recaps.find(r => +r.Week === g.wk && ((r.Away === g.a && r.Home === g.b) || (r.Away === g.b && r.Home === g.a))) : null;
@@ -695,7 +700,7 @@
   function statsPage(cat) {
     if (!STATS) return head(esc(C.season), 'Stats', ARCH ? 'Player and game stats are kept from Season 4 on.' : 'Player stats show up here as soon as the first box scores are in.');
     SF.cat = CATS[cat] || cat === 'teams' || cat === 'awards' ? cat : SF.cat || 'passing';
-    const tabs = [...Object.entries(CATS).map(([k, c]) => [k, c.name]), ['teams', 'Team Stats'], ['awards', 'Players of the Week']];
+    const tabs = [...Object.entries(CATS).map(([k, c]) => [k, c.name]), ['teams', 'Team Stats'], ['awards', 'Weekly Awards']];
     return head(esc(C.season), 'Stats', `Player and team stats from every box score posted this season`) +
       `<div class="weeks stabs">${tabs.map(([k, n]) => `<a href="#/stats/${k}" class="${k === SF.cat ? 'on' : ''}">${n}</a>`).join('')}</div>${SF.cat === 'awards' ? potwPage() : `<div id=statsbox>${statsBox()}</div>`}`;
   }
@@ -811,8 +816,8 @@
     if (!rows.length) return head('Stats', 'Player not found', `<a href="#/stats">Back to stats ›</a>`);
     const p = aggregate(rows)[0];
     let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)} · ${esc(p.pos)}</div><div class=n>${esc(name)}</div><div class=u><a href="${tlink(t)}"><b>${esc(t)}</b></a> · Coach <b>${clink(USER[t] || '')}</b> · ${p.g} game${p.g === 1 ? '' : 's'}</div></div></div>`;
-    const aw = potwList().filter(r => r.Team === t && r.Player === name).sort((a, b) => a.wk - b.wk);
-    if (aw.length) h += `<div class=pbadges>${aw.map(r => `<span class="pill p-cl">🏅 Week ${r.wk} ${r.off ? 'Offensive' : 'Defensive'} Player of the Week</span>`).join('')}</div>`;
+    const aw = potwList().filter(r => r.kind !== 'user' && r.Team === t && r.Player === name).sort((a, b) => a.wk - b.wk);
+    if (aw.length) h += `<div class=pbadges>${aw.map(r => `<span class="pill p-cl">🏅 Week ${r.wk} ${AWN[r.kind]} of the Week</span>`).join('')}</div>`;
     const st = [];
     if (p.pass.att) st.push(['Pass Yards', p.pass.yds], ['Pass TD', p.pass.td], ['INT', p.pass.int], ['Rating', passerRating(p.pass.cmp, p.pass.att, p.pass.yds, p.pass.td, p.pass.int).toFixed(1)]);
     if (p.rush.att) st.push(['Rush Yards', p.rush.yds], ['Rush TD', p.rush.td], ['Yds / Carry', (p.rush.yds / p.rush.att).toFixed(1)]);
