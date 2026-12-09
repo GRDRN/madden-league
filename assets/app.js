@@ -258,14 +258,13 @@
     if (!G.some(x => x.final)) {
       // Preseason: no final scores yet (draft / schedule week)
       const wk1 = G.filter(x => x.wk === 1);
-      h += wk1.length ? (fillHubCoaches(), hub(T))
+      h += wk1.length ? hub(T)
         : `<div class="card gl preseason"><div class=eyebrow>${esc(C.season)} · ${esc(C.game || '')}</div><h2 class=sec style="margin-top:6px">Kickoff is coming</h2><p>The schedule goes up here as soon as the draft wraps. ${C.regularSeasonWeeks} regular-season weeks, then the top ${C.playoffSpots} make the playoffs.</p></div>`;
       if (!wk1.length && ARTICLES.length > 1) h += `<h2 class=sec>More News <a href="#/news">All news ›</a></h2><div class="card gl">${ARTICLES.slice(1, 4).map(x => newsItem(x, true)).join('')}</div>`;
       return h;
     }
     h += `<div class=leaders4>${ld('Best Record', top, `${T[top].w}-${T[top].l}`, 'No. 1 in the standings')}${ld('Top Offense', off, f1(T[off].ppg), 'points per game')}${ld('Top Defense', def, f1(T[def].papg), 'allowed per game')}${hot ? ld('Hottest Streak', hot, T[hot].streak, 'straight wins') : ''}</div>`;
     h += playoffStrip();
-    fillHubCoaches();
     h += hub(T);
     return h;
   }
@@ -447,8 +446,15 @@
   /* ---------- careers (all seasons, by coach) ---------- */
   let BIOS = null, CAREERS = null, PRE = null;
   const clink = u => u ? `<a class=coach href="#/coach/${encodeURIComponent(canon(u))}">${esc(canon(u))}</a>` : '';
-  async function careers() {
-    if (CAREERS) return CAREERS;
+  // careers() loads every season through the shared globals, so only one build may run at a time and
+  // nothing else may render while it runs (route() and the live refresh wait for CAREERS_P).
+  let CAREERS_P = null;
+  function careers() {
+    if (CAREERS) return Promise.resolve(CAREERS);
+    if (!CAREERS_P) CAREERS_P = buildCareers().finally(() => { CAREERS_P = null; });
+    return CAREERS_P;
+  }
+  async function buildCareers() {
     const all = [];
     for (const s of SEASONS) { try { all.push({ s, d: await seasonData(s) }); } catch (e) { console.warn('careers: could not load', s.id, e); } }
     const coaches = {}, games = [], champs = [];
@@ -850,6 +856,7 @@
   const withSeason = href => SEASON === CURRENT || !/^#\//.test(href) || SEASONS.some(s => href.startsWith('#/' + s.id + '/') || href === '#/' + s.id) ? href : '#/' + SEASON + href.slice(1);
   let LAST_SYNC = null;
   async function route(keepScroll) {
+    if (CAREERS_P) await CAREERS_P.catch(() => {});
     const { sid, page, arg } = parseHash();
     if (sid !== SEASON || !CACHE[sid]) { $app.innerHTML = '<div class=loading><span class=spin></span>Loading ' + esc((SEASONS.find(s => s.id === sid) || {}).name || '') + '</div>'; await loadSeason(sid); }
     else restore(CACHE[sid]);
@@ -863,6 +870,7 @@
     if (keepScroll !== true) window.scrollTo(0, 0);
     if (document.getElementById('draftlive')) loadDraft().then(fillDraft);
     if (document.getElementById('statsbox')) bindStats();
+    if (document.getElementById('hubcoaches')) fillHubCoaches();
   }
   function chrome() {
     const sel = document.getElementById('seasonSel');
@@ -884,6 +892,7 @@
     if (L.adminUrl) { const a = document.getElementById('admin'); a.href = L.adminUrl; a.hidden = false; }
     window.addEventListener('hashchange', () => route());
     await route();
+    if (CAREERS_P) await CAREERS_P.catch(() => {});
     if (CACHE[CURRENT] && CACHE[CURRENT].SOURCE === 'live') LAST_SYNC = new Date(), chrome();
     // Live refresh: re-read the sheet every minute and redraw if any score changed
     const sig = d => JSON.stringify([d.G, d.PO, d.USER, d.OW, d.STATS]);
@@ -892,6 +901,7 @@
       if (!document.hidden && document.getElementById('draftlive')) loadDraft().then(ch => { if (ch) fillDraft(); });
       if (busy || document.hidden || !CACHE[CURRENT] || CACHE[CURRENT].SOURCE !== 'live') return;
       busy = true;
+      if (CAREERS_P) await CAREERS_P.catch(() => {});
       try {
         const old = CACHE[CURRENT], cur = snapshot();
         delete CACHE[CURRENT];
