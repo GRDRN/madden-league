@@ -19,8 +19,13 @@ window.SEASONS = [
     sheet: "https://docs.google.com/spreadsheets/d/1RleavAfxy4KUsQW-8lCtGyb86UeqB6p1-yu-DQGeEuo/edit",
     // The Season 4 draft board lives on the Season 3 sheet's "S4 Draft" tab
     draftSheet: "https://docs.google.com/spreadsheets/d/11zDdZ2nNvGQg6xc-fdeJV5J4IQ-1Uw1FNY8O-j-6_Fg/edit",
-    weeks: 12, regularSeasonWeeks: 12, playoffSpots: 12, gamesPerWeek: 12,   // 12-team playoff: seeds 1-4 get a bye, reseeded every round
-    ineligible: []                        // extra teams that can't make the playoffs (the sheet's Playoffs tab also lists them)
+    weeks: 12, regularSeasonWeeks: 12, playoffSpots: 12, gamesPerWeek: 12,   // 12-team playoff: 6 per conference, seeds 1-2 in each get a bye, reseeded every round
+    ineligible: [],                       // extra teams that can't make the playoffs (the sheet's Playoffs tab also lists them)
+    // AFC/NFC split (Justin, 2026-12-10): real NFL conferences, except the Seahawks play in the AFC (AFC West). Must match the sheet's Teams tab column L.
+    conferences: {
+      AFC: ["Bills", "Patriots", "Bengals", "Ravens", "Steelers", "Jaguars", "Texans", "Titans", "Broncos", "Chiefs", "Raiders", "Seahawks"],
+      NFC: ["Commanders", "Cowboys", "Eagles", "Giants", "Bears", "Lions", "Packers", "Vikings", "Buccaneers", "Falcons", "49ers", "Rams"]
+    }
   },
   {
     id: "s3", name: "Season 3", game: "Madden 27", archive: "data/seasons/s3.json", ineligible: ["Raiders"],
