@@ -6,7 +6,8 @@ window.LEAGUE = {
   adminUrl: "",
   // Same person, different names across seasons. Nickname or old gamertag -> current gamertag.
   aliases: {
-    "THE_BlackMamba42": "THE_BlackMomba42"
+    "THE_BlackMamba42": "THE_BlackMomba42",
+    "Guns": "HitEmUpGunzZ"
   }
 };
 
