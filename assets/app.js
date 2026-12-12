@@ -152,10 +152,11 @@
   const mvHtml = (prev, now) => { const d = prev - now; return d > 0 ? `<span class=up>▲${d}</span>` : d < 0 ? `<span class=dn>▼${-d}</span>` : `<span class=eq>—</span>`; };
   const typePill = g => /sim/i.test(g.type) ? '<span class="pill p-sim">Simulated</span>' : /forfeit/i.test(g.type) ? '<span class="pill p-ff">Forfeit</span>' : '';
   const tlink = t => `#/team/${encodeURIComponent(t)}`;
-  const teamLine = (t, rec) => `<a class=tm href="${tlink(t)}">${logo(t)}<div><div class=n>${esc(t)}${rec ? ` <span class=rec>${rec}</span>` : ''}</div><div class=u>${esc(USER[t] || '')}</div></div></a>`;
+  const teamLine = (t, rec, ux) => `<a class=tm href="${tlink(t)}">${logo(t)}<div><div class=n>${esc(t)}${rec ? ` <span class=rec>${rec}</span>` : ''}</div><div class=u>${esc(USER[t] || '')}${ux || ''}</div></div></a>`;
   function gameCard(g, Tbefore) {
-    const row = (t, s, w) => `<div class="row ${g.final ? (w ? 'w' : 'l') : ''}">${teamLine(t, Tbefore ? recAt(Tbefore, t) : '')}<div class=sc>${g.final ? s : ''}</div></div>`;
-    return `<div class=game>${row(g.a, g.sa, g.win === g.a)}${row(g.b, g.sb, g.win === g.b)}
+    const L = gameLine(g);
+    const row = (t, s, w) => `<div class="row ${g.final ? (w ? 'w' : 'l') : ''}">${teamLine(t, Tbefore ? recAt(Tbefore, t) : '', L ? ' ' + crBadge(L[t === g.a ? 'ra' : 'rb']) : '')}<div class=sc>${g.final ? s : ''}</div></div>`;
+    return `<div class=game>${row(g.a, g.sa, g.win === g.a)}${row(g.b, g.sb, g.win === g.b)}${L ? lineStrip(g, L) : ''}
       <div class=tag><span class=${g.final ? 'final' : ''}>${g.final ? 'Final' : 'Week ' + g.wk + ' · Upcoming'}</span>${typePill(g)}${g.final && !ARCH && !/forfeit/i.test(g.type) ? `<a class=boxlink href="${glink(g)}">${recapOf(g) ? 'Recap & box score' : 'Box score'} ›</a>` : ''}</div></div>`;
   }
   function weekPicker(base, cur) {
@@ -282,12 +283,13 @@
     h += hub(T);
     return h;
   }
-  function scores(w) {
+  async function scores(w) {
+    if (!ARCH) await careers().catch(() => null);
     if (ARCH && !G.length) return head(esc(C.season), 'Schedule', 'Game-by-game results weren\'t kept for this season. See the final standings and the playoff bracket.') ;
     w = w || (ARCH ? latestWeek() : nextWeek() || latestWeek());
     const gs = G.filter(g => g.wk === w), Tb = ARCH && ARCH.partial ? null : table(w - 1);
     return head('Schedule & Scores', `Week ${w}`, w > C.regularSeasonWeeks ? 'Postseason' : `Regular season · ${gs.filter(g => g.final).length} of ${gs.length || C.gamesPerWeek || 9} games final`) + weekPicker('schedule', w) +
-      (gs.length ? `<div class=games>${gs.map(g => gameCard(g, Tb)).join('')}</div>` : `<div class="card loading">${ARCH ? `No scores were kept for week ${w}.` : `Matchups for week ${w} haven't been posted yet.`}</div>`) + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '');
+      (gs.length ? `<div class=games>${gs.map(g => gameCard(g, Tb)).join('')}</div>` : `<div class="card loading">${ARCH ? `No scores were kept for week ${w}.` : `Matchups for week ${w} haven't been posted yet.`}</div>`) + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '') + (!ARCH && CAREERS && gs.length ? LINES_HELP : '');
   }
   function preseasonTable() {
     if (ARCH || G.some(g => g.final) || !PRE || PRE.season !== SEASON || !PRE.teams) return '';
@@ -351,11 +353,12 @@
     if (CONFS()) return head(esc(C.season), 'Teams', `${TEAMS.length} teams · ${CONFS().length} conferences · sorted by ${preOrder() ? "preseason ranking" : "standings"}`) + CONFS().map(c => `<h2 class="sec confh">${esc(c)}</h2><div class=teams>${standingsOrder(T).filter(t => confOf(t) === c).map(card).join('')}</div>`).join('');
     return head(esc(C.season), 'Teams', `${TEAMS.length} teams · sorted by ${preOrder() ? "preseason ranking" : "standings"}`) + '<div class=teams>' + standingsOrder(T).map((t, i) => `<a class=teamcard href="${tlink(t)}">${logo(t, true)}<div class=tm><div><div class=n>${esc(t)}</div><div class=u>${esc(USER[t] || '')}</div><div class=rec style="margin:4px 0 0">${recAt(T, t)}</div></div></div><span class=seed>${i + 1}</span></a>`).join('') + '</div>';
   }
-  function team(t) {
+  async function team(t) {
+    if (!ARCH) await careers().catch(() => null);
     if (!TEAMS.includes(t)) return head('Teams', 'Team not found');
     const w = latestWeek(), T = table(w), d = T[t], S = playoffStatus(T);
     const fin0 = STAND && (STAND.find(x => x.team === t) || {}).finish;
-    let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)}${confOf(t) ? ' · ' + esc(confOf(t)) : ''}</div><div class=n>${esc(t)}</div><div class=u>Coach <b>${clink(USER[t] || '')}</b> · ${confOf(t) ? `${ordinal(confRank(T, t))} in the ${esc(confOf(t))}` : `${ordinal(d.srank)} in the standings`}${ARCH ? (fin0 ? ' · ' + esc(fin0.toLowerCase()) : ' · missed the playoffs') : S[t] ? ' · ' + S[t].toLowerCase() : ''}</div></div><div class=big>${d.w}-${d.l}</div></div>`;
+    let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)}${confOf(t) ? ' · ' + esc(confOf(t)) : ''}</div><div class=n>${esc(t)}</div><div class=u>Coach <b>${clink(USER[t] || '')}</b>${!ARCH && CAREERS ? ' ' + crBadge(coachRating(USER[t])) : ''} · ${confOf(t) ? `${ordinal(confRank(T, t))} in the ${esc(confOf(t))}` : `${ordinal(d.srank)} in the standings`}${ARCH ? (fin0 ? ' · ' + esc(fin0.toLowerCase()) : ' · missed the playoffs') : S[t] ? ' · ' + S[t].toLowerCase() : ''}</div></div><div class=big>${d.w}-${d.l}</div></div>`;
     const fin = STAND && (STAND.find(x => x.team === t) || {}).finish;
     const st = d.noStats ? [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Finish', fin || 'Missed playoffs']] : [['Record', `${d.w}-${d.l}`], ['Standing', confOf(t) ? `${ordinal(confRank(T, t))} ${esc(confOf(t))}` : ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
     const sm = SUM && (SUM.season || CURRENT) === SEASON && SUM.teams && SUM.teams[t];
@@ -368,13 +371,17 @@
         return `<tr><td class=l>${esc(r)}</td><td class=l>${teamLine(opp)}</td><td class="l big"><span class=${g.winner === t ? 'pos' : 'neg'}>${g.winner === t ? 'W' : 'L'}</span> ${my}-${th}</td></tr>`; }).join('')}</tbody></table></div>`;
     }
     if (!G.some(g => g.a === t || g.b === t)) return h + (ARCH ? `<div class=note>Game-by-game regular season results weren't kept for ${esc(C.season)}.</div>` : '');
-    h += `<h2 class=sec>Schedule & Results</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th>Wk</th><th class=l>Opponent</th><th>Opp Record</th><th class=l>Result</th><th class=l>Type</th></tr></thead><tbody>`;
+    const LN = !ARCH && CAREERS;
+    h += `<h2 class=sec>Schedule & Results</h2><div class="card gl tblwrap"><table class="tbl${LN ? ' tsched' : ''}"><thead><tr><th>Wk</th><th class=l>Opponent</th><th>Opp Record</th>${LN ? '<th title="Opposing coach rating going into the game">Opp OVR</th><th title="Point spread for this team">Spread</th><th>O/U</th>' : ''}<th class=l>Result</th><th class=l>Type</th></tr></thead><tbody>`;
     G.filter(g => g.a === t || g.b === t).sort((x, y) => x.wk - y.wk).forEach(g => {
       const home = g.a === t, opp = home ? g.b : g.a, my = home ? g.sa : g.sb, th = home ? g.sb : g.sa;
+      const L = LN ? gameLine(g) : null;
+      const lc = !L ? '' : (() => { const r = L.rate(opp), sp = !L.fav ? 'PK' : (L.fav === t ? '−' : '+') + L.spread, ats = !L.done ? '' : L.push ? 'Push' : L.cover === t ? 'Covered' : 'Missed';
+        return `<td>${crBadge(r)}</td><td class=big>${sp}${ats ? `<small class="ats ${ats === 'Covered' ? 'pos' : ats === 'Missed' ? 'neg' : ''}">${ats}</small>` : ''}</td><td class=big>${L.total}${L.done ? `<small class=ats>${L.ou}</small>` : ''}</td>`; })();
       const res = g.final ? `<span class=${g.win === t ? 'pos' : 'neg'}>${g.win === t ? 'W' : 'L'}</span> ${/forfeit/i.test(g.type) && my === th ? '' : my + '-' + th}` : '<span class=eq>Upcoming</span>';
-      h += `<tr><td>${g.wk}</td><td class=l>${teamLine(opp)}</td><td>${recAt(T, opp)}</td><td class="l big">${g.final && !ARCH && !/forfeit/i.test(g.type) ? `<a href="${glink(g)}" class=reslink>${res}</a>` : res}</td><td class=l>${g.final ? typePill(g) || '<span class=eq>Played</span>' : ''}</td></tr>`;
+      h += `<tr><td>${g.wk}</td><td class=l>${teamLine(opp)}</td><td>${recAt(T, opp)}</td>${LN ? lc || '<td></td><td></td><td></td>' : ''}<td class="l big">${g.final && !ARCH && !/forfeit/i.test(g.type) ? `<a href="${glink(g)}" class=reslink>${res}</a>` : res}</td><td class=l>${g.final ? typePill(g) || '<span class=eq>Played</span>' : ''}</td></tr>`;
     });
-    return h + '</tbody></table></div>' + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '');
+    return h + '</tbody></table></div>' + (ARCH && ARCH.gamesNote ? `<div class=note>${esc(ARCH.gamesNote)}</div>` : '') + (LN ? LINES_HELP : '');
   }
 
   /* ---------- playoffs ---------- */
@@ -500,7 +507,7 @@
         if (logOnly) {} else if (po) { c[won ? 'pw' : 'pl']++; ln[won ? 'pw' : 'pl']++; } else { c[won ? 'w' : 'l']++; ln[won ? 'w' : 'l']++; ln.wks.push(wk); }
         if (!forfeit) { c.pf += pf; c.pa += pa; c.mn++; } else if (!won) c.ff++;
         if (!logOnly) { c.ow += wp(opp); c.on++; }
-        const gm = { s, sn, wk: po ? rnd : 'Week ' + wk, wkn: po ? 100 + (rix || 0) : wk, po, team, opp, ou, pf, pa, won, type: po ? 'Playoff' : type, forfeit };
+        const gm = { s, sn, wk: po ? rnd : 'Week ' + wk, wkn: po ? 100 + (rix || 0) : wk, po, team, opp, ou, pf, pa, won, type: po ? 'Playoff' : type, forfeit, owp: logOnly ? 0 : wp(opp) };
         c.games.push(gm); return gm; };
       const partial = !!(d.ARCH && d.ARCH.partial);
       if (d.G.length) d.G.filter(g => g.final).forEach(g => { const ua = userAt(g.a, g.wk), ub = userAt(g.b, g.wk);
@@ -558,6 +565,79 @@
     const tier = ovr >= 85 ? 'Elite' : ovr >= 75 ? 'Contender' : ovr >= 65 ? 'Solid' : 'Developing';
     return { ovr, tier, parts, m, o, games: G };
   }
+  /* ---------- GML Lines: point spread and over/under ----------
+     Built only from what was known before kickoff: every earlier season plus this season's earlier weeks.
+     Projected points = league scoring average (earlier seasons, blended with this season's earlier weeks)
+       + how far the coach's career scoring sits above/below the norm + how far the opponent's career points allowed sits above/below it
+       (both pulled toward 0 as if every coach had 4 extra average games).
+     Spread = half the projected-score gap + half the coach-rating gap (1 point per OVR point). No home edge:
+       home teams were +2.2 in S2 and -3.0 in S3, so it washes out. Spread and total round to the nearest half point. */
+  const NOGAMES = { w: 0, l: 0, pw: 0, pl: 0, pf: 0, pa: 0, mn: 0, ow: 0, on: 0, ff: 0, apps: 0, titles: 0, finals: 0, seasons: [], games: [], lines: [] };
+  const curSeason = () => SEASONS.find(s => s.id === SEASON);
+  function pregame(u, wk) {
+    const c = CAREERS && CAREERS.coaches[canon(u)], cur = curSeason();
+    const x = c ? { ...c, seasons: [...c.seasons] } : { ...NOGAMES, seasons: [] };
+    if (!c) return x;
+    let keep = false;
+    c.games.forEach(g => {
+      if (g.s !== cur) return;
+      if (!g.po && g.wkn < wk) { keep = true; return; }
+      if (g.po) x[g.won ? 'pw' : 'pl']--; else x[g.won ? 'w' : 'l']--;
+      if (!g.forfeit) { x.pf -= g.pf; x.pa -= g.pa; x.mn--; } else if (!g.won) x.ff--;
+      x.ow -= g.owp || 0; x.on--;
+    });
+    c.lines.filter(l => l.s === cur).forEach(l => { if (l.made) x.apps--; if (l.po === 'Champion') { x.titles--; x.finals--; } else if (l.po === 'Runner-up') x.finals--; });
+    if (!keep) x.seasons = x.seasons.filter(sn => sn !== cur.name.replace('Season ', 'S'));
+    return x;
+  }
+  // League scoring average: earlier seasons, blended with this season's games before the week (24 team-games of weight for the past)
+  let LGAVG = null;
+  const leagueAvg = wk => {
+    if (!LGAVG || LGAVG.k !== CAREERS) {
+      const cur = curSeason(), ok = g => !/forfeit/i.test(g.type) && typeof g.sa === 'number' && typeof g.sb === 'number';
+      const past = CAREERS.games.filter(g => g.s !== cur && ok(g));
+      LGAVG = { k: CAREERS, v: past.length ? past.reduce((a, g) => a + g.sa + g.sb, 0) / (2 * past.length) : 20, cur: G.filter(g => g.final && ok(g)) };
+    }
+    const cg = LGAVG.cur.filter(g => g.wk < wk), n = 2 * cg.length;
+    return (cg.reduce((a, g) => a + g.sa + g.sb, 0) + 24 * LGAVG.v) / (n + 24);
+  };
+  const coachRating = u => { const c = CAREERS && CAREERS.coaches[canon(u)]; return c ? c.rating : rate(NOGAMES); };
+  function gameLine(g) {
+    if (ARCH || !CAREERS || !g || !g.a || !g.b) return null;
+    const A = pregame(USER[g.a], g.wk), B = pregame(USER[g.b], g.wk), lg = leagueAvg(g.wk);
+    // coach scoring / allowing vs. the league norm, pulled toward 0 as if every coach had 4 extra average games
+    const base = LGAVG.v, off = x => (x.pf - x.mn * base) / (x.mn + 4), def = x => (x.pa - x.mn * base) / (x.mn + 4);
+    const pa = lg + off(A) + def(B), pb = lg + off(B) + def(A);
+    const ra = rate(A), rb = rate(B);
+    const edge = 0.5 * (pa - pb) + 0.5 * (ra.ovr - rb.ovr);            // away team's expected margin
+    const half = v => Math.round(v * 2) / 2;
+    const total = half(pa + pb), spread = half(Math.abs(edge)), fav = spread === 0 ? '' : edge > 0 ? g.a : g.b;
+    const mid = (pa + pb) / 2, proj = [Math.round(mid + edge / 2), Math.round(mid - edge / 2)];
+    const L = { a: g.a, b: g.b, ua: USER[g.a] || '', ub: USER[g.b] || '', ra, rb, fav, dog: fav ? (fav === g.a ? g.b : g.a) : '', spread, total, proj, done: false,
+      rate: t => t === g.a ? ra : rb };
+    if (g.final && !/forfeit/i.test(g.type) && g.sa !== null && g.sb !== null) {
+      L.done = true;
+      const fm = fav ? (fav === g.a ? g.sa - g.sb : g.sb - g.sa) : 0;
+      L.push = fav ? fm === spread : g.sa === g.sb;
+      L.cover = L.push ? '' : fav ? (fm > spread ? fav : L.dog) : (g.sa > g.sb ? g.a : g.b);
+      const pts = g.sa + g.sb; L.ou = pts > total ? 'Over' : pts < total ? 'Under' : 'Push';
+    }
+    return L;
+  }
+  const crBadge = r => r ? `<span class="cr ${r.tier.toLowerCase()}" title="GML Coach Rating (${r.tier})">${r.ovr}</span>` : '';
+  const lineStrip = (g, L, full) => {
+    const sp = L.fav ? `${esc(L.fav)} −${L.spread}` : 'Pick’em';
+    const ats = !L.done ? '' : L.push ? 'Push' : `${esc(L.cover)} cover`;
+    return `<div class=gline title="Pregame line. Coach ratings shown are as of kickoff."><span><small>Spread</small><b>${sp}</b>${ats ? `<i>${ats}</i>` : ''}</span><span><small>O/U</small><b>${L.total}</b>${L.done ? `<i>${L.ou}</i>` : ''}</span><span class=gproj><small>Proj</small><b>${L.proj[0]}-${L.proj[1]}</b>${full ? `<i>${esc(g.a)}-${esc(g.b)}</i>` : ''}</span></div>`;
+  };
+  const LINES_HELP = `<details class="card gl rhelp lhelp"><summary>How the spread, over/under and coach ratings work</summary>
+    <p>Every game gets a pregame line built only from games played before it: every earlier GML season plus this season's earlier weeks. The small number next to each coach is their <a href="#/coaches">GML Coach Rating</a> going into that game.</p>
+    <ul><li><b>Projected points.</b> A team's projection starts at the league scoring average (which shifts toward this season's scoring as weeks are played), then adds how much more or less its coach scores than an average coach, and how much more or less the opponent's coach gives up. Coaches with few games are pulled toward average.</li>
+    <li><b>Spread.</b> Half comes from the projected-score gap and half from the coach-rating gap (one point per rating point). No home-field edge: in our league it has washed out.</li>
+    <li><b>Over/under.</b> The two projected scores added together.</li>
+    <li><b>After the game.</b> "Covers" means that team beat the spread (the favorite won by more than the line, or the underdog lost by less or won). Over/Under compares the final total to the line. Forfeits don't count.</li></ul>
+    <p class=small>Lines for later weeks move as results come in and lock once a game is final. Lines round to the nearest half point. These are for bragging rights and trash talk only.</p></details>`;
+  window.GML_LINES = () => CAREERS ? G.map(g => { const L = gameLine(g); return L && { wk: g.wk, away: g.a, home: g.b, awayCoach: L.ua, homeCoach: L.ub, awayOVR: L.ra.ovr, homeOVR: L.rb.ovr, favorite: L.fav || 'PK', spread: L.spread, total: L.total, proj: L.proj.join('-'), final: L.done ? `${g.sa}-${g.sb}` : '', cover: L.done ? (L.push ? 'Push' : L.cover) : '', ou: L.done ? L.ou : '' }; }).filter(Boolean) : null;
   const ovrBadge = (r, lg) => `<span class="ovr ${r.tier.toLowerCase()}${lg ? ' lg' : ''}"><b>${r.ovr}</b><small>OVR</small></span>`;
   const pct3 = (w, n) => n ? (w / n).toFixed(3).replace(/^0/, '') : '–';
   const RATING_HELP = `<div class="card gl rhelp"><h3>How the GML Coach Rating works</h3><p>Every coach gets a rating on the Madden scale, built from every game they've coached in the league across all seasons, playoffs included. It updates live as results come in. Everyone starts at a base of 40, then earns up to 70 more points across six parts (the top is capped at 99):</p>
@@ -805,6 +885,7 @@
     const rows = STATS ? STATS.player.filter(r => +r.Week === g.wk && (r.Team === g.a || r.Team === g.b)) : [];
     const side = (t, s, rec) => `<a class="gside${g.final && g.win === t ? ' w' : g.final ? ' l' : ''}" href="${tlink(t)}">${logo(t, true)}<div class=gn>${esc(t)}</div><div class=gu>${esc(USER[t] || '')} · ${rec}</div><div class=gs>${g.final ? s : ''}</div></a>`;
     let h = `<div class=eyebrow>${esc(C.season)} · Week ${g.wk}</div><div class="gbox card gl">${side(g.a, g.sa, recAt(Tb, g.a))}<div class=gmid><b>${g.final ? 'Final' : 'Upcoming'}</b>${typePill(g)}<span>${esc(g.a)} at ${esc(g.b)}</span></div>${side(g.b, g.sb, recAt(Tb, g.b))}</div>`;
+    const GL = gameLine(g); if (GL) h += `<div class="game gpline">${lineStrip(g, GL, true)}</div>`;
     if (A || B) {
       const q = ['Q1', 'Q2', 'Q3', 'Q4'], ot = [A, B].some(r => r && n0(r.OT));
       const line = (t, r, s) => `<tr><td class=l>${logo(t)} <b>${esc(t)}</b></td>${q.map(k => `<td>${r && !blank(r[k]) ? r[k] : '–'}</td>`).join('')}${ot ? `<td>${r ? n0(r.OT) : '–'}</td>` : ''}<td class=big>${s ?? ''}</td></tr>`;
