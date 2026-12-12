@@ -170,7 +170,7 @@ h2.sec a:hover{color:var(--gold2)}
 .pr.compact .score b{font-size:26px}
 .form{display:flex;gap:3px;margin-top:8px}
 .form span{width:20px;height:20px;font:800 12px/20px var(--H);text-align:center}
-.form .W{background:var(--goldgrad);color:#000}.form .L{background:#1a1814;color:var(--dim)}
+.form .W{background:var(--goldgrad);color:#000}.form .L{background:#1a1814;color:var(--dim)}.form .T{background:#3a352b;color:#e8e2d0}
 @media(max-width:700px){.pr,.pr.compact{grid-template-columns:46px 26px 1fr auto;gap:10px;padding:14px 12px}.pr>.logo{display:none}.pr .rk{font-size:40px}.pr .nm{font-size:21px}.pr .stats{display:none}}
 
 /* news */
@@ -421,7 +421,7 @@ a.coach:hover{color:#fff;border-bottom-color:#fff}
 .riv .rn{font-size:13px;color:var(--mut);word-break:break-word}.riv .rr{font:900 34px/1.1 var(--H)}.riv .rr.up{color:var(--gold2)}.riv .rr.dn{color:#8b8b8b}
 .tbl.cgames td .logo{width:38px;height:16px;vertical-align:middle;margin-right:4px}
 .tbl.cgames tr.po td{background:rgba(212,166,63,.06)}
-.wl{display:inline-block;width:24px;font:900 14px/22px var(--H);text-align:center}.wl.w{background:var(--gold);color:#000}.wl.l{background:#262626;color:#aaa}
+.wl{display:inline-block;width:24px;font:900 14px/22px var(--H);text-align:center}.wl.w{background:var(--gold);color:#000}.wl.l{background:#262626;color:#aaa}.wl.t{background:#3a352b;color:#e8e2d0}
 .tl{color:#fff;text-decoration:none}.tl .logo{width:38px;height:16px;vertical-align:middle}
 @media(max-width:760px){.podium{grid-template-columns:1fr}.pod.p1,.pod.p2,.pod.p3{order:0}.chero .big{font-size:60px}}
 .cgrid{grid-template-columns:1.6fr 1fr}
