@@ -561,9 +561,9 @@
       titles: Math.min(10, 5 * c.titles + 2 * (c.finals - c.titles)),
       seasons: Math.min(5, 1.5 * c.seasons.length),
     };
-    const ovr = Math.min(99, Math.round(40 + Object.values(parts).reduce((a, b) => a + b, 0)));
+    const raw = Math.min(99, 40 + Object.values(parts).reduce((a, b) => a + b, 0)), ovr = Math.round(raw);
     const tier = ovr >= 85 ? 'Elite' : ovr >= 75 ? 'Contender' : ovr >= 65 ? 'Solid' : 'Developing';
-    return { ovr, tier, parts, m, o, games: G };
+    return { ovr, raw, tier, parts, m, o, games: G };
   }
   /* ---------- GML Lines: point spread and over/under ----------
      Built only from what was known before kickoff: every earlier season plus this season's earlier weeks.
@@ -609,10 +609,13 @@
     const base = LGAVG.v, off = x => (x.pf - x.mn * base) / (x.mn + 4), def = x => (x.pa - x.mn * base) / (x.mn + 4);
     const pa = lg + off(A) + def(B), pb = lg + off(B) + def(A);
     const ra = rate(A), rb = rate(B);
-    const edge = 0.5 * (pa - pb) + 0.5 * (ra.ovr - rb.ovr);            // away team's expected margin
+    const edge = 0.5 * (pa - pb) + 0.5 * (ra.raw - rb.raw);  // unrounded ratings, so two 61s still split            // away team's expected margin
     const half = v => Math.round(v * 2) / 2;
-    const total = half(pa + pb), spread = half(Math.abs(edge)), fav = spread === 0 ? '' : edge > 0 ? g.a : g.b;
-    const mid = (pa + pb) / 2, proj = [Math.round(mid + edge / 2), Math.round(mid - edge / 2)];
+    // any real edge gets a favorite (at least half a point); a true Pick'em only when the two coaches' numbers are identical (e.g. two coaches with no league games yet)
+    const total = half(pa + pb), spread = Math.abs(edge) < 1e-9 ? 0 : Math.max(0.5, half(Math.abs(edge))), fav = spread === 0 ? '' : edge > 0 ? g.a : g.b;
+    // projected score matches the posted line: the favorite is always ahead, by the spread rounded (at least 1)
+    const hi = Math.round((total + spread) / 2), lo = fav ? Math.min(hi - 1, hi - Math.round(spread)) : hi;
+    const proj = fav === g.b ? [lo, hi] : [hi, lo];
     const L = { a: g.a, b: g.b, ua: USER[g.a] || '', ub: USER[g.b] || '', ra, rb, fav, dog: fav ? (fav === g.a ? g.b : g.a) : '', spread, total, proj, done: false,
       rate: t => t === g.a ? ra : rb };
     if (g.final && !/forfeit/i.test(g.type) && g.sa !== null && g.sb !== null) {
@@ -636,7 +639,7 @@
     <li><b>Spread.</b> Half comes from the projected-score gap and half from the coach-rating gap (one point per rating point). No home-field edge: in our league it has washed out.</li>
     <li><b>Over/under.</b> The two projected scores added together.</li>
     <li><b>After the game.</b> "Covers" means that team beat the spread (the favorite won by more than the line, or the underdog lost by less or won). Over/Under compares the final total to the line. Forfeits don't count.</li></ul>
-    <p class=small>Lines for later weeks move as results come in and lock once a game is final. Lines round to the nearest half point. These are for bragging rights and trash talk only.</p></details>`;
+    <p class=small>A Pick’em only happens when the two coaches' numbers are identical, like two coaches who haven't played a league game yet. Lines for later weeks move as results come in and lock once a game is final. Lines round to the nearest half point. These are for bragging rights and trash talk only.</p></details>`;
   window.GML_LINES = () => CAREERS ? G.map(g => { const L = gameLine(g); return L && { wk: g.wk, away: g.a, home: g.b, awayCoach: L.ua, homeCoach: L.ub, awayOVR: L.ra.ovr, homeOVR: L.rb.ovr, favorite: L.fav || 'PK', spread: L.spread, total: L.total, proj: L.proj.join('-'), final: L.done ? `${g.sa}-${g.sb}` : '', cover: L.done ? (L.push ? 'Push' : L.cover) : '', ou: L.done ? L.ou : '' }; }).filter(Boolean) : null;
   const ovrBadge = (r, lg) => `<span class="ovr ${r.tier.toLowerCase()}${lg ? ' lg' : ''}"><b>${r.ovr}</b><small>OVR</small></span>`;
   const pct3 = (w, n) => n ? (w / n).toFixed(3).replace(/^0/, '') : '–';
