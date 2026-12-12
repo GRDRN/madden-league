@@ -1,7 +1,16 @@
 [
   {
+    "id": "s4-week01",
+    "week": 1,
+    "file": "articles/s4-week01.md",
+    "date": "2026-12-12",
+    "image": "assets/news/s4-w1.jpg",
+    "label": "League Report",
+    "season": "s4"
+  },
+  {
     "id": "s4-schedule",
-    "week": 15,
+    "week": 0,
     "round": "Schedule Release",
     "file": "articles/s4-schedule.md",
     "date": "2026-12-08",
@@ -60,7 +69,7 @@
   },
   {
     "id": "s4-draft",
-    "week": 14,
+    "week": -1,
     "round": "Season 4 Draft",
     "file": "articles/s4-draft.md",
     "date": "2026-12-07",
