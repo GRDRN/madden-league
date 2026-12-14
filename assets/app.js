@@ -473,7 +473,7 @@
     return d;
   }
   /* ---------- careers (all seasons, by coach) ---------- */
-  let BIOS = null, CAREERS = null, PRE = null;
+  let BIOS = null, CAREERS = null, PRE = null, HL = [];
   const clink = u => u ? `<a class=coach href="#/coach/${encodeURIComponent(canon(u))}">${esc(canon(u))}</a>` : '';
   // careers() loads every season through the shared globals, so only one build may run at a time and
   // nothing else may render while it runs (route() and the live refresh wait for CAREERS_P).
@@ -894,6 +894,8 @@
       const line = (t, r, s) => `<tr><td class=l>${logo(t)} <b>${esc(t)}</b></td>${q.map(k => `<td>${r && !blank(r[k]) ? r[k] : '–'}</td>`).join('')}${ot ? `<td>${r ? n0(r.OT) : '–'}</td>` : ''}<td class=big>${s ?? ''}</td></tr>`;
       h += `<div class="card gl tblwrap lines"><table class=tbl><thead><tr><th class=l>Team</th><th>1</th><th>2</th><th>3</th><th>4</th>${ot ? '<th>OT</th>' : ''}<th>T</th></tr></thead><tbody>${line(g.a, A, g.sa)}${line(g.b, B, g.sb)}</tbody></table></div>`;
     }
+    const clips = HL.filter(c => c.season === SEASON && +c.week === g.wk && (c.teams || []).some(t => t === g.a || t === g.b));
+    if (clips.length) h += `<h2 class=sec>Highlights</h2><div class=hlgrid>${clips.map(c => `<figure class="hl card gl"><video controls playsinline preload=none src="${esc(c.file)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''}></video><figcaption>${(c.teams || []).filter(t => t === g.a || t === g.b).map(t => logo(t)).join('')}<span>${esc(c.caption || ((c.teams || []).filter(t => t === g.a || t === g.b).join(' / ') + ' highlight'))}</span>${c.seconds ? `<small>0:${String(Math.round(c.seconds)).padStart(2, '0')}</small>` : ''}</figcaption></figure>`).join('')}</div>`;
     if (rc) h += `<div class="card gl article grecap"><div class=eyebrow>Game Recap</div>${rc.Headline ? `<h2 class=rh>${esc(rc.Headline)}</h2>` : ''}${String(rc.Recap || '').split(/\n+/).filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
     const tp = [g.a, g.b].map(t => [t, topPerformers(rows, t)]).filter(([, l]) => l.length);
     if (tp.length) h += `<h2 class=sec>Top Performers</h2><div class=tperf>${tp.map(([t, l]) => `<div class="card gl"><div class=tph>${logo(t)} <b>${esc(t)}</b></div>${l.map(([k, p, s]) => `<a class=tpr href="${plink(p.t, p.p)}"><small>${k}</small><b>${esc(p.p)}</b><span>${s}</span></a>`).join('')}</div>`).join('')}</div>`;
@@ -1019,6 +1021,7 @@
     try { BIOS = await fetch('data/coach-bios.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { BIOS = null; }
     try { PRE = await fetch('data/preseason.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { PRE = null; }
     try { SUM = await fetch('data/team-summaries.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { SUM = null; }
+    try { HL = (await fetch('data/highlights.json', { cache: 'no-store' }).then(r => r.json())).clips || []; } catch (e) { HL = []; }
     if (L.adminUrl) { const a = document.getElementById('admin'); a.href = L.adminUrl; a.hidden = false; }
     window.addEventListener('hashchange', () => route());
     await route();
