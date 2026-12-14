@@ -129,6 +129,7 @@ h2.sec a:hover{color:var(--gold2)}
 .pill{display:inline-block;font:800 11px var(--H);letter-spacing:2px;padding:3px 8px;text-transform:uppercase;border:1px solid}
 .p-sim{color:var(--gold2);border-color:rgba(243,212,140,.35)}
 .p-ff{color:var(--red);border-color:rgba(226,100,90,.4)}
+.p-un{color:var(--mut);border-color:rgba(160,170,180,.4)}
 .p-cl{color:#000;background:var(--goldgrad);border-color:transparent}
 .p-el{color:var(--dim);border-color:var(--line2)}
 

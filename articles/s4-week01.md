@@ -2,9 +2,9 @@
 
 **Season 4 · Week 1 League Report**
 
-The Lions beat the 49ers 47-10, the widest margin of the opening week, and Jared Goff never threw an incomplete pass. Denver, Seattle and Tennessee combined for 18 interceptions. Washington and Kansas City, ranked 24th and 18th in the preseason, both won by double digits. Eleven games were played, and Falcons-Ravens goes in the books as the league's first no-fault tie.
+The Lions beat the 49ers 47-10, the widest margin of the opening week, and Jared Goff never threw an incomplete pass. Denver, Seattle and Tennessee combined for 18 interceptions. Washington and Kansas City, ranked 24th and 18th in the preseason, both won by double digits. Eleven games were played. Falcons-Ravens never was, so it goes in the books as the league's first missed game and counts for nothing else.
 
-**New rule: ties.** Unplayed no-fault games now count as ties: half a win in the standings and no stats. The commissioner can still award a win when one coach tried to schedule and the other didn't. Falcons-Ravens is the first, so both teams start 0-0-1.
+**New rule: unplayed games.** A game that isn't played by the advance counts for nothing: no win, loss or tie, no stats, and no effect on the standings or coach ratings. It does go down as a missed game on both coaches' records for the season. The commissioner can still award a win when one coach tried to schedule and the other didn't. Falcons-Ravens is the first, so both teams start 0-0.
 
 ## The headliners
 
@@ -30,7 +30,7 @@ The Lions beat the 49ers 47-10, the widest margin of the opening week, and Jared
 - **Eagles 23, Texans 10.** Saquon Barkley ran for 175 and scored three times; Nolan Smith Jr. sacked C.J. Stroud three times.
 - **Jaguars 27, Packers 20.** Josh Jacobs ran for 203 yards and three scores, and Jordan Love threw three interceptions.
 - **Steelers 33, Bills 32.** Mason Rudolph threw for 296 and three touchdowns and ran for another. Buffalo scored 11 in the fourth and came up one short. Pittsburgh was a 1-point favorite, so it's a push.
-- **Falcons vs. Ravens.** Not played. No-fault tie.
+- **Falcons vs. Ravens.** Not played. No result; a missed game for both coaches.
 
 ## Players of the Week
 
