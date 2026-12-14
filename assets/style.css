@@ -528,6 +528,11 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .grecap{max-width:none;padding:30px 36px;margin-bottom:6px}
 .grecap .rh{font:900 clamp(26px,3.6vw,38px)/1 var(--H);text-transform:uppercase;color:#fff;margin:12px 0 16px;border:0;padding:0;letter-spacing:.5px}
 .tperf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:6px}
+.hl{margin:0;padding:0;overflow:hidden}
+.hl video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.hl figcaption{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:600}
+.hl figcaption span{flex:1}.hl figcaption small{opacity:.6;font-weight:500}
 .tperf .card{padding:14px 18px}
 .tph{font:800 18px var(--H);letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .tpr{display:grid;grid-template-columns:86px 1fr;gap:0 10px;padding:9px 0;border-bottom:1px solid #17150f}

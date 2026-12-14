@@ -1,0 +1,59 @@
+{
+ "note": "Written by /mnt/project-files/discord/highlights.py. Oldest clips are removed past the size cap.",
+ "capMB": 900,
+ "clips": [
+  {
+   "id": "1580007118239703050_0",
+   "season": "s4",
+   "week": 1,
+   "teams": [
+    "Bears"
+   ],
+   "caption": "",
+   "by": "TKgotdatthangthangin",
+   "posted": "2026-12-08T23:44:12Z",
+   "file": "highlights/s4/1580007118239703050_0.mp4",
+   "poster": "highlights/s4/1580007118239703050_0.jpg",
+   "seconds": 14.8,
+   "bytes": 1471558,
+   "posterBytes": 16500,
+   "source": "https://discord.com/channels/1538868489299959971/1579932784720617585/1580007118239703050"
+  },
+  {
+   "id": "1580007118239703050_1",
+   "season": "s4",
+   "week": 1,
+   "teams": [
+    "Bears"
+   ],
+   "caption": "",
+   "by": "TKgotdatthangthangin",
+   "posted": "2026-12-08T23:44:12Z",
+   "file": "highlights/s4/1580007118239703050_1.mp4",
+   "poster": "highlights/s4/1580007118239703050_1.jpg",
+   "seconds": 14.6,
+   "bytes": 1506150,
+   "posterBytes": 18560,
+   "source": "https://discord.com/channels/1538868489299959971/1579932784720617585/1580007118239703050"
+  },
+  {
+   "id": "1582061155818541257_0",
+   "season": "s4",
+   "week": 2,
+   "teams": [
+    "Bears",
+    "Jaguars"
+   ],
+   "caption": "Bears vs Jaguars Highlight",
+   "by": "TKgotdatthangthangin",
+   "posted": "2026-12-14T15:46:12Z",
+   "file": "highlights/s4/1582061155818541257_0.mp4",
+   "poster": "highlights/s4/1582061155818541257_0.jpg",
+   "seconds": 14.7,
+   "bytes": 1680825,
+   "posterBytes": 24408,
+   "source": "https://discord.com/channels/1538868489299959971/1581414873475322019/1582061155818541257"
+  }
+ ],
+ "totalMB": 4.7
+}
