@@ -511,12 +511,12 @@
         if (logOnly) {} else if (po) { c[won ? 'pw' : 'pl']++; ln[won ? 'pw' : 'pl']++; } else { c[won ? 'w' : 'l']++; ln[won ? 'w' : 'l']++; ln.wks.push(wk); }
         if (!forfeit) { c.pf += pf; c.pa += pa; c.mn++; } else if (!won) c.ff++;
         if (!logOnly) { c.ow += wp(opp); c.on++; }
-        const gm = { s, sn, wk: po ? rnd : 'Week ' + wk, wkn: po ? 100 + (rix || 0) : wk, po, team, opp, ou, pf, pa, won, type: po ? 'Playoff' : type, forfeit, owp: logOnly ? 0 : wp(opp) };
+        const gm = { s, sn, wk: po ? rnd : 'Week ' + wk, wkn: po ? 100 + (rix || 0) : wk, po, team, opp, ou, pf, pa, won, type: po ? 'Playoff' : type, forfeit, owp: logOnly ? 0 : wp(opp), partial: !!logOnly };
         c.games.push(gm); return gm; };
       const partial = !!(d.ARCH && d.ARCH.partial);
       if (d.G.length) d.G.filter(g => g.final).forEach(g => { const ua = userAt(g.a, g.wk), ub = userAt(g.b, g.wk);
         addGame(ua, g.a, g.b, ub, g.sa, g.sb, g.win === g.a, g.wk, g.type, false, '', 0, partial); addGame(ub, g.b, g.a, ua, g.sb, g.sa, g.win === g.b, g.wk, g.type, false, '', 0, partial);
-        games.push({ s, wk: 'Wk ' + g.wk, a: g.a, b: g.b, ua, ub, sa: g.sa, sb: g.sb, win: g.win, type: g.type }); });
+        games.push({ s, wk: 'Wk ' + g.wk, wkn: g.wk, po: false, a: g.a, b: g.b, ua, ub, sa: g.sa, sb: g.sb, win: g.win, type: g.type }); });
       // unplayed games: no result, no stats, no rating impact; only counted as a missed game for each coach that season
       d.G.filter(g => g.unplayed).forEach(g => [g.a, g.b].forEach(t => { const u = userAt(t, g.wk); if (!u) return; C0(u).missed++; line(u, t).missed++; }));
       if (!d.G.length || partial) (d.STAND || []).forEach(x => { const u = userOf(x.team); if (!u) return; const c = C0(u), ln = line(u, x.team); c.w += x.w; c.l += x.l; ln.w += x.w; ln.l += x.l; c.on += x.w + x.l; c.ow += .5 * (x.w + x.l); });
@@ -532,7 +532,7 @@
           if (g.final) { const ua = canon(d.USER[g.a]), ub = canon(d.USER[g.b]);
             addGame(ua, g.a, g.b, ub, g.sa, g.sb, g.winner === g.a, 0, 'Playoff', true, r.name, ri); addGame(ub, g.b, g.a, ua, g.sb, g.sa, g.winner === g.b, 0, 'Playoff', true, r.name, ri);
             [[ua, g.a, g.b], [ub, g.b, g.a]].forEach(([u, t, o]) => { const ln = coaches[u] && coaches[u].lines.find(y => y.s === s && y.team === t); if (ln) ln.po = g.winner === t ? (ln.po.startsWith('Lost') ? ln.po : 'Won ' + r.name) : 'Lost in ' + r.name; });
-            games.push({ s, wk: r.name, a: g.a, b: g.b, ua, ub, sa: g.sa, sb: g.sb, win: g.winner, type: 'Playoff' }); } }));
+            games.push({ s, wk: r.name, wkn: 100 + ri, po: true, a: g.a, b: g.b, ua, ub, sa: g.sa, sb: g.sb, win: g.winner, type: 'Playoff' }); } }));
         inPO.forEach(t => { const u = userOf(t); if (u) { C0(u).apps++; line(u, t).made = true; } });
         const finalG = R.length ? R[R.length - 1].games[0] : null;
         if (d.PO.champion) {
@@ -683,8 +683,6 @@
     let h = `<div class="thero chero"><div class=chbadge>${ovrBadge(r, true)}<div class=tier>${r.tier}</div></div><div><div class=eyebrow>Coach Profile · #${c.rank} of ${list.length}</div><div class=n>${esc(c.c)}</div>
       <div class=u>${lines.map(l => `<a href="#/${l.s.id}/team/${encodeURIComponent(l.team)}" class=chip>${logo(l.team)}<span>${esc(l.sn)} ${esc(l.team)}</span></a>`).join('')}</div></div>
       <div class=big>${c.w + c.pw}-${c.l + c.pl}<small>all games</small></div></div>`;
-    const uw = potwList().filter(r => r.kind === 'user' && canon(r.Player) === c.c).sort((a, b) => a.wk - b.wk);
-    if (uw.length) h += `<div class=pbadges>${uw.map(r => `<span class="pill p-cl">🎮 ${esc(C.season)} Week ${r.wk} User of the Week</span>`).join('')}</div>`;
     const st = [['Regular Season', `${c.w}-${c.l}`], ['Win %', pct3(c.w + c.pw, n)], ['Playoff Record', `${c.pw}-${c.pl}`], ['Playoff Trips', c.apps], ['Titles', c.titles ? '★'.repeat(c.titles) : '0'],
       ['Avg Margin', c.mn ? sign(+r.m.toFixed(1)) : '–'], ['Points / Game', c.mn ? f1(c.pf / c.mn) : '–'], ['Allowed / Game', c.mn ? f1(c.pa / c.mn) : '–'], ['Missed Games', c.missed]];
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
@@ -695,6 +693,7 @@
       <div class="card gl rbreak"><div class=eyebrow>Rating Breakdown</div><div class=rtot>${ovrBadge(r, true)}<div><b>${r.tier}</b><span>#${c.rank} of ${list.length} coaches</span></div></div>
       ${bars.map(([k, v, mx]) => `<div class=rb><div class=rbl><span>${k}</span><b>${v.toFixed(1)}<small> / ${mx}</small></b></div><div class=rbt><i style="width:${(100 * v / mx).toFixed(0)}%"></i></div></div>`).join('')}
       <a class=small href="#/coaches">How the rating works ›</a></div></div>`;
+    h += trophyCase(c);
     h += `<h2 class=sec>Season by Season</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th class=l>Season</th><th class=l>Team</th><th>Record</th><th>Missed</th><th>Seed</th><th class=l>Playoffs</th><th class=l>Finish</th></tr></thead><tbody>
       ${lines.map(l => `<tr class="${l.po === 'Champion' ? 'in' : ''}"><td class=l>${esc(l.s.name)} <span class=small>${esc(l.s.game || '')}</span></td><td class=l><a href="#/${l.s.id}/team/${encodeURIComponent(l.team)}" class=tl>${logo(l.team)} ${esc(l.team)}</a>${l.part ? ` <span class=small>(${esc(l.part)})</span>` : ''}</td><td class=big>${l.w}-${l.l}</td><td>${l.missed || (l.s === curSeason() ? 0 : '–')}</td><td>${l.seed ? '#' + l.seed : '–'}</td><td class=l>${l.pw + l.pl ? `${l.pw}-${l.pl}` : (l.made ? 'Made it' : '–')}</td><td class=l>${esc(l.po === 'Champion' ? 'Champion ★' : l.po || l.finish || (l.s.archive ? 'Missed playoffs' : l.made ? 'In the playoffs' : 'Missed playoffs'))}</td></tr>`).join('')}
       </tbody></table></div><div class=note>Missed = scheduled games that were never played (tracked from Season 4 on). They have no result and don't count in records or the rating.</div>`;
@@ -709,6 +708,147 @@
     h += `<div class="card gl tblwrap"><table class="tbl cgames"><thead><tr><th class=l>Season</th><th class=l>Game</th><th class=l>Team</th><th class=l>Opponent</th><th class=l>Opp. Coach</th><th>Result</th><th>Score</th><th class=l>Type</th></tr></thead><tbody>
       ${gs.map(g => `<tr class="${g.po ? 'po' : ''}"><td class=l>${esc(g.sn)}</td><td class=l>${esc(g.wk)}</td><td class=l>${logo(g.team)} ${esc(g.team)}</td><td class=l>${logo(g.opp)} ${esc(g.opp)}</td><td class=l>${clink(g.ou)}</td><td><span class="wl ${g.won ? 'w' : 'l'}">${g.won ? 'W' : 'L'}</span></td><td class=big>${g.forfeit && g.pf === g.pa ? 'FF' : `${g.pf}-${g.pa}`}</td><td class="l small">${esc(g.type)}</td></tr>`).join('')}
       </tbody></table></div>`;
+    return h;
+  }
+  /* ---------- rivalries: every meeting between two coaches, all seasons ---------- */
+  const sOrd = s => SEASONS.length - SEASONS.indexOf(s);           // oldest season = 1
+  const byTime = (x, y) => sOrd(x.s) - sOrd(y.s) || x.wkn - y.wkn;
+  const winnerOf = g => g.win === g.a ? g.ua : g.win === g.b ? g.ub : '';
+  const mtgLabel = g => `${g.s.name.replace('Season ', 'S')} ${g.po ? g.wk : 'Wk ' + g.wkn}`;
+  const mtgLink = g => g.po ? `#/${g.s.id}/playoffs` : `#/${g.s.id}/game/${g.wkn}/${encodeURIComponent(g.a)}-at-${encodeURIComponent(g.b)}`;
+  function seriesOf(u1, u2) {
+    u1 = canon(u1); u2 = canon(u2);
+    if (!CAREERS || !u1 || !u2 || u1 === u2) return null;
+    return CAREERS.games.filter(g => (g.ua === u1 && g.ub === u2) || (g.ua === u2 && g.ub === u1)).sort(byTime);
+  }
+  // record, streak, biggest wins and average score for a list of meetings, from u1's side
+  function seriesStats(list, u1, u2) {
+    const r = { n: list.length, w1: 0, w2: 0, po: list.filter(g => g.po).length, big: {}, pts1: 0, pts2: 0, np: 0, streak: null };
+    list.forEach(g => {
+      const w = winnerOf(g), s1 = g.ua === u1 ? g.sa : g.sb, s2 = g.ua === u1 ? g.sb : g.sa;
+      if (w === u1) r.w1++; else if (w === u2) r.w2++;
+      if (!/forfeit/i.test(g.type)) { r.pts1 += s1; r.pts2 += s2; r.np++; const m = Math.abs(s1 - s2); if (w && (!r.big[w] || m > r.big[w].m)) r.big[w] = { m, g }; }
+      if (r.streak && r.streak.u === w) r.streak.n++; else r.streak = { u: w, n: 1 };
+    });
+    return r;
+  }
+  const leadText = (st, u1, u2) => st.w1 === st.w2 ? `Series tied ${st.w1}-${st.w2}` : st.w1 > st.w2 ? `${u1} leads ${st.w1}-${st.w2}` : `${u2} leads ${st.w2}-${st.w1}`;
+  function rivalryBlock(g) {
+    const u1 = canon(USER[g.a]), u2 = canon(USER[g.b]), all = seriesOf(u1, u2);
+    if (!all) return '';
+    const cur = curSeason(), isThis = x => x.s === cur && !x.po && x.wkn === g.wk && x.a === g.a && x.b === g.b;
+    const idx = all.findIndex(isThis);
+    const before = idx >= 0 ? all.slice(0, idx) : all.filter(x => sOrd(x.s) < sOrd(cur) || (x.s === cur && !x.po && x.wkn < g.wk));
+    const st = seriesStats(all, u1, u2), pre = seriesStats(before, u1, u2);
+    const s1 = CAREERS.coaches[u1], s2 = CAREERS.coaches[u2], og = c => c && c.seasons.includes('S1');
+    const tag = st.n >= 4 ? '<span class="pill p-cl">Rivalry</span>' : st.po ? '<span class="pill p-cl">Playoff history</span>' : '';
+    let lead;
+    if (!all.length) lead = `First meeting. ${esc(u1)} and ${esc(u2)} have never played each other in the league.`;
+    else if (idx >= 0 && !before.length) lead = `This was their first meeting.${all.length > 1 ? ' ' + esc(leadText(st, u1, u2)) + ' since.' : ''}`;
+    else lead = esc(leadText(st, u1, u2)) + (idx >= 0 ? ` · Going in: ${esc(before.length ? leadText(pre, u1, u2) : 'first meeting')}` : '');
+    const facts = [];
+    if (st.n) facts.push(['Meetings', `${st.n}${st.po ? ` <small>(${st.po} playoff)</small>` : ''}`]);
+    if (st.np) facts.push(['Avg Score', `${f1(st.pts1 / st.np)}-${f1(st.pts2 / st.np)} <small>${esc(u1)} first</small>`]);
+    if (st.streak && st.streak.u && st.n > 1) facts.push(['Streak', st.streak.n > 1 ? `${esc(st.streak.u)} won ${st.streak.n} straight` : `${esc(st.streak.u)} won the last one`]);
+    [u1, u2].forEach(u => { const b = st.big[u]; if (b) facts.push([`${esc(u)}'s Biggest Win`, `${b.m} pts <small>${esc(mtgLabel(b.g))}</small>`]); });
+    const side = (u, t, w) => `<a class=rvs href="#/coach/${encodeURIComponent(u)}">${logo(t, true)}<b>${w}</b><span>${esc(u)}</span></a>`;
+    let h = `<h2 class=sec>All-Time Series ${tag}</h2><div class="card gl rvbox"><div class=rvtop>${side(u1, g.a, st.w1)}<div class=rvmid><span class=dash>–</span></div>${side(u2, g.b, st.w2)}</div><div class=rvlead>${lead}</div>`;
+    if (facts.length) h += `<div class=rvfacts>${facts.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+    if (all.length) h += `<div class=tblwrap><table class="tbl rvtbl"><thead><tr><th class=l>Game</th><th class=l>Matchup</th><th>Score</th><th class=l>Winner</th></tr></thead><tbody>${all.slice().reverse().map(x => {
+        const ff = /forfeit/i.test(x.type) && x.sa === x.sb;
+        return `<tr class="${isThis(x) ? 'in' : ''}${x.po ? ' po' : ''}"><td class=l><a href="${mtgLink(x)}">${esc(mtgLabel(x))}</a></td><td class="l rvm">${logo(x.a)} <span class=rvt>${esc(x.a)} <span class=small>(${esc(x.ua)})</span></span> at ${logo(x.b)} <span class=rvt>${esc(x.b)} <span class=small>(${esc(x.ub)})</span></span></td><td class=big>${ff ? 'FF' : `${x.sa}-${x.sb}`}</td><td class=l><b class=coach>${esc(winnerOf(x))}</b>${/forfeit/i.test(x.type) ? ' <span class=small>forfeit</span>' : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+    h += `<div class=rvfoot><a href="#/${CURRENT}/history/${encodeURIComponent(u1)}/${encodeURIComponent(u2)}">Head-to-head tool ›</a>${og(s1) && og(s2) ? '<span class=small>Only some Season 1 regular-season results were kept.</span>' : ''}</div></div>`;
+    return h;
+  }
+
+  /* ---------- coach trophy case: hardware, weekly awards, records and achievements ---------- */
+  function seasonAwards(c) {
+    const out = [];
+    SEASONS.forEach(s => { const d = CACHE[s.id]; if (!d || !d.STATS || !d.STATS.potw) return;
+      d.STATS.potw.forEach(r => {
+        const mine = r.kind === 'user' ? canon(r.Player) === c.c : canon(r.Coach || (d.USER || {})[r.Team]) === c.c;
+        if (mine) out.push({ ...r, s, sn: s.name.replace('Season ', 'S') });
+      }); });
+    return out.sort((a, b) => sOrd(a.s) - sOrd(b.s) || a.wk - b.wk);
+  }
+  function streaksOf(c) {
+    const chron = c.games.slice().sort(byTime);
+    let best = null, run = null, prev = null;
+    chron.forEach(g => {
+      // Season 1 only kept some regular-season games, so a streak never runs across a gap in those
+      const gap = prev && (prev.partial || g.partial) && !(prev.s === g.s && !prev.po && !g.po && g.wkn === prev.wkn + 1);
+      if (!run || gap || run.won !== g.won) run = { won: g.won, n: 0, from: g };
+      run.n++; run.to = g;
+      if (run.won && (!best || run.n > best.n)) best = { ...run };
+      prev = g;
+    });
+    return { best, cur: run, chron };
+  }
+  const gLab = g => `${g.sn} ${g.po ? g.wk : 'Wk ' + g.wkn}`;
+  function trophyCase(c) {
+    const { best, cur, chron } = streaksOf(c), aw = seasonAwards(c);
+    const lines = c.lines.slice().sort((a, b) => sOrd(a.s) - sOrd(b.s));
+    const played = chron.filter(g => !g.forfeit), wins = chron.filter(g => g.won);
+    const champs = CAREERS.champs || [];
+    const defending = s => { const prev = SEASONS[SEASONS.indexOf(s) + 1], x = prev && champs.find(y => y.s === prev); return x && x.u ? canon(x.u) : ''; };
+    const opp = {}; chron.filter(g => g.ou).forEach(g => { const o = opp[g.ou] = opp[g.ou] || { u: g.ou, w: 0, l: 0, first: null }; o[g.won ? 'w' : 'l']++; if (g.won && o.w === 3 && !o.l) o.first = o.first || g; });
+    // hardware shelf
+    const shelf = [];
+    lines.forEach(l => {
+      if (l.po === 'Champion') shelf.push(['🏆', 'Champion', `${l.s.name} · ${l.team}`, 'gold']);
+      else if (l.po === 'Runner-up') shelf.push(['🥈', 'Runner-up', `${l.s.name} · ${l.team}`, 'silver']);
+      if (l.seed === 1) shelf.push(['⭐', '#1 Seed', `${l.s.name} · ${l.team}`, '']);
+    });
+    aw.forEach(r => shelf.push(r.kind === 'user' ? ['🎮', 'User of the Week', `${r.sn} Week ${r.wk} · ${r.Team}`, '']
+      : ['🏅', `${confTag(r)}${AWN[r.kind]} of the Week`, `${r.Player} · ${r.sn} Week ${r.wk}`, '']));
+    // achievements: each returns the first game/season it happened and how many times
+    const firstG = f => { const x = chron.filter(f); return x.length ? { n: x.length, at: gLab(x[0]) } : null; };
+    const firstL = f => { const x = lines.filter(f); return x.length ? { n: x.length, at: `${x[0].sn} ${x[0].team}` } : null; };
+    const nth = (list, k) => list.length >= k ? { n: 1, at: gLab(list[k - 1]) } : null;
+    const streakAt = k => { let run = 0, prev = null, hit = null; chron.forEach(g => { const gap = prev && (prev.partial || g.partial) && !(prev.s === g.s && !prev.po && !g.po && g.wkn === prev.wkn + 1); run = g.won ? (gap ? 1 : run + 1) : 0; if (run === k && !hit) hit = g; prev = g; }); return hit ? { n: 1, at: gLab(hit) } : null; };
+    const A = [
+      ['🏆', 'Champion', 'Win a league title', firstL(l => l.po === 'Champion')],
+      ['🥈', 'Title Game', 'Reach the championship game', firstL(l => l.po === 'Champion' || l.po === 'Runner-up')],
+      ['⭐', 'Top Seed', 'Earn the #1 playoff seed', firstL(l => l.seed === 1)],
+      ['🎟️', 'Playoff Bound', 'Make the playoffs', firstL(l => l.made)],
+      ['🔥', 'Playoff Winner', 'Win a playoff game', firstG(g => g.po && g.won)],
+      ['💯', 'Perfect Season', 'Go unbeaten in a full regular season', firstL(l => l.s.archive && !l.l && l.w >= 5 && !l.part)],
+      ['🧱', 'Shutout', 'Hold an opponent to 0 points', firstG(g => !g.forfeit && g.won && g.pa === 0)],
+      ['💣', 'Half-Century', 'Score 50 or more in a game', firstG(g => !g.forfeit && g.pf >= 50)],
+      ['💥', 'Blowout', 'Win by 35 or more', firstG(g => !g.forfeit && g.pf - g.pa >= 35)],
+      ['😅', 'Nail-Biter', 'Win by 3 points or less', firstG(g => !g.forfeit && g.won && g.pf - g.pa <= 3)],
+      ['📈', 'Hot Streak', 'Win 5 games in a row', streakAt(5)],
+      ['🚀', 'Unstoppable', 'Win 8 games in a row', streakAt(8)],
+      ['🗡️', 'Giant Killer', 'Beat the defending champion', firstG(g => g.won && g.ou && g.ou !== c.c && g.ou === defending(g.s))],
+      ['👊', 'Big Brother', 'Beat the same coach 3 times without a loss', (() => { const x = Object.values(opp).filter(o => o.first); return x.length ? { n: x.length, at: `vs ${x[0].u}` } : null; })()],
+      ['🔟', 'Double Digits', 'Win 10 games in the league', nth(wins, 10)],
+      ['🎖️', 'Quarter Century', 'Win 25 games in the league', nth(wins, 25)],
+      ['🎮', 'User of the Week', 'Be named User of the Week', (() => { const x = aw.filter(r => r.kind === 'user'); return x.length ? { n: x.length, at: `${x[0].sn} Wk ${x[0].wk}` } : null; })()],
+      ['🏅', 'Star Maker', 'Coach an Offensive or Defensive Player of the Week', (() => { const x = aw.filter(r => r.kind !== 'user'); return x.length ? { n: x.length, at: `${x[0].sn} Wk ${x[0].wk}` } : null; })()],
+      ['🏛️', 'Original', 'Coach in Season 1', c.seasons.includes('S1') ? { n: 1, at: 'Coached in Season 1', plain: true } : null],
+      ['🛡️', 'Iron Man', 'Coach in every season', SEASONS.every(s => c.seasons.includes(s.name.replace('Season ', 'S'))) ? { n: 1, at: `All ${SEASONS.length} seasons`, plain: true } : null],
+    ];
+    const got = A.filter(a => a[3]);
+    // records
+    const top = (list, f) => list.reduce((b, g) => !b || f(g) > f(b) ? g : b, null);
+    const most = top(played, g => g.pf), bigW = top(played.filter(g => g.won), g => g.pf - g.pa);
+    const bestL = lines.filter(l => l.w + l.l >= 4).sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l) || b.w - a.w)[0];
+    const victim = Object.values(opp).filter(o => o.w).sort((a, b) => b.w - a.w || a.l - b.l)[0];
+    const nemesis = Object.values(opp).filter(o => o.l).sort((a, b) => b.l - a.l || a.w - b.w)[0];
+    const recs = [];
+    if (best) recs.push(['Longest Win Streak', `${best.n}`, best.n > 1 ? `${gLab(best.from)} to ${gLab(best.to)}` : gLab(best.from)]);
+    if (cur) recs.push(['Current Streak', `${cur.won ? 'W' : 'L'}${cur.n}`, `since ${gLab(cur.from)}`]);
+    if (bestL) recs.push(['Best Season', `${bestL.w}-${bestL.l}`, `${bestL.s.name} · ${bestL.team}`]);
+    if (most) recs.push(['Most Points', `${most.pf}`, `${gLab(most)} vs ${most.opp}`]);
+    if (bigW) recs.push(['Biggest Win', `+${bigW.pf - bigW.pa}`, `${bigW.pf}-${bigW.pa} vs ${bigW.opp} · ${gLab(bigW)}`]);
+    if (victim) recs.push(['Owns', `${victim.w}-${victim.l}`, `vs ${victim.u}`, victim.u]);
+    if (nemesis) recs.push(['Nemesis', `${nemesis.w}-${nemesis.l}`, `vs ${nemesis.u}`, nemesis.u]);
+    let h = `<h2 class=sec>Trophy Case</h2><div class="card gl tcase"><div class=eyebrow>Hardware</div>`;
+    h += shelf.length ? `<div class=shelf>${shelf.map(([i, k, v, cls]) => `<div class="trophy ${cls}"><span class=ti>${i}</span><b>${esc(k)}</b><small>${esc(v)}</small></div>`).join('')}</div>`
+      : `<div class=shelf-empty>The shelf is empty for now. Titles, top seeds and weekly awards land here.</div>`;
+    if (recs.length) h += `<div class=eyebrow>Records</div><div class=trecs>${recs.map(([k, v, s, u]) => `<${u ? `a href="#/history/${encodeURIComponent(c.c)}/${encodeURIComponent(u)}"` : 'div'} class=trec><small>${k}</small><b>${esc(v)}</b><span>${esc(s)}</span></${u ? 'a' : 'div'}>`).join('')}</div>`;
+    h += `<div class=eyebrow>Achievements · ${got.length} of ${A.length} unlocked</div><div class=achs>${A.slice().sort((a, b) => !!b[3] - !!a[3]).map(([i, k, d, r]) => `<div class="ach${r ? ' on' : ''}" title="${esc(d)}"><span class=ai>${i}</span><div><b>${esc(k)}${r && r.n > 1 ? ` <i>×${r.n}</i>` : ''}</b><small>${r ? (r.plain ? '' : 'First: ') + esc(r.at) : esc(d)}</small></div></div>`).join('')}</div>`;
+    h += `<div class=note>Built from every recorded game since Season 1, playoffs included. Only some Season 1 regular-season results were kept, so streaks never run across a missing week. Forfeits count as results but not for score-based achievements.</div></div>`;
     return h;
   }
   async function history() {
@@ -903,6 +1043,7 @@
     const side = (t, s, rec) => `<a class="gside${g.final && g.win === t ? ' w' : g.final ? ' l' : ''}" href="${tlink(t)}">${logo(t, true)}<div class=gn>${esc(t)}</div><div class=gu>${esc(USER[t] || '')} · ${rec}</div><div class=gs>${g.final ? s : ''}</div></a>`;
     let h = `<div class=eyebrow>${esc(C.season)} · Week ${g.wk}</div><div class="gbox card gl">${side(g.a, g.sa, recAt(Tb, g.a))}<div class=gmid><b>${g.final ? 'Final' : g.unplayed ? 'Not played' : 'Upcoming'}</b>${typePill(g)}<span>${esc(g.a)} at ${esc(g.b)}</span></div>${side(g.b, g.sb, recAt(Tb, g.b))}</div>`;
     const GL = gameLine(g); if (GL) h += `<div class="game gpline">${lineStrip(g, GL, true)}</div>`;
+    const RV = rivalryBlock(g);
     if (A || B) {
       const q = ['Q1', 'Q2', 'Q3', 'Q4'], ot = [A, B].some(r => r && n0(r.OT));
       const line = (t, r, s) => `<tr><td class=l>${logo(t)} <b>${esc(t)}</b></td>${q.map(k => `<td>${r && !blank(r[k]) ? r[k] : '–'}</td>`).join('')}${ot ? `<td>${r ? n0(r.OT) : '–'}</td>` : ''}<td class=big>${s ?? ''}</td></tr>`;
@@ -911,6 +1052,7 @@
     const clips = HL.filter(c => c.season === SEASON && +c.week === g.wk && (c.teams || []).some(t => t === g.a || t === g.b));
     if (clips.length) h += `<h2 class=sec>Highlights</h2><div class=hlgrid>${clips.map(c => `<figure class="hl card gl"><video controls playsinline preload=none src="${esc(c.file)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''}></video><figcaption>${(c.teams || []).filter(t => t === g.a || t === g.b).map(t => logo(t)).join('')}<span>${esc(c.caption || ((c.teams || []).filter(t => t === g.a || t === g.b).join(' / ') + ' highlight'))}</span>${c.seconds ? `<small>0:${String(Math.round(c.seconds)).padStart(2, '0')}</small>` : ''}</figcaption></figure>`).join('')}</div>`;
     if (rc) h += `<div class="card gl article grecap"><div class=eyebrow>Game Recap</div>${rc.Headline ? `<h2 class=rh>${esc(rc.Headline)}</h2>` : ''}${String(rc.Recap || '').split(/\n+/).filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
+    h += RV;
     const tp = [g.a, g.b].map(t => [t, topPerformers(rows, t)]).filter(([, l]) => l.length);
     if (tp.length) h += `<h2 class=sec>Top Performers</h2><div class=tperf>${tp.map(([t, l]) => `<div class="card gl"><div class=tph>${logo(t)} <b>${esc(t)}</b></div>${l.map(([k, p, s]) => `<a class=tpr href="${plink(p.t, p.p)}"><small>${k}</small><b>${esc(p.p)}</b><span>${s}</span></a>`).join('')}</div>`).join('')}</div>`;
     if (A || B) {
@@ -1008,7 +1150,7 @@
     else restore(CACHE[sid]);
     chrome();
     document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page || (p === 'schedule' && page === 'scores')); a.href = withSeason('#/' + p); a.hidden = (p === 'news' && !ARTICLES.length && SEASON !== CURRENT) || (p === 'stats' && !STATS); });
-    const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => scores(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history, coaches: coachesPage, coach: () => coachPage(arg), stats: () => statsPage(arg), game: () => gamePage(+arg, parseHash().rest[1]), player: () => playerPage(arg, parseHash().rest[1]) };
+    const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => scores(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history, coaches: coachesPage, coach: () => coachPage(arg), stats: () => statsPage(arg), game: async () => { await careers().catch(() => null); return gamePage(+arg, parseHash().rest[1]); }, player: () => playerPage(arg, parseHash().rest[1]) };
     const warn = SOURCE === 'live' || SOURCE === 'archive' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
     const arch = ARCH ? `<div class=archbar><span>You're viewing the <b>${esc(C.season)}</b> archive (${esc(C.game || '')}).</span> <a href="#/${CURRENT}/">Back to ${esc(SEASONS[0].name)} ›</a></div>` : '';
     $app.innerHTML = arch + warn + await (views[page] || views[''])();
