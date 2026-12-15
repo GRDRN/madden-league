@@ -562,6 +562,17 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .potw .pt{color:var(--mut);font-size:12.5px}
 .potw .pl2{color:var(--txt);font-size:13px;line-height:1.35}
 .potw .ph{grid-column:1/-1;margin-top:6px;font:800 14px/1.25 var(--H);letter-spacing:.5px;text-transform:uppercase;color:var(--gold2)}
+.p-fan{color:#fff;background:#1d4f91;border-color:#4d86d1}.p-bust{color:#ddd;background:#3a3a3a;border-color:#666}
+.potw .pcb{grid-column:1/-1;justify-self:start;margin-top:6px;font:800 11px var(--H);letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:#1d4f91;border:1px solid #4d86d1;border-radius:3px;padding:2px 7px}
+.potws.fans,.potws.xtras{margin-top:12px}.potws.xtras{align-items:start}.potws.xtras.n3{grid-template-columns:repeat(3,1fr)}.potws.fans.n3{grid-template-columns:repeat(3,1fr)}
+.potw.fan{border-color:rgba(77,134,209,.55);background:linear-gradient(135deg,rgba(29,79,145,.28),rgba(255,255,255,.02))}.potw.fan .pwk{color:#8fb6ea}
+.potw.bust{border-color:rgba(160,160,160,.4);background:linear-gradient(135deg,rgba(120,120,120,.16),rgba(255,255,255,.02))}.potw.bust .pwk{color:#bbb}
+.potw.xtra{grid-template-columns:1fr;align-content:start}.potw.xtra .pn{display:flex;gap:8px;align-items:center;font-size:19px}.potw.xtra .pn .logo{grid-row:auto}
+.potw.play video{width:100%;max-height:260px;border-radius:4px;background:#000;margin:2px 0 6px}
+.potw.trophy{border-color:var(--gold);background:linear-gradient(135deg,rgba(212,175,55,.26),rgba(255,255,255,.03))}
+.races{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.race{padding:12px 4px 4px}.race .rch{display:flex;align-items:baseline;gap:10px;padding:0 12px 8px;flex-wrap:wrap}.race h3{margin:0;font:900 20px var(--H);text-transform:uppercase;color:var(--gold2)}
+.race tr.lead td{background:rgba(212,175,55,.1)}.race .logo{width:20px;height:20px;vertical-align:middle}
+@media(max-width:860px){.races,.potws.xtras.n3,.potws.fans.n3{grid-template-columns:1fr}}
 .pblurb{color:var(--dim);font-size:14px;line-height:1.5;margin:10px 2px 0}
 .pbadges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 @media(max-width:860px){.potws,.potws.n3,.potws.split{grid-template-columns:1fr;gap:12px}.potw .pn{font-size:19px}}
