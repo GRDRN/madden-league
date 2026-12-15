@@ -1043,6 +1043,8 @@
     const side = (t, s, rec) => `<a class="gside${g.final && g.win === t ? ' w' : g.final ? ' l' : ''}" href="${tlink(t)}">${logo(t, true)}<div class=gn>${esc(t)}</div><div class=gu>${esc(USER[t] || '')} · ${rec}</div><div class=gs>${g.final ? s : ''}</div></a>`;
     let h = `<div class=eyebrow>${esc(C.season)} · Week ${g.wk}</div><div class="gbox card gl">${side(g.a, g.sa, recAt(Tb, g.a))}<div class=gmid><b>${g.final ? 'Final' : g.unplayed ? 'Not played' : 'Upcoming'}</b>${typePill(g)}<span>${esc(g.a)} at ${esc(g.b)}</span></div>${side(g.b, g.sb, recAt(Tb, g.b))}</div>`;
     const GL = gameLine(g); if (GL) h += `<div class="game gpline">${lineStrip(g, GL, true)}</div>`;
+    const pk = pkGames().find(x => x.wk === g.wk && x.away === g.a && x.home === g.b), pkn = pk ? Object.values(pk.picks || {}) : [];
+    if (pkn.length) { const na = pkn.filter(t => t === g.a).length; h += `<div class=note>Pick’em: <b>${na}</b> on ${pkSide(pk, g.a)}, <b>${pkn.length - na}</b> on ${pkSide(pk, g.b)}${pkCover(pk) ? ` · ${pkCover(pk) === 'push' ? 'push' : esc(pkCover(pk)) + ' covered'}` : ''}. <a href="#/pickem/${g.wk}">Week ${g.wk} picks ›</a></div>`; }
     const RV = rivalryBlock(g);
     if (A || B) {
       const q = ['Q1', 'Q2', 'Q3', 'Q4'], ot = [A, B].some(r => r && n0(r.OT));
@@ -1134,6 +1136,58 @@
     CACHE[SEASON] = snapshot();
   }
 
+
+  /* ---------- Pick'em (Discord polls against the spread; picks come from data/pickem.json, written by the bot) ---------- */
+  let PK = null;
+  // Graded against the line posted in the poll (pk.fav / pk.spread), not today's model, so a late score can't move it.
+  function pkCover(pk) {
+    const g = G.find(x => x.wk === pk.wk && x.a === pk.away && x.b === pk.home);
+    if (!g || !g.final || g.unplayed || /forfeit/i.test(g.type || '') || g.sa === null || g.sb === null) return null;
+    if (!pk.fav) return g.sa === g.sb ? 'push' : g.sa > g.sb ? g.a : g.b;
+    const m = pk.fav === g.a ? g.sa - g.sb : g.sb - g.sa;
+    return m === pk.spread ? 'push' : m > pk.spread ? pk.fav : pk.fav === g.a ? g.b : g.a;
+  }
+  const pkGames = () => PK && PK.season === SEASON ? PK.games || [] : [];
+  const pkSide = (pk, t) => !pk.fav ? `${esc(t)} PK` : `${esc(t)} ${t === pk.fav ? '−' : '+'}${pk.spread}`;
+  function pkTable(games) {
+    const T = {};
+    games.forEach(pk => { const c = pkCover(pk); if (!c) return; Object.entries(pk.picks || {}).forEach(([u, t]) => {
+      const r = T[u] = T[u] || { u, w: 0, l: 0, p: 0 }; r[c === 'push' ? 'p' : c === t ? 'w' : 'l']++; }); });
+    return Object.values(T).sort((a, b) => b.w - a.w || (b.w / Math.max(1, b.w + b.l)) - (a.w / Math.max(1, a.w + a.l)) || a.l - b.l);
+  }
+  const pkName = u => { const p = (PK.players || {})[u] || {}; return p.team && USER[p.team] && canon(USER[p.team]) === canon(p.name) ? clink(p.name) : `<b>${esc(p.name || 'Unknown')}</b>`; };
+  const pkTeam = u => { const p = (PK.players || {})[u] || {}; return p.team ? logo(p.team) : ''; };
+  async function pickemPage(w) {
+    await careers().catch(() => null);
+    const all = pkGames(), wks = [...new Set(all.map(g => g.wk))].sort((a, b) => a - b);
+    let h = head(esc(C.season), 'Pick’em', 'Pick every game against the spread in the <b>#pick-em</b> polls on the league Discord');
+    if (!all.length) return h + `<div class="card loading">Pick’em kicks off when the next week opens. One poll per game goes up in #pick-em on Discord.</div>` + PK_HELP;
+    const T = pkTable(all), last = wks[wks.length - 1];
+    w = wks.includes(w) ? w : last;
+    const W = pkTable(all.filter(g => g.wk === w)), wrec = Object.fromEntries(W.map(r => [r.u, r]));
+    h += `<h2 class=sec>Season Leaderboard</h2>`;
+    h += T.length ? `<div class="card gl tblwrap"><table class="tbl lb"><thead><tr><th>#</th><th class=l>Player</th><th>W-L-P</th><th>Win %</th><th title="Record in week ${w}">Wk ${w}</th></tr></thead><tbody>${T.map((r, i) => {
+      const k = wrec[r.u]; return `<tr class="${i < 3 ? 'in' : ''}"><td class=rk>${i + 1}</td><td class=l>${pkTeam(r.u)} ${pkName(r.u)}</td><td class=big>${r.w}-${r.l}${r.p ? '-' + r.p : ''}</td><td>${pct3(r.w, r.w + r.l)}</td><td>${k ? `${k.w}-${k.l}${k.p ? '-' + k.p : ''}` : '–'}</td></tr>`; }).join('')}</tbody></table></div>`
+      : `<div class="card loading">No games graded yet. The leaderboard fills in as results come in.</div>`;
+    h += `<h2 class=sec>Week ${w} Picks</h2><div class=weeks>${wks.map(k => `<a href="#/pickem/${k}" class="${k === w ? 'on' : ''}">${k}</a>`).join('')}</div><div class="pkgames">`;
+    all.filter(g => g.wk === w).forEach(pk => {
+      const c = pkCover(pk), ps = Object.entries(pk.picks || {}), na = ps.filter(([, t]) => t === pk.away).length, n = ps.length, pa = n ? Math.round(100 * na / n) : 50;
+      const g = G.find(x => x.wk === pk.wk && x.a === pk.away && x.b === pk.home);
+      const res = g && g.final ? `${esc(g.a)} ${g.sa}, ${esc(g.b)} ${g.sb} · ${c === 'push' ? 'Push' : c ? esc(c) + ' covered' : 'No contest'}` : g && g.unplayed ? 'Not played · picks don’t count' : pk.status === 'open' ? 'Picks open' : 'Locked';
+      const who = t => ps.filter(([, x]) => x === t).map(([u]) => `<span class="pkn${c && c !== 'push' ? c === t ? ' w' : ' l' : ''}">${esc(((PK.players || {})[u] || {}).name || '?')}</span>`).join('') || '<span class=pkn>–</span>';
+      h += `<div class="card gl pkg"><a class=pkh href="${g ? glink(g) : '#/schedule/' + pk.wk}"><span>${logo(pk.away)} ${pkSide(pk, pk.away)}</span><small>at</small><span>${logo(pk.home)} ${pkSide(pk, pk.home)}</span></a>
+        <div class=pkbar title="${na} on ${esc(pk.away)}, ${n - na} on ${esc(pk.home)}"><i style="width:${pa}%"></i></div><div class=pkct><span>${na} pick${na === 1 ? '' : 's'}</span><span>${n - na} pick${n - na === 1 ? '' : 's'}</span></div>
+        <div class=pkwho><div>${who(pk.away)}</div><div>${who(pk.home)}</div></div><div class=pkres>${res}</div></div>`;
+    });
+    return h + `</div>` + PK_HELP;
+  }
+  const PK_HELP = `<details class="card gl rhelp lhelp"><summary>How Pick’em works</summary><ul>
+    <li><b>Where.</b> When a week opens, the league bot posts one poll per game in <b>#pick-em</b> on Discord. Tap the side you like.</li>
+    <li><b>Against the spread.</b> Each poll uses the game’s pregame spread from this site. Your side has to cover: the favorite must win by more than the spread, the underdog must win or lose by less. Landing exactly on the number is a push.</li>
+    <li><b>Locks.</b> A game locks as soon as its result is posted. The bot checks picks about once an hour and only counts a pick it saw before the result came in, so pick early. Changing your vote after the last check doesn’t count either.</li>
+    <li><b>Your own game.</b> Coaches can’t pick their own game. That vote is ignored.</li>
+    <li><b>No contest.</b> Unplayed and forfeited games don’t count for anyone.</li>
+    <li><b>Standings.</b> Ranked by wins, then win % (pushes don’t count either way).</li></ul></details>`;
   /* ---------- router ---------- */
   function parseHash() {
     let segs = (location.hash || '#/').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
@@ -1149,8 +1203,8 @@
     if (sid !== SEASON || !CACHE[sid]) { $app.innerHTML = '<div class=loading><span class=spin></span>Loading ' + esc((SEASONS.find(s => s.id === sid) || {}).name || '') + '</div>'; await loadSeason(sid); }
     else restore(CACHE[sid]);
     chrome();
-    document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page || (p === 'schedule' && page === 'scores')); a.href = withSeason('#/' + p); a.hidden = (p === 'news' && !ARTICLES.length && SEASON !== CURRENT) || (p === 'stats' && !STATS); });
-    const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => scores(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history, coaches: coachesPage, coach: () => coachPage(arg), stats: () => statsPage(arg), game: async () => { await careers().catch(() => null); return gamePage(+arg, parseHash().rest[1]); }, player: () => playerPage(arg, parseHash().rest[1]) };
+    document.querySelectorAll('nav a').forEach(a => { const p = a.dataset.p; a.classList.toggle('on', p === page || (p === 'schedule' && page === 'scores')); a.href = withSeason('#/' + p); a.hidden = (p === 'news' && !ARTICLES.length && SEASON !== CURRENT) || (p === 'stats' && !STATS) || (p === 'pickem' && !pkGames().length && SEASON !== CURRENT); });
+    const views = { '': () => ARCH ? archiveHome() : home(), scores: () => scores(+arg), standings, power: standings, schedule: () => scores(+arg), playoffs, news: () => news(arg), teams, team: () => team(arg), history, coaches: coachesPage, coach: () => coachPage(arg), stats: () => statsPage(arg), game: async () => { await careers().catch(() => null); return gamePage(+arg, parseHash().rest[1]); }, player: () => playerPage(arg, parseHash().rest[1]), pickem: () => pickemPage(+arg) };
     const warn = SOURCE === 'live' || SOURCE === 'archive' ? '' : `<div class=warn>Showing the backup copy of the league data (${esc(SOURCE.replace(/.*\(|\)/g, ''))}). The live sheet couldn't be reached.</div>`;
     const arch = ARCH ? `<div class=archbar><span>You're viewing the <b>${esc(C.season)}</b> archive (${esc(C.game || '')}).</span> <a href="#/${CURRENT}/">Back to ${esc(SEASONS[0].name)} ›</a></div>` : '';
     $app.innerHTML = arch + warn + await (views[page] || views[''])();
@@ -1178,6 +1232,7 @@
     try { PRE = await fetch('data/preseason.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { PRE = null; }
     try { SUM = await fetch('data/team-summaries.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { SUM = null; }
     try { HL = (await fetch('data/highlights.json', { cache: 'no-store' }).then(r => r.json())).clips || []; } catch (e) { HL = []; }
+    try { PK = await fetch('data/pickem.json', { cache: 'no-store' }).then(r => r.json()); } catch (e) { PK = null; }
     if (L.adminUrl) { const a = document.getElementById('admin'); a.href = L.adminUrl; a.hidden = false; }
     window.addEventListener('hashchange', () => route());
     await route();

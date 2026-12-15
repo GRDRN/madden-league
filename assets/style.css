@@ -587,6 +587,22 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 @media(max-width:860px){.gline{margin:0 -9px;grid-template-columns:1.4fr 1fr}.gline .gproj{display:none}.gline>span{padding:5px 8px}.gline b{font-size:12.5px}.gline small{font-size:8px;letter-spacing:1.2px}.gline i{font-size:8.5px;letter-spacing:.6px}.cr{font-size:9px;min-width:18px;padding:0 3px}}
 @media(max-width:640px){.tsched th:nth-child(3),.tsched td:nth-child(3),.tsched th:nth-child(8),.tsched td:nth-child(8){display:none}.tsched td,.tsched th{padding:8px 5px}.tsched th{font-size:10px;letter-spacing:.8px}.tsched .tm{gap:6px}.tsched .tm .logo{width:28px;height:12px}.tsched .tm .n{font-size:14px;letter-spacing:.3px}.tsched .tm .u{display:none}.tsched td.big{font-size:14px}.tsched small.ats{font-size:8.5px;letter-spacing:.5px}}
 
+/* Pick'em */
+.pkgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:22px}
+.pkg{padding:14px 16px}
+.pkh{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 17px var(--H);letter-spacing:.5px;color:#fff}
+.pkh span{display:flex;align-items:center;gap:6px}
+.pkh small{color:var(--dim);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.pkbar{height:6px;background:#2a2620;margin:12px 0 4px;overflow:hidden}
+.pkbar i{display:block;height:100%;background:var(--goldgrad)}
+.pkct{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.pkwho{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pkwho div:last-child{text-align:right}
+.pkn{display:inline-block;font-size:12px;color:#d8d4cb;background:#14120e;border:1px solid var(--line);padding:2px 6px;margin:2px}
+.pkn.w{border-color:var(--gold);color:var(--gold2)}
+.pkn.l{color:var(--dim);text-decoration:line-through}
+.pkres{margin-top:10px;font:700 13px var(--H);letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+
 /* all-time series on game pages */
 .rvbox{padding:20px 22px}
 .rvtop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
