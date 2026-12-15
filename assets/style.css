@@ -651,3 +651,5 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .ach b{display:block;font:800 14px var(--H);letter-spacing:1.2px;text-transform:uppercase;color:#fff}.ach b i{font-style:normal;color:var(--gold2)}
 .ach small{font-size:12px;color:var(--mut)}
 @media(max-width:600px){.tcase{padding:16px 14px}.shelf{grid-template-columns:repeat(2,1fr)}.trecs{grid-template-columns:repeat(2,1fr)}.achs{grid-template-columns:1fr}}
+
+.artvid{margin:14px 0 18px}.artvid video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;border:1px solid rgba(212,175,55,.45)}.artvid figcaption{font-size:.85rem;opacity:.75;margin-top:6px}
