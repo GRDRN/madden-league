@@ -766,7 +766,7 @@
     const out = [];
     SEASONS.forEach(s => { const d = CACHE[s.id]; if (!d || !d.STATS || !d.STATS.potw) return;
       d.STATS.potw.forEach(r => {
-        const mine = r.kind === 'user' ? canon(r.Player) === c.c : canon(r.Coach || (d.USER || {})[r.Team]) === c.c;
+        const mine = r.kind === 'user' || r.kind === 'bust' ? canon(r.Player) === c.c : canon(r.Coach || (d.USER || {})[r.Team]) === c.c;
         if (mine) out.push({ ...r, s, sn: s.name.replace('Season ', 'S') });
       }); });
     return out.sort((a, b) => sOrd(a.s) - sOrd(b.s) || a.wk - b.wk);
@@ -799,8 +799,10 @@
       else if (l.po === 'Runner-up') shelf.push(['🥈', 'Runner-up', `${l.s.name} · ${l.team}`, 'silver']);
       if (l.seed === 1) shelf.push(['⭐', '#1 Seed', `${l.s.name} · ${l.team}`, '']);
     });
-    aw.forEach(r => shelf.push(r.kind === 'user' ? ['🎮', 'User of the Week', `${r.sn} Week ${r.wk} · ${r.Team}`, '']
-      : ['🏅', `${confTag(r)}${AWN[r.kind]} of the Week`, `${r.Player} · ${r.sn} Week ${r.wk}`, '']));
+    aw.filter(r => r.kind !== 'bust').forEach(r => shelf.push(r.kind === 'user' ? ['🎮', 'User of the Week', `${r.sn} Week ${r.wk} · ${r.Team}`, '']
+      : r.kind === 'rivalry' ? ['⚔️', 'Rivalry Game Winner', `${r.Player} · ${r.sn} Week ${r.wk}`, '']
+      : /^fan/.test(r.kind) ? ['👥', `${confTag(r)}${AWN[r.kind]}`, `${r.Player} · ${r.sn} Week ${r.wk}`, '']
+      : [AWI[r.kind] || '🏅', `${confTag(r)}${AWN[r.kind]} of the Week`, `${r.Player} · ${r.sn} Week ${r.wk}`, '']));
     // achievements: each returns the first game/season it happened and how many times
     const firstG = f => { const x = chron.filter(f); return x.length ? { n: x.length, at: gLab(x[0]) } : null; };
     const firstL = f => { const x = lines.filter(f); return x.length ? { n: x.length, at: `${x[0].sn} ${x[0].team}` } : null; };
@@ -881,43 +883,114 @@
       .then(r => r.ok ? r.text() : '').then(t => /<html/i.test(t.slice(0, 200)) ? [] : parseCSV(t)).catch(() => []);
     const objs = rows => { if (rows.length < 2) return []; const h = rows[0].map(x => String(x).trim());
       return rows.slice(1).filter(r => r.some(x => String(x).trim())).map(r => Object.fromEntries(h.map((k, i) => [k, String(r[i] ?? '').trim()]))); };
-    const [ts, ps, rc, po, pw] = await Promise.all([q('Game Stats', 'A1:AX800'), q('Player Stats', 'A1:AO4000'), q('Recaps', 'A1:G400'), q('Positions', 'A1:D2000'), q('Players of the Week', 'A1:L200')]);
+    const [ts, ps, rc, po, pw, st, sa] = await Promise.all([q('Game Stats', 'A1:AX800'), q('Player Stats', 'A1:AO4000'), q('Recaps', 'A1:G400'), q('Positions', 'A1:D2000'), q('Players of the Week', 'A1:N300'), q('Season Totals', 'A2:AE1500'), q('Season Awards', 'A1:J40')]);
     const team = objs(ts).filter(r => num(r.Week) && r.Team), player = objs(ps).filter(r => num(r.Week) && r.Team && r.Player && r.Category);
     const recaps = objs(rc).filter(r => num(r.Week) && r.Away && r.Home && (r.Recap || r.Headline));
     const pos = {}; objs(po).forEach(r => { if (r.Team && r.Player && r.Pos) pos[r.Team + '|' + r.Player] = r.Pos.toUpperCase(); });
-    const potw = objs(pw).filter(r => num(r.Week) && r.Player && /^(off|def|user|coach)/i.test(r.Award)).map(r => { const kind = /^off/i.test(r.Award) ? 'off' : /^def/i.test(r.Award) ? 'def' : 'user'; return { ...r, wk: +r.Week, kind, off: kind === 'off' }; });
-    STATS = team.length || player.length || recaps.length || potw.length ? { team, player, recaps, pos, potw } : null;
+    const potw = objs(pw).filter(r => num(r.Week) && r.Player && awardKind(r.Award)).map(r => { const kind = awardKind(r.Award); return { ...r, wk: +r.Week, kind, off: kind === 'off' }; });
+    const totals = objs(st).filter(r => r.Player && r.Team), season = objs(sa).filter(r => r.Award && r.Player);
+    STATS = team.length || player.length || recaps.length || potw.length ? { team, player, recaps, pos, potw, totals, season } : null;
   }
   const n0 = v => { const x = parseFloat(String(v ?? '').replace(/,/g, '')); return isNaN(x) ? 0 : x; };
   const blank = v => String(v ?? '').trim() === '';
   const glink = g => `#/game/${g.wk}/${encodeURIComponent(g.a)}-at-${encodeURIComponent(g.b)}`;
   const plink = (t, p) => `#/player/${encodeURIComponent(t)}/${encodeURIComponent(p)}`;
   /* Weekly awards (sheet tab "Players of the Week": Week, Award Offense/Defense/User, Player (coach gamertag for User), Team, Coach, Pos, Stat Line, Headline, Blurb) */
-  const AWN = { off: 'Offensive Player', def: 'Defensive Player', user: 'User' };
-  const KORD = ['off', 'def', 'user'];
+  /* Weekly awards (sheet tab "Players of the Week": Week, Award, Player (coach gamertag for User/Bust), Team, Coach, Pos, Stat Line, Headline, Blurb, Points, Discord Msg ID, Picked At, Link, Votes)
+     Award values: Offense, Defense, User (stats/judgment picks); Fans Offense, Fans Defense (People's Choice, Discord reaction vote);
+     Play (Play of the Week: Link = highlight clip id, fan-voted); Bust (coach); Rivalry (Link = "Away@Home" of that week's game). */
+  const AWN = { off: 'Offensive Player', def: 'Defensive Player', user: 'User', fanoff: "People's Choice Offense", fandef: "People's Choice Defense", play: 'Play', bust: 'Bust', rivalry: 'Rivalry Game' };
+  const AWI = { off: '🏈', def: '🛡️', user: '🎮', fanoff: '👥', fandef: '👥', play: '🎬', bust: '📉', rivalry: '⚔️' };
+  const KORD = ['off', 'def', 'user'], XORD = ['play', 'rivalry', 'bust'];
+  const awardKind = a => { a = String(a || '').trim();
+    if (/^(fans?|people'?s?)\b.*\boff/i.test(a)) return 'fanoff'; if (/^(fans?|people'?s?)\b.*\bdef/i.test(a)) return 'fandef';
+    if (/^off/i.test(a)) return 'off'; if (/^def/i.test(a)) return 'def'; if (/^(user|coach)/i.test(a)) return 'user';
+    if (/^play/i.test(a)) return 'play'; if (/^bust/i.test(a)) return 'bust'; if (/^rival/i.test(a)) return 'rivalry'; return ''; };
   const potwList = () => STATS && STATS.potw ? STATS.potw : [];
+  const seasonTrophies = () => STATS && STATS.season ? STATS.season : [];
   // Since the AFC/NFC split, Offense and Defense are named once per conference (one row per conference in the sheet, conference taken from the team).
   // A week with a single winner of a kind (Week 1) was league-wide and gets no conference tag.
-  const confTag = r => r.kind !== 'user' && CONFS() && potwList().filter(x => x.wk === r.wk && x.kind === r.kind).length > 1 && confOf(r.Team) ? confOf(r.Team) + ' ' : '';
+  const confTag = r => !/^(off|def|fanoff|fandef)$/.test(r.kind) || !CONFS() || !confOf(r.Team) ? '' : potwList().filter(x => x.wk === r.wk && x.kind === r.kind).length > 1 || (r.kind.startsWith('fan') && potwList().filter(x => x.wk === r.wk && x.kind === r.kind.slice(3)).length > 1) ? confOf(r.Team) + ' ' : '';
+  const co = t => CONFS() ? CONFS().indexOf(confOf(t)) : 0;
   function weekAwards(w) {
-    const L = potwList(), co = t => CONFS() ? CONFS().indexOf(confOf(t)) : 0;
+    const L = potwList();
     return KORD.flatMap(k => L.filter(r => r.wk === w && r.kind === k).sort((a, b) => co(a.Team) - co(b.Team)).slice(0, k === 'user' ? 1 : 2));
   }
+  // People's Choice winner that matches a stats pick (same week, side, team and player) shows as a badge on that tile
+  const fanOf = r => potwList().find(x => x.wk === r.wk && x.kind === 'fan' + r.kind && x.Team === r.Team && x.Player === r.Player);
+  const fanOnly = w => potwList().filter(x => x.wk === w && /^fan/.test(x.kind) && !potwList().some(y => y.wk === w && y.kind === x.kind.slice(3) && y.Team === x.Team && y.Player === x.Player))
+    .sort((a, b) => a.kind.localeCompare(b.kind) * -1 || co(a.Team) - co(b.Team));
+  const weekExtras = w => XORD.flatMap(k => potwList().filter(r => r.wk === w && r.kind === k).slice(0, 1));
   const potwGrid = aw => `potws n${aw.length}${aw.length > 3 ? ' split' : ''}`;
+  const votes = r => num(r.Votes) ? ` · ${r.Votes} vote${+r.Votes === 1 ? '' : 's'}` : '';
   function potwTile(r, big) {
-    const u = r.kind === 'user', href = u ? `#/coach/${encodeURIComponent(canon(r.Player))}` : plink(r.Team, r.Player);
-    return `<a class="potw${big ? ' big' : ''}${u ? ' user' : ''}" href="${href}"><span class=pwk>${confTag(r)}${AWN[r.kind]} of the Week · Week ${r.wk}</span>${logo(r.Team, big)}<span class=pn>${esc(r.Player)}${r.Pos && !u ? ` <small>${esc(r.Pos)}</small>` : ''}</span><span class=pt>${u ? esc(r.Team) : `${esc(r.Team)} · ${esc(r.Coach || USER[r.Team] || '')}`}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${big && r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}</a>`;
+    const u = r.kind === 'user' || r.kind === 'bust', fan = /^fan/.test(r.kind), pc = !fan && /^(off|def)$/.test(r.kind) ? fanOf(r) : null;
+    const href = u ? `#/coach/${encodeURIComponent(canon(r.Player))}` : plink(r.Team, r.Player);
+    const label = fan ? `${AWI[r.kind]} ${confTag(r)}People's Choice · ${r.kind === 'fanoff' ? 'Offense' : 'Defense'} · Week ${r.wk}` : `${confTag(r)}${AWN[r.kind]} of the Week · Week ${r.wk}`;
+    return `<a class="potw${big ? ' big' : ''}${u ? ' user' : ''}${fan ? ' fan' : ''}${r.kind === 'bust' ? ' bust' : ''}" href="${href}"><span class=pwk>${label}</span>${logo(r.Team, big)}<span class=pn>${esc(r.Player)}${r.Pos && !u ? ` <small>${esc(r.Pos)}</small>` : ''}</span><span class=pt>${u ? esc(r.Team) : `${esc(r.Team)} · ${esc(r.Coach || USER[r.Team] || '')}`}${fan ? esc(votes(r)) : ''}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${pc ? `<span class=pcb>👥 People's Choice too${esc(votes(pc))}</span>` : ''}${big && r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}</a>`;
   }
+  const clipOf = r => { const id = String(r.Link || '').trim(); return id ? HL.find(c => c.id === id || c.id.split('_')[0] === id) : null; };
+  function extraTile(r, blurb) {
+    const b = blurb && r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>` : '';
+    if (r.kind === 'play') {
+      const c = clipOf(r);
+      return `<div class="potw xtra play"><span class=pwk>🎬 Play of the Week · Week ${r.wk}</span>${c ? `<video controls playsinline preload=none src="${esc(c.file)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''}></video>` : ''}<span class=pn>${logo(r.Team)} ${esc(r.Player)}</span><span class=pt>${esc(r.Team)} · ${esc(r.Coach || USER[r.Team] || '')}${esc(votes(r))}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}${b}</div>`;
+    }
+    if (r.kind === 'rivalry') {
+      const [a, h] = String(r.Link || '').split('@').map(x => x.trim()), g = a && h ? G.find(x => x.wk === r.wk && x.a === a && x.b === h) : null;
+      return `<a class="potw xtra riv" href="${g ? glink(g) : '#/schedule/' + r.wk}"><span class=pwk>⚔️ Rivalry Game of the Week · Week ${r.wk}</span><span class=pn>${g ? `${logo(g.a)} ${logo(g.b)} ` : ''}${esc(r.Player)}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}</a>${b}`;
+    }
+    return `<div>${potwTile(r, true)}${b}</div>`;
+  }
+  const extrasRow = (w, blurb) => { const x = weekExtras(w); return x.length ? `<div class="potws xtras n${x.length}">${x.map(r => blurb ? `<div>${extraTile(r, true)}</div>` : extraTile(r, false)).join('')}</div>` : ''; };
+  const fanRow = w => { const f = fanOnly(w); return f.length ? `<div class="potws fans n${Math.min(f.length, 4)}${f.length > 3 ? ' split' : ''}">${f.map(r => potwTile(r, false)).join('')}</div>` : ''; };
   function potwLatest() {
-    const L = potwList(); if (!L.length) return '';
+    const L = potwList().filter(r => KORD.includes(r.kind)); if (!L.length) return '';
     const wk = Math.max(...L.map(r => r.wk)), aw = weekAwards(wk);
-    return `<div class=hh style="margin-top:26px"><h3>🏅 Week ${wk} Awards</h3><a href="#/stats/awards">All weeks ›</a></div><div class="${potwGrid(aw)}">${aw.map(r => potwTile(r, true)).join('')}</div>`;
+    return `<div class=hh style="margin-top:26px"><h3>🏅 Week ${wk} Awards</h3><span><a href="#/stats/race">Award race ›</a> &nbsp; <a href="#/stats/awards">All weeks ›</a></span></div><div class="${potwGrid(aw)}">${aw.map(r => potwTile(r, true)).join('')}</div>${fanRow(wk)}${extrasRow(wk, false)}`;
   }
   function potwPage() {
     const L = potwList(), wks = [...new Set(L.map(r => r.wk))].sort((a, b) => b - a);
     if (!wks.length) return `<div class=loading>The first weekly awards are named once every Week 1 game is done.</div>`;
-    return wks.map(w => { const two = weekAwards(w);
-      return `<h2 class=sec>Week ${w}</h2><div class="${potwGrid(two)}">${two.map(r => `<div>${potwTile(r, true)}${r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>` : ''}</div>`).join('')}</div>`; }).join('');
+    return `<div class=note style="margin-top:0">Stats picks are named at each weekly closeout. People's Choice is a 48-hour reaction vote in Discord #peoples-choice (one vote per coach, no voting for your own team), and so is Play of the Week. <a href="#/stats/race">Season award race ›</a></div>` +
+      wks.map(w => { const two = weekAwards(w);
+      return `<h2 class=sec>Week ${w}</h2><div class="${potwGrid(two)}">${two.map(r => `<div>${potwTile(r, true)}${r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>` : ''}</div>`).join('')}</div>${fanRow(w)}${extrasRow(w, true)}`; }).join('');
+  }
+
+  /* Season-long award race: stat points from the sheet's Season Totals tab (OPOY/DPOY Points, weights on Award Leaders)
+     plus bonuses for weekly awards. End-of-season winners come from the "Season Awards" tab. */
+  const RACE = { potw: 10, fan: 3, teamWin: 3, coyWin: 6, uotw: 10, bust: -5, net: 0.1 };
+  function raceRows() {
+    const L = potwList(), T = (STATS && STATS.totals) || [], wins = {};
+    G.filter(g => g.final).forEach(g => { wins[g.win] = (wins[g.win] || 0) + 1; });
+    const cnt = (p, ks) => L.filter(r => ks.includes(r.kind) && r.Team === p.Team && r.Player === p.Player).length;
+    const P = T.map(p => ({ p: p.Player, t: p.Team, coach: p.Coach || USER[p.Team] || '', g: n0(p.Games), op: n0(p['OPOY Points']), dp: n0(p['DPOY Points']),
+      ow: cnt(p, ['off']), dw: cnt(p, ['def']), fo: cnt(p, ['fanoff']), fd: cnt(p, ['fandef']), tw: wins[p.Team] || 0 }));
+    P.forEach(x => { x.opoy = x.op + RACE.potw * x.ow + RACE.fan * x.fo; x.dpoy = x.dp + RACE.potw * x.dw + RACE.fan * x.fd;
+      x.mvp = Math.max(x.op, x.dp) + RACE.potw * (x.ow + x.dw) + RACE.fan * (x.fo + x.fd) + RACE.teamWin * x.tw; });
+    const Tb = table(99), coy = TEAMS.filter(t => USER[t]).map(t => { const d = Tb[t] || { w: 0, l: 0, pf: 0, pa: 0 }, u = canon(USER[t]);
+      const uo = L.filter(r => r.kind === 'user' && canon(r.Player) === u).length, bu = L.filter(r => r.kind === 'bust' && canon(r.Player) === u).length, net = (d.pf || 0) - (d.pa || 0);
+      return { u, t, w: d.w || 0, l: d.l || 0, net, uo, bu, pts: RACE.coyWin * (d.w || 0) + RACE.uotw * uo + RACE.bust * bu + RACE.net * net }; });
+    return { P, coy };
+  }
+  function raceTable(title, sub, rows, cols, key) {
+    return `<div class="card gl race"><div class=rch><h3>${title}</h3><span class=small>${sub}</span></div><table class="tbl stbl"><thead><tr><th>#</th><th class=l>${key === 'coy' ? 'Coach' : 'Player'}</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th>Race</th></tr></thead><tbody>${rows.map((x, i) =>
+      `<tr class="${i === 0 ? 'lead' : ''}"><td class=rk>${i + 1}</td><td class=l>${key === 'coy' ? `${logo(x.t)} <b>${clink(x.u)}</b>` : `${logo(x.t)} <a class=pl href="${plink(x.t, x.p)}"><b>${esc(x.p)}</b></a> <span class=small>${esc(x.t)}</span>`}</td>${cols.map(c => `<td>${c[2](x)}</td>`).join('')}<td class=big>${d1(x[key === 'coy' ? 'pts' : key])}</td></tr>`).join('')
+      || `<tr><td colspan=${3 + cols.length} class=l><div class=loading>No stats logged yet.</div></td></tr>`}</tbody></table></div>`;
+  }
+  function racePage() {
+    const { P, coy } = raceRows(), top = (k, f) => P.filter(f || (() => true)).filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, 10);
+    const aw = n => n ? `<span class=gold-t>${'★'.repeat(Math.min(n, 5))}</span>` : '–';
+    const sa = seasonTrophies();
+    let h = sa.length ? `<h2 class=sec>🏆 ${esc(C.season)} Season Awards</h2><div class="potws trophies n${Math.min(sa.length, 3)}">${sa.map(r => { const u = !r.Pos && USER[r.Team] && canon(USER[r.Team]) === canon(r.Player);
+      return `<div><a class="potw big trophy" href="${u ? `#/coach/${encodeURIComponent(canon(r.Player))}` : plink(r.Team, r.Player)}"><span class=pwk>🏆 ${esc(r.Award)}</span>${logo(r.Team, true)}<span class=pn>${esc(r.Player)}${r.Pos ? ` <small>${esc(r.Pos)}</small>` : ''}</span><span class=pt>${esc(r.Team)}${r.Coach && !u ? ' · ' + esc(r.Coach) : ''}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}</a>${r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>` : ''}</div>`; }).join('')}</div>` : '';
+    h += `<div class=races>`;
+    h += raceTable('MVP', 'Best of offense or defense, weekly awards, team wins', top('mvp'), [['g', 'G', x => x.g], ['s', 'Stat Pts', x => d1(Math.max(x.op, x.dp))], ['a', 'POTW', x => aw(x.ow + x.dw)], ['f', '👥', x => x.fo + x.fd || '–'], ['w', 'Team W', x => x.tw]], 'mvp');
+    h += raceTable('Offensive Player of the Year', 'Offensive stat points + weekly Offensive awards', top('opoy'), [['g', 'G', x => x.g], ['s', 'Stat Pts', x => d1(x.op)], ['a', 'OPOW', x => aw(x.ow)], ['f', '👥', x => x.fo || '–']], 'opoy');
+    h += raceTable('Defensive Player of the Year', 'Defensive stat points + weekly Defensive awards', top('dpoy'), [['g', 'G', x => x.g], ['s', 'Stat Pts', x => d1(x.dp)], ['a', 'DPOW', x => aw(x.dw)], ['f', '👥', x => x.fd || '–']], 'dpoy');
+    h += raceTable('Coach of the Year', 'Wins, User of the Week awards and point margin', coy.sort((a, b) => b.pts - a.pts).slice(0, 10), [['r', 'W-L', x => `${x.w}-${x.l}`], ['n', 'Net', x => sign(x.net)], ['a', 'UOTW', x => aw(x.uo)], ['b', '📉', x => x.bu || '–']], 'coy');
+    h += `</div><div class=note>Race points: stat points come from every logged box score (weights on the sheet's Award Leaders tab). A weekly Offensive or Defensive Player of the Week award adds ${RACE.potw}, a People's Choice win adds ${RACE.fan}, and for MVP every team win adds ${RACE.teamWin}. Coach of the Year: ${RACE.coyWin} per win, ${RACE.uotw} per User of the Week, ${RACE.bust} per Bust of the Week, plus ${RACE.net} per point of net margin. The race is a guide: the commissioner names the season award winners after Week 12.</div>`;
+    return h;
   }
   const teamStat = (wk, t) => STATS ? STATS.team.find(r => +r.Week === wk && r.Team === t) : null;
   const recapOf = g => STATS ? STATS.recaps.find(r => +r.Week === g.wk && ((r.Away === g.a && r.Home === g.b) || (r.Away === g.b && r.Home === g.a))) : null;
@@ -958,10 +1031,10 @@
   const SF = { team: '', pos: '', wk: 0, cat: 'passing', sort: {} };
   function statsPage(cat) {
     if (!STATS) return head(esc(C.season), 'Stats', ARCH ? 'Player and game stats are kept from Season 4 on.' : 'Player stats show up here as soon as the first box scores are in.');
-    SF.cat = CATS[cat] || cat === 'teams' || cat === 'awards' ? cat : SF.cat || 'passing';
-    const tabs = [...Object.entries(CATS).map(([k, c]) => [k, c.name]), ['teams', 'Team Stats'], ['awards', 'Weekly Awards']];
+    SF.cat = CATS[cat] || cat === 'teams' || cat === 'awards' || cat === 'race' ? cat : SF.cat || 'passing';
+    const tabs = [...Object.entries(CATS).map(([k, c]) => [k, c.name]), ['teams', 'Team Stats'], ['awards', 'Weekly Awards'], ['race', 'Award Race']];
     return head(esc(C.season), 'Stats', `Player and team stats from every box score posted this season`) +
-      `<div class="weeks stabs">${tabs.map(([k, n]) => `<a href="#/stats/${k}" class="${k === SF.cat ? 'on' : ''}">${n}</a>`).join('')}</div>${SF.cat === 'awards' ? potwPage() : `<div id=statsbox>${statsBox()}</div>`}`;
+      `<div class="weeks stabs">${tabs.map(([k, n]) => `<a href="#/stats/${k}" class="${k === SF.cat ? 'on' : ''}">${n}</a>`).join('')}</div>${SF.cat === 'awards' ? potwPage() : SF.cat === 'race' ? racePage() : `<div id=statsbox>${statsBox()}</div>`}`;
   }
   function statsBox() {
     const wks = [...new Set(STATS.player.map(r => +r.Week).concat(STATS.team.map(r => +r.Week)))].sort((a, b) => a - b);
@@ -1082,8 +1155,9 @@
     if (!rows.length) return head('Stats', 'Player not found', `<a href="#/stats">Back to stats ›</a>`);
     const p = aggregate(rows)[0];
     let h = `<div class=thero>${logo(t, true)}<div><div class=eyebrow>${esc(C.season)} · ${esc(p.pos)}</div><div class=n>${esc(name)}</div><div class=u><a href="${tlink(t)}"><b>${esc(t)}</b></a> · Coach <b>${clink(USER[t] || '')}</b> · ${p.g} game${p.g === 1 ? '' : 's'}</div></div></div>`;
-    const aw = potwList().filter(r => r.kind !== 'user' && r.Team === t && r.Player === name).sort((a, b) => a.wk - b.wk);
-    if (aw.length) h += `<div class=pbadges>${aw.map(r => `<span class="pill p-cl">🏅 Week ${r.wk} ${confTag(r)}${AWN[r.kind]} of the Week</span>`).join('')}</div>`;
+    const aw = potwList().filter(r => /^(off|def|fanoff|fandef)$/.test(r.kind) && r.Team === t && r.Player === name).sort((a, b) => a.wk - b.wk);
+    const sw = seasonTrophies().filter(r => r.Team === t && r.Player === name);
+    if (aw.length || sw.length) h += `<div class=pbadges>${sw.map(r => `<span class="pill p-cl">🏆 ${esc(C.season)} ${esc(r.Award)}</span>`).join('')}${aw.map(r => `<span class="pill ${/^fan/.test(r.kind) ? 'p-fan' : 'p-cl'}">${AWI[r.kind]} Week ${r.wk} ${confTag(r)}${AWN[r.kind]}${/^fan/.test(r.kind) ? '' : ' of the Week'}</span>`).join('')}</div>`;
     const st = [];
     if (p.pass.att) st.push(['Pass Yards', p.pass.yds], ['Pass TD', p.pass.td], ['INT', p.pass.int], ['Rating', passerRating(p.pass.cmp, p.pass.att, p.pass.yds, p.pass.td, p.pass.int).toFixed(1)]);
     if (p.rush.att) st.push(['Rush Yards', p.rush.yds], ['Rush TD', p.rush.td], ['Yds / Carry', (p.rush.yds / p.rush.att).toFixed(1)]);
