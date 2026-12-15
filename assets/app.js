@@ -177,8 +177,9 @@
       flushT();
       if (/^\s*[-*] /.test(l)) { if (!list) { out += '<ul>'; list = true; } out += '<li>' + inline(l.replace(/^\s*[-*] /, '')) + '</li>'; return; }
       if (list) { out += '</ul>'; list = false; }
-      const im = l.match(/^!\[(.*?)\]\((.+?)\)\s*$/);
-      if (im) out += `<a href="${esc(im[2])}" target=_blank><img class=artimg src="${esc(im[2])}" alt="${esc(im[1])}" loading=lazy></a>`;
+      const im = l.match(/^!\[(.*?)\]\((.+?)(?:\s+"(.+?)")?\)\s*$/);
+      if (im && /\.mp4(\?|$)/i.test(im[2])) out += `<figure class=artvid><video controls playsinline preload=none src="${esc(im[2])}"${im[3] ? ` poster="${esc(im[3])}"` : ''}></video>${im[1] ? `<figcaption>${inline(im[1])}</figcaption>` : ''}</figure>`;
+      else if (im) out += `<a href="${esc(im[2])}" target=_blank><img class=artimg src="${esc(im[2])}" alt="${esc(im[1])}" loading=lazy></a>`;
       else if (/^# /.test(l)) out += '<h1>' + inline(l.slice(2)) + '</h1>';
       else if (/^## /.test(l)) out += '<h2>' + inline(l.slice(3)) + '</h2>';
       else if (l.trim()) out += '<p>' + inline(l) + '</p>';

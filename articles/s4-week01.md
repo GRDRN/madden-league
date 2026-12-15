@@ -6,6 +6,14 @@ The Lions beat the 49ers 47-10, the widest margin of the opening week, and Jared
 
 **New rule: unplayed games.** A game that isn't played by the advance counts for nothing: no win, loss or tie, no stats, and no effect on the standings or coach ratings. It does go down as a missed game on both coaches' records for the season. The commissioner can still award a win when one coach tried to schedule and the other didn't. Falcons-Ravens is the first, so both teams start 0-0.
 
+## The GML Booth: Week 1
+
+Chad Summerall and Don Madden, the league's new broadcast team, break down the Week 1 power rankings, the Players of the Week and Bears at Jaguars.
+
+![The GML Booth, Season 4 Week 1, with Chad Summerall and Don Madden](assets/booth/s4-w01.mp4 "assets/booth/s4-w01-poster.jpg")
+
+*Don Madden and Chad Summerall are fictional characters with AI-generated voices.*
+
 ## The headliners
 
 **Lions 47, 49ers 10.** Goff went 9 for 9 for 168 yards and two touchdowns, Jahmyr Gibbs ran for 116, and Detroit led 38-10 at the half. The Lions were 22.5-point favorites and still covered by 14.5.
