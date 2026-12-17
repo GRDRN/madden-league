@@ -1,5 +1,14 @@
 [
   {
+    "id": "s4-week02",
+    "week": 2,
+    "file": "articles/s4-week02.md",
+    "date": "2026-12-17",
+    "image": "assets/news/s4-w2-booth.jpg",
+    "label": "League Report",
+    "season": "s4"
+  },
+  {
     "id": "s4-week01",
     "week": 1,
     "file": "articles/s4-week01.md",
