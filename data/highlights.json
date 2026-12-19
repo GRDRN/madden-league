@@ -89,7 +89,58 @@
    "bytes": 1032211,
    "posterBytes": 20083,
    "source": "https://discord.com/channels/1538868489299959971/1582988298618535968/1582990237184036954"
+  },
+  {
+   "id": "1583663881426051214_0",
+   "season": "s4",
+   "week": 3,
+   "teams": [
+    "Raiders"
+   ],
+   "caption": "",
+   "by": "Don",
+   "posted": "2026-12-19T01:54:52Z",
+   "file": "highlights/s4/1583663881426051214_0.mp4",
+   "poster": "highlights/s4/1583663881426051214_0.jpg",
+   "seconds": 14.3,
+   "bytes": 1605395,
+   "posterBytes": 16655,
+   "source": "https://discord.com/channels/1538868489299959971/1582988298618535968/1583663881426051214"
+  },
+  {
+   "id": "1583663881426051214_1",
+   "season": "s4",
+   "week": 3,
+   "teams": [
+    "Raiders"
+   ],
+   "caption": "",
+   "by": "Don",
+   "posted": "2026-12-19T01:54:52Z",
+   "file": "highlights/s4/1583663881426051214_1.mp4",
+   "poster": "highlights/s4/1583663881426051214_1.jpg",
+   "seconds": 29.6,
+   "bytes": 3108204,
+   "posterBytes": 23092,
+   "source": "https://discord.com/channels/1538868489299959971/1582988298618535968/1583663881426051214"
+  },
+  {
+   "id": "1583663881426051214_2",
+   "season": "s4",
+   "week": 3,
+   "teams": [
+    "Raiders"
+   ],
+   "caption": "",
+   "by": "Don",
+   "posted": "2026-12-19T01:54:52Z",
+   "file": "highlights/s4/1583663881426051214_2.mp4",
+   "poster": "highlights/s4/1583663881426051214_2.jpg",
+   "seconds": 29.7,
+   "bytes": 2477905,
+   "posterBytes": 19347,
+   "source": "https://discord.com/channels/1538868489299959971/1582988298618535968/1583663881426051214"
   }
  ],
- "totalMB": 7.3
+ "totalMB": 14.5
 }
