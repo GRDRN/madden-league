@@ -1,7 +1,128 @@
 {
  "season": "s4",
- "updated": "2026-12-19T22:21:23Z",
+ "updated": "2026-12-19T22:56:28Z",
  "rules": "ats",
  "players": {},
- "games": []
+ "games": [
+  {
+   "wk": 4,
+   "away": "Cowboys",
+   "home": "Packers",
+   "fav": "Packers",
+   "spread": 6,
+   "total": 47,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Raiders",
+   "home": "Bears",
+   "fav": "Bears",
+   "spread": 11,
+   "total": 48,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Lions",
+   "home": "Patriots",
+   "fav": "Patriots",
+   "spread": 3,
+   "total": 37,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Vikings",
+   "home": "Jaguars",
+   "fav": "Vikings",
+   "spread": 3,
+   "total": 41.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "49ers",
+   "home": "Eagles",
+   "fav": "Eagles",
+   "spread": 16,
+   "total": 38,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Ravens",
+   "home": "Rams",
+   "fav": "Rams",
+   "spread": 1,
+   "total": 41.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Commanders",
+   "home": "Buccaneers",
+   "fav": "Buccaneers",
+   "spread": 0.5,
+   "total": 40,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Seahawks",
+   "home": "Chiefs",
+   "fav": "Chiefs",
+   "spread": 2.5,
+   "total": 52.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Giants",
+   "home": "Bills",
+   "fav": "Giants",
+   "spread": 1.5,
+   "total": 52,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Steelers",
+   "home": "Titans",
+   "fav": "Titans",
+   "spread": 17.5,
+   "total": 41,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Texans",
+   "home": "Bengals",
+   "fav": "Texans",
+   "spread": 13,
+   "total": 40,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 4,
+   "away": "Broncos",
+   "home": "Falcons",
+   "fav": "Broncos",
+   "spread": 11,
+   "total": 48.5,
+   "status": "open",
+   "picks": {}
+  }
+ ]
 }
