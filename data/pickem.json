@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-20T15:21:29Z",
+ "updated": "2026-12-20T21:26:24Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -102,7 +102,7 @@
    "fav": "Eagles",
    "spread": 16,
    "total": 38,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "521044644906401792": "49ers",
     "1580008916031643729": "49ers",
@@ -119,7 +119,7 @@
    "fav": "Rams",
    "spread": 1,
    "total": 41.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "521044644906401792": "Ravens",
     "1580008916031643729": "Ravens",
