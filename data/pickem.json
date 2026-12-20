@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-20T03:24:04Z",
+ "updated": "2026-12-20T04:25:11Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -32,7 +32,7 @@
    "fav": "Packers",
    "spread": 6,
    "total": 47,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Packers",
     "521044644906401792": "Packers",
