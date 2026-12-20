@@ -168,6 +168,14 @@
     for (let w = 1; w <= C.weeks; w++) { const has = G.some(g => g.wk === w && g.final); h += `<a href="#/${base}/${w}" class="${w === cur ? 'on' : ''} ${has ? '' : 'fut'}">WK ${w}</a>`; }
     return h + '</div>';
   }
+  /* ---------- bylines: every written piece shows who wrote it and when (Justin 2026-12-20). Reporter name lives in config.js LEAGUE.reporter ---------- */
+  const REPORTER = () => (window.LEAGUE && LEAGUE.reporter) || 'Ian Davenport';
+  function fdate(d, short) {
+    if (!d) return '';
+    const t = new Date(/^\d{4}-\d\d-\d\d$/.test(String(d).trim()) ? String(d).trim() + 'T12:00:00' : d);
+    return isNaN(t) ? String(d) : t.toLocaleDateString('en-US', { month: short ? 'short' : 'long', day: 'numeric', year: 'numeric' });
+  }
+  const byline = (author, date, extra) => `<div class=byline>By <b>${esc(author || REPORTER())}</b>${date ? ` · <time>${esc(fdate(date))}</time>` : ''}${extra ? ' · ' + esc(extra) : ''}</div>`;
   function md(src) {
     const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
     let out = '', list = false, tbl = null;
@@ -253,7 +261,7 @@
     const wk = ARCH ? latestWeek() : (nextWeek() || latestWeek()), gs = G.filter(g => g.wk === wk);
     const sched = gs.length ? gs.slice(0, 4).map(g => `<a class="hrow hg" href="${g.final && !ARCH ? glink(g) : '#/schedule/' + wk}">${logo(g.a)}<span class=hn><b>${esc(g.a)}</b></span><span class=hs>${g.final ? `${g.sa}-${g.sb}` : 'at'}</span><span class="hn r"><b>${esc(g.b)}</b></span>${logo(g.b)}</a>`).join('') + (gs.length > 4 ? `<div class=hmore>+${gs.length - 4} more games in Week ${wk}</div>` : '')
       : `<div class=hmore>No games posted yet.</div>`;
-    const news = ARTICLES.slice(1, 4).map(a => `<a class="hrow hnews" href="#/news/${akey(a)}"><span class=hn><small>${aeyebrow(a)}${a.date ? ' · ' + esc(a.date) : ''}</small><b>${esc(a.title)}</b></span></a>`).join('') || '<div class=hmore>More stories coming soon.</div>';
+    const news = ARTICLES.slice(1, 4).map(a => `<a class="hrow hnews" href="#/news/${akey(a)}"><span class=hn><small>${aeyebrow(a)}${a.date ? ' · ' + esc(fdate(a.date, true)) : ''} · By ${esc(a.author || REPORTER())}</small><b>${esc(a.title)}</b></span></a>`).join('') || '<div class=hmore>More stories coming soon.</div>';
     const teams = `<div class=hlogos>${o.map(t => `<a href="${tlink(t)}" title="${esc(t)}">${logo(t)}</a>`).join('')}</div>`;
     return potwLatest() + `<h2 class=sec>Around the League</h2><div class=hub>${card('Standings', '#/standings', 'Full table', stand)}${card(`Schedule · Week ${wk}`, `#/schedule/${wk}`, 'All games', sched)}${card('News', '#/news', 'All news', news)}${card('Coaches', '#/coaches', 'Leaderboard', '<div id=hubcoaches><div class=hmore>Loading…</div></div>')}${card('Teams', '#/teams', 'All teams', teams)}</div>`;
   }
@@ -271,7 +279,7 @@
     const ld = (k, t, v, s) => `<a class=ldt href="${tlink(t)}"><div class=k>${k}</div><div class=row>${logo(t)}<div class=nm>${esc(t)}</div><div class=v>${v}</div></div><div class=s>${s}</div></a>`;
     if (art) {
       h += `<a class=feature href="#/news/${akey(art)}">${art.image ? `<div class=fimg style="background-image:url('${esc(art.image)}')"></div>` : `<div class="fimg noimg"></div>`}
-        <div class=fbody><div class=eyebrow>${aeyebrow(art)} · ${esc(art.label || 'Weekly Recap')}</div><h1 class=ftitle>${esc(art.title)}</h1><p class=fblurb>${esc(art.blurb)}</p><span class=fbtn>Read the story ›</span></div></a>`;
+        <div class=fbody><div class=eyebrow>${aeyebrow(art)} · ${esc(art.label || 'Weekly Recap')}</div><h1 class=ftitle>${esc(art.title)}</h1><div class=fby>By ${esc(art.author || REPORTER())}${art.date ? ' · ' + esc(fdate(art.date)) : ''}</div><p class=fblurb>${esc(art.blurb)}</p><span class=fbtn>Read the story ›</span></div></a>`;
       const grp = art.group ? ARTICLES.filter(a => a.group === art.group && a !== art) : [];
       if (grp.length) h += `<div class=prevs>${grp.map(a => `<a class=prev href="#/news/${akey(a)}"><div class=pimg style="background-image:url('${esc(a.image || '')}')"></div><div class=pb><div class=eyebrow>${aeyebrow(a)}</div><div class=pm>${(a.teams || []).map(t => logo(t)).join('<span class=pv>vs</span>')}</div><div class=pt>${esc(a.title)}</div>${a.odds ? `<div class=po>${esc(a.odds)}</div>` : ''}</div></a>`).join('')}</div>`;
     }
@@ -310,7 +318,7 @@
 
   const akey = a => String(a.id || a.week);
   const aeyebrow = a => a.round ? esc(a.round) : 'Week ' + a.week;
-  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${akey(a)}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>${aeyebrow(a)} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(a.date) : ''}</div><div class=t>${esc(a.title)}</div><div class=x>${esc(a.blurb)}</div><span class=more>${/recap/i.test(a.round || a.label || '') || !a.round ? 'Read the recap' : 'Read the preview'} ›</span></div></a>`;
+  const newsItem = (a, sm) => `<a class="newsitem${sm ? ' sm' : ''}${a.image && !sm ? ' img' : ''}" href="#/news/${akey(a)}">${a.image && !sm ? `<div class=thumb style="background-image:url('${esc(a.image)}')"></div>` : `<div class=wk><small>Week</small>${a.week}</div>`}<div><div class=k>${aeyebrow(a)} · ${esc(a.label || 'Weekly Recap')}${a.date ? ' · ' + esc(fdate(a.date, true)) : ''}</div><div class=t>${esc(a.title)}</div><div class=by>By ${esc(a.author || REPORTER())}</div><div class=x>${esc(a.blurb)}</div><span class=more>${/recap/i.test(a.round || a.label || '') || !a.round ? 'Read the recap' : 'Read the preview'} ›</span></div></a>`;
   /* ---------- live draft (S4 Draft tab) ---------- */
   let DRAFT = null, DRAFT_SIG = '';
   const ALL_TEAMS = ['49ers','Bears','Bengals','Bills','Broncos','Browns','Buccaneers','Cardinals','Chargers','Chiefs','Colts','Commanders','Cowboys','Dolphins','Eagles','Falcons','Giants','Jaguars','Jets','Lions','Packers','Panthers','Patriots','Raiders','Rams','Ravens','Saints','Seahawks','Steelers','Texans','Titans','Vikings'];
@@ -348,7 +356,7 @@
   function news(wk) {
     if (wk) {
       const a = ARTICLES.find(x => akey(x) === String(wk)); if (!a) return head('News', 'Not found') ;
-      return `${a.image ? `<div class=artcover style="background-image:url('${esc(a.image)}')"></div>` : ''}<div class="card gl article">${a.text.split('{{draft}}').map(md).join('<div id=draftlive class=draftlive>' + draftBoard() + '</div>')}</div><p class=note><a href="#/news">‹ All news</a></p>`;
+      return `${a.image ? `<div class=artcover style="background-image:url('${esc(a.image)}')"></div>` : ''}<div class="card gl article">${a.text.split('{{draft}}').map(md).join('<div id=draftlive class=draftlive>' + draftBoard() + '</div>').replace('</h1>', '</h1>' + byline(a.author, a.date))}</div><p class=note><a href="#/news">‹ All news</a></p>`;
     }
     return head('The Wire', 'League News', 'Weekly recaps from around the league') + '<div class="card gl">' + (ARTICLES.map(a => newsItem(a)).join('') || '<div class=loading>No articles yet.</div>') + '</div>';
   }
@@ -367,7 +375,7 @@
     const fin = STAND && (STAND.find(x => x.team === t) || {}).finish;
     const st = d.noStats ? [['Record', `${d.w}-${d.l}`], ['Standing', ordinal(d.srank)], ['Finish', fin || 'Missed playoffs']] : [['Record', `${d.w}-${d.l}`], ['Standing', confOf(t) ? `${ordinal(confRank(T, t))} ${esc(confOf(t))}` : ordinal(d.srank)], ['Net Points', sign(d.net)], ['Points / Game', f1(d.ppg)], ['Allowed / Game', f1(d.papg)], ['Offense', '#' + d.ppgRk], ['Defense', '#' + d.papgRk], ['Streak', d.streak || '—']];
     const sm = SUM && (SUM.season || CURRENT) === SEASON && SUM.teams && SUM.teams[t];
-    if (sm) h += `<div class="tsum card gl"><div class=tsh><div class=eyebrow>Team Report</div>${SUM.updated ? `<span>${esc(SUM.updated)}</span>` : ''}</div><div class=tsg>
+    if (sm) h += `<div class="tsum card gl"><div class=tsh><div class=eyebrow>Team Report</div>${SUM.updated ? `<span>${esc(SUM.updated)}</span>` : ''}</div>${byline(sm.author, sm.date)}<div class=tsg>
       <div><h3>So Far</h3><p>${esc(sm.sofar)}</p></div><div><h3>The Road Ahead</h3><p>${esc(sm.ahead)}</p></div><div class=ceil><h3>Ceiling</h3><p>${esc(sm.ceiling)}</p></div></div></div>`;
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
     if (PO) {
@@ -689,7 +697,7 @@
     h += '<div class=statrow>' + st.map(([k, v]) => `<div class=stat><div class=v>${v}</div><div class=k>${k}</div></div>`).join('') + '</div>';
     const paras = bio && bio.bio ? bio.bio : autoBio(c);
     const P = r.parts, bars = [['Base', 40, 40], ['Winning', P.win, 30], ['Margin', P.margin, 10], ['Opponents', P.sched, 5], ['Playoffs', P.playoffs, 10], ['Hardware', P.titles, 10], ['Longevity', P.seasons, 5]];
-    h += `<div class="grid2 cgrid"><div class="card gl cbio"><div class=eyebrow>The League Report</div>${bio && bio.headline ? `<h2>${esc(bio.headline)}</h2>` : ''}${paras.map(x => `<p>${esc(x)}</p>`).join('')}
+    h += `<div class="grid2 cgrid"><div class="card gl cbio"><div class=eyebrow>The League Report</div>${bio && bio.headline ? `<h2>${esc(bio.headline)}</h2>` : ''}${bio && bio.bio ? byline(bio.author, bio.date) : byline(REPORTER(), '', 'Updated live')}${paras.map(x => `<p>${esc(x)}</p>`).join('')}
       ${bio && bio.style ? `<div class=cstyle><b>Scouting report:</b> ${esc(bio.style)}</div>` : ''}</div>
       <div class="card gl rbreak"><div class=eyebrow>Rating Breakdown</div><div class=rtot>${ovrBadge(r, true)}<div><b>${r.tier}</b><span>#${c.rank} of ${list.length} coaches</span></div></div>
       ${bars.map(([k, v, mx]) => `<div class=rb><div class=rbl><span>${k}</span><b>${v.toFixed(1)}<small> / ${mx}</small></b></div><div class=rbt><i style="width:${(100 * v / mx).toFixed(0)}%"></i></div></div>`).join('')}
@@ -932,7 +940,7 @@
   }
   const clipOf = r => { const id = String(r.Link || '').trim(); return id ? HL.find(c => c.id === id || c.id.split('_')[0] === id) : null; };
   function extraTile(r, blurb) {
-    const b = blurb && r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>` : '';
+    const b = blurb && r.Blurb ? `<p class=pblurb>${esc(r.Blurb)}</p>${byline(REPORTER(), r['Picked At'])}` : '';
     if (r.kind === 'play') {
       const c = clipOf(r);
       return `<div class="potw xtra play"><span class=pwk>🎬 Play of the Week · Week ${r.wk}</span>${c ? `<video controls playsinline preload=none src="${esc(c.file)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''}></video>` : ''}<span class=pn>${logo(r.Team)} ${esc(r.Player)}</span><span class=pt>${esc(r.Team)} · ${esc(r.Coach || USER[r.Team] || '')}${esc(votes(r))}</span>${r['Stat Line'] ? `<span class=pl2>${esc(r['Stat Line'])}</span>` : ''}${r.Headline ? `<span class=ph>${esc(r.Headline)}</span>` : ''}${b}</div>`;
@@ -1127,7 +1135,7 @@
     }
     const clips = HL.filter(c => c.season === SEASON && +c.week === g.wk && (c.teams || []).some(t => t === g.a || t === g.b));
     if (clips.length) h += `<h2 class=sec>Highlights</h2><div class=hlgrid>${clips.map(c => `<figure class="hl card gl"><video controls playsinline preload=none src="${esc(c.file)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''}></video><figcaption>${(c.teams || []).filter(t => t === g.a || t === g.b).map(t => logo(t)).join('')}<span>${esc(c.caption || ((c.teams || []).filter(t => t === g.a || t === g.b).join(' / ') + ' highlight'))}</span>${c.seconds ? `<small>0:${String(Math.round(c.seconds)).padStart(2, '0')}</small>` : ''}</figcaption></figure>`).join('')}</div>`;
-    if (rc) h += `<div class="card gl article grecap"><div class=eyebrow>Game Recap</div>${rc.Headline ? `<h2 class=rh>${esc(rc.Headline)}</h2>` : ''}${String(rc.Recap || '').split(/\n+/).filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
+    if (rc) h += `<div class="card gl article grecap"><div class=eyebrow>Game Recap</div>${rc.Headline ? `<h2 class=rh>${esc(rc.Headline)}</h2>` : ''}${byline(REPORTER(), rc['Written At'])}${String(rc.Recap || '').split(/\n+/).filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
     h += RV;
     const tp = [g.a, g.b].map(t => [t, topPerformers(rows, t)]).filter(([, l]) => l.length);
     if (tp.length) h += `<h2 class=sec>Top Performers</h2><div class=tperf>${tp.map(([t, l]) => `<div class="card gl"><div class=tph>${logo(t)} <b>${esc(t)}</b></div>${l.map(([k, p, s]) => `<a class=tpr href="${plink(p.t, p.p)}"><small>${k}</small><b>${esc(p.p)}</b><span>${s}</span></a>`).join('')}</div>`).join('')}</div>`;
