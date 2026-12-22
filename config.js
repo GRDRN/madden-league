@@ -26,14 +26,21 @@ window.SEASONS = [
     conferences: {
       AFC: ["Bills", "Patriots", "Bengals", "Ravens", "Steelers", "Jaguars", "Texans", "Titans", "Broncos", "Chiefs", "Raiders", "Seahawks"],
       NFC: ["Commanders", "Cowboys", "Eagles", "Giants", "Bears", "Lions", "Packers", "Vikings", "Buccaneers", "Falcons", "49ers", "Rams"]
-    }
+    },
+    // Coaches who left mid-season: the sheet's last listed coach gets every week not covered here
+    coaches: { "Ravens": [{ from: 1, to: 1, user: "Dj_Kibby" }], "Seahawks": [{ from: 1, to: 3, user: "KnightTrain41" }] }
   },
   {
     id: "s3", name: "Season 3", game: "Madden 27", archive: "data/seasons/s3.json", ineligible: ["Raiders"],
     // A team that changed coaches mid-season: credit each week range to the right coach in League History
     coaches: { "Raiders": [{ from: 1, to: 7, user: "BongR1P911" }] }
   },
-  { id: "s2", name: "Season 2", game: "Madden 27", archive: "data/seasons/s2.json" },
+  {
+    id: "s2", name: "Season 2", game: "Madden 27", archive: "data/seasons/s2.json",
+    // THE_BlackMomba42 took over after the original Packers coach dropped out (Justin, 2026-12-21). The original coach's
+    // gamertag isn't on record, so user is blank and the Weeks 1-3 forfeits count against nobody.
+    coaches: { "Packers": [{ from: 1, to: 3, user: "" }] }
+  },
   { id: "s1", name: "Season 1", game: "Madden 26", archive: "data/seasons/s1.json" }
 ];
 
