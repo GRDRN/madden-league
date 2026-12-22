@@ -514,15 +514,16 @@
         const gm = { s, sn, wk: po ? rnd : 'Week ' + wk, wkn: po ? 100 + (rix || 0) : wk, po, team, opp, ou, pf, pa, won, type: po ? 'Playoff' : type, owp: logOnly ? 0 : wp(opp), partial: !!logOnly };
         c.games.push(gm); return gm; };
       const partial = !!(d.ARCH && d.ARCH.partial);
-      const isFF = g => /forfeit/i.test(g.type || ''), miss = (u, t) => { if (u) { C0(u).missed++; line(u, t).missed++; } };
-      if (d.G.length) d.G.filter(g => g.final && !isFF(g)).forEach(g => { const ua = userAt(g.a, g.wk), ub = userAt(g.b, g.wk);
+      const isFF = g => /forfeit/i.test(g.type || ''), notPlayed = g => /forfeit|sim/i.test(g.type || ''), miss = (u, t) => { if (u) { C0(u).missed++; line(u, t).missed++; } };
+      if (d.G.length) d.G.filter(g => g.final && !notPlayed(g)).forEach(g => { const ua = userAt(g.a, g.wk), ub = userAt(g.b, g.wk);
         addGame(ua, g.a, g.b, ub, g.sa, g.sb, g.win === g.a, g.wk, g.type, false, '', 0, partial); addGame(ub, g.b, g.a, ua, g.sb, g.sa, g.win === g.b, g.wk, g.type, false, '', 0, partial);
         games.push({ s, wk: 'Wk ' + g.wk, wkn: g.wk, po: false, a: g.a, b: g.b, ua, ub, sa: g.sa, sb: g.sb, win: g.win, type: g.type }); });
       // a coach who just took over a team has a profile before their first game
       if (!d.ARCH) Object.entries(d.USER).forEach(([t, u]) => { if (u) line(canon(u), t); });
       // unplayed games: no result, no stats, no rating impact; only counted as a missed game for each coach that season
       d.G.filter(g => g.unplayed).forEach(g => [g.a, g.b].forEach(t => miss(userAt(t, g.wk), t)));
-      // forfeits (Justin, 2026-12-21): not part of either coach's record; a missed game for the coach who forfeited. Season standings still count them.
+      // forfeits and simulated games (Justin, 2026-12-21): not part of either coach's record, though season standings still count them.
+      // A forfeit is also a missed game for the coach who forfeited; a simulated game isn't charged to anyone.
       d.G.filter(g => g.final && isFF(g)).forEach(g => { const t = g.win === g.a ? g.b : g.a; miss(userAt(t, g.wk), t); });
       if (!d.G.length || partial) (d.STAND || []).forEach(x => { const u = userOf(x.team); if (!u) return; const c = C0(u), ln = line(u, x.team); c.w += x.w; c.l += x.l; ln.w += x.w; ln.l += x.l; c.on += x.w + x.l; c.ow += .5 * (x.w + x.l); });
       // finishes from the recorded standings
@@ -658,7 +659,7 @@
   window.GML_LINES = () => CAREERS ? G.map(g => { const L = gameLine(g); return L && { wk: g.wk, away: g.a, home: g.b, awayCoach: L.ua, homeCoach: L.ub, awayOVR: L.ra.ovr, homeOVR: L.rb.ovr, favorite: L.fav || 'PK', spread: L.spread, total: L.total, proj: L.proj.join('-'), final: L.done ? `${g.sa}-${g.sb}` : '', cover: L.done ? (L.push ? 'Push' : L.cover) : '', ou: L.done ? L.ou : '' }; }).filter(Boolean) : null;
   const ovrBadge = (r, lg) => `<span class="ovr ${r.tier.toLowerCase()}${lg ? ' lg' : ''}"><b>${r.ovr}</b><small>OVR</small></span>`;
   const pct3 = (w, n) => n ? (w / n).toFixed(3).replace(/^0/, '') : '–';
-  const RATING_HELP = `<div class="card gl rhelp"><h3>How the GML Coach Rating works</h3><p>Every coach gets a rating on the Madden scale, built from every game they've coached in the league across all seasons, playoffs included. Forfeits don't count, won or lost. It updates live as results come in. Everyone starts at a base of 40, then earns up to 70 more points across six parts (the top is capped at 99):</p>
+  const RATING_HELP = `<div class="card gl rhelp"><h3>How the GML Coach Rating works</h3><p>Every coach gets a rating on the Madden scale, built from every game they've coached in the league across all seasons, playoffs included. Forfeits and simulated games don't count, won or lost. It updates live as results come in. Everyone starts at a base of 40, then earns up to 70 more points across six parts (the top is capped at 99):</p>
     <ul><li><b>Winning, up to 30.</b> Overall win %, regular season and playoffs. Small samples are pulled toward .500 (we add 5 wins and 5 losses to everyone), so one hot season can't outrank a long winning career.</li>
     <li><b>Margin, up to 10.</b> Average point differential in games actually played. +14 or better earns all 10, -14 or worse earns 0.</li>
     <li><b>Strength of opponents, up to 5.</b> The average win % of the teams a coach has faced. Beating good teams counts for more.</li>
@@ -706,7 +707,7 @@
     h += trophyCase(c);
     h += `<h2 class=sec>Season by Season</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th class=l>Season</th><th class=l>Team</th><th>Record</th><th>Missed</th><th>Seed</th><th class=l>Playoffs</th><th class=l>Finish</th></tr></thead><tbody>
       ${lines.map(l => `<tr class="${l.po === 'Champion' ? 'in' : ''}"><td class=l>${esc(l.s.name)} <span class=small>${esc(l.s.game || '')}</span></td><td class=l><a href="#/${l.s.id}/team/${encodeURIComponent(l.team)}" class=tl>${logo(l.team)} ${esc(l.team)}</a>${l.part ? ` <span class=small>(${esc(l.part)})</span>` : ''}</td><td class=big>${l.w}-${l.l}</td><td>${l.partial ? '–' : l.missed}</td><td>${l.seed ? '#' + l.seed : '–'}</td><td class=l>${l.pw + l.pl ? `${l.pw}-${l.pl}` : (l.made ? 'Made it' : '–')}</td><td class=l>${esc(l.po === 'Champion' ? 'Champion ★' : l.po || l.finish || (l.s.archive ? 'Missed playoffs' : l.made ? 'In the playoffs' : 'Missed playoffs'))}</td></tr>`).join('')}
-      </tbody></table></div><div class=note>Missed = games this coach forfeited, plus Season 4 games that were never played. Forfeits, won or lost, don't count in coach records or the rating, so a record here can differ from that season's standings. Season 1 forfeits weren't tracked.</div>`;
+      </tbody></table></div><div class=note>Missed = games this coach forfeited, plus Season 4 games that were never played. Forfeits and simulated games, won or lost, don't count in coach records or the rating, so a record here can differ from that season's standings. Season 1 forfeits weren't tracked.</div>`;
     // rivalries
     const opp = {};
     c.games.filter(g => g.ou).forEach(g => { const o = opp[g.ou] = opp[g.ou] || { u: g.ou, w: 0, l: 0, pf: 0, pa: 0 }; o[g.won ? 'w' : 'l']++; o.pf += g.pf; o.pa += g.pa; });
@@ -859,7 +860,7 @@
       : `<div class=shelf-empty>The shelf is empty for now. Titles, top seeds and weekly awards land here.</div>`;
     if (recs.length) h += `<div class=eyebrow>Records</div><div class=trecs>${recs.map(([k, v, s, u]) => `<${u ? `a href="#/history/${encodeURIComponent(c.c)}/${encodeURIComponent(u)}"` : 'div'} class=trec><small>${k}</small><b>${esc(v)}</b><span>${esc(s)}</span></${u ? 'a' : 'div'}>`).join('')}</div>`;
     h += `<div class=eyebrow>Achievements · ${got.length} of ${A.length} unlocked</div><div class=achs>${A.slice().sort((a, b) => !!b[3] - !!a[3]).map(([i, k, d, r]) => `<div class="ach${r ? ' on' : ''}" title="${esc(d)}"><span class=ai>${i}</span><div><b>${esc(k)}${r && r.n > 1 ? ` <i>×${r.n}</i>` : ''}</b><small>${r ? (r.plain ? '' : 'First: ') + esc(r.at) : esc(d)}</small></div></div>`).join('')}</div>`;
-    h += `<div class=note>Built from every recorded game since Season 1, playoffs included. Only some Season 1 regular-season results were kept, so streaks never run across a missing week. Forfeits aren't counted.</div></div>`;
+    h += `<div class=note>Built from every recorded game since Season 1, playoffs included. Only some Season 1 regular-season results were kept, so streaks never run across a missing week. Forfeits and simulated games aren't counted.</div></div>`;
     return h;
   }
   async function history() {
@@ -871,7 +872,7 @@
       : `<img class=cc src="assets/crest.svg" alt=""><div class=cn>In progress</div><div class=cu>Playoffs underway</div>`}</a>`).join('')}</div>`;
     h += `<h2 class=sec>All-Time Coaches <a href="#/coaches">How the rating works ›</a></h2><div class="card gl tblwrap"><table class="tbl lb"><thead><tr><th>#</th><th>OVR</th><th class=l>Coach</th><th>Seasons</th><th>Reg. W-L</th><th>Pct</th><th>Playoff W-L</th><th>Playoffs</th><th>Finals</th><th>Titles</th><th class=l>Teams</th></tr></thead><tbody>
       ${list.map((c, i) => `<tr class="${c.titles ? 'in' : ''}"><td class=rk>${i + 1}</td><td>${ovrBadge(c.rating)}</td><td class=l><b>${clink(c.c)}</b></td><td>${c.seasons.length}</td><td class=big>${c.w}-${c.l}</td><td>${(c.w / Math.max(1, c.w + c.l)).toFixed(3).replace(/^0/, '')}</td><td>${c.pw}-${c.pl}</td><td>${c.apps}</td><td>${c.finals}</td><td class=big>${c.titles ? '<span class=gold-t>' + '★'.repeat(c.titles) + '</span>' : '–'}</td><td class="l small">${esc(c.teams.join(' · '))}</td></tr>`).join('')}
-      </tbody></table></div><div class=note>Ranked by the GML Coach Rating. Regular-season records come from the game results where they exist and from the recorded final standings for Season 1. Forfeits don't count, won or lost. Coaches are matched by gamertag; nicknames and renamed gamertags can be linked in config.js under aliases.</div>`;
+      </tbody></table></div><div class=note>Ranked by the GML Coach Rating. Regular-season records come from the game results where they exist and from the recorded final standings for Season 1. Forfeits and simulated games don't count, won or lost. Coaches are matched by gamertag; nicknames and renamed gamertags can be linked in config.js under aliases.</div>`;
     const names = list.map(c => c.c).sort((a, b) => a.localeCompare(b));
     const [qa, qb] = parseHash().rest;
     const A = qa || names[0], B = qb || names[1];
