@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-22T15:21:13Z",
+ "updated": "2026-12-23T02:23:01Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -218,7 +218,7 @@
    "fav": "Broncos",
    "spread": 11,
    "total": 48.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Broncos",
     "1201260913529995414": "Falcons",
