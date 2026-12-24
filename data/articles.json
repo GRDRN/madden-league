@@ -16,7 +16,8 @@
     "date": "2026-12-19",
     "image": "assets/news/s4-w3-booth.jpg",
     "label": "League Report",
-    "season": "s4"
+    "season": "s4",
+    "author": "Ian Davenport"
   },
   {
     "id": "s4-week02",
@@ -25,7 +26,8 @@
     "date": "2026-12-17",
     "image": "assets/news/s4-w2-booth.jpg",
     "label": "League Report",
-    "season": "s4"
+    "season": "s4",
+    "author": "Ian Davenport"
   },
   {
     "id": "s4-week01",
@@ -34,7 +36,8 @@
     "date": "2026-12-12",
     "image": "assets/news/s4-w1-booth.jpg",
     "label": "League Report",
-    "season": "s4"
+    "season": "s4",
+    "author": "Ian Davenport"
   },
   {
     "id": "s4-schedule",
@@ -45,7 +48,8 @@
     "image": "assets/news/s4-schedule.jpg",
     "label": "Season Preview",
     "season": "s4",
-    "group": "s4-preseason"
+    "group": "s4-preseason",
+    "author": "Ian Davenport"
   },
   {
     "id": "final-recap",
@@ -61,7 +65,8 @@
       "Bills",
       "Ravens"
     ],
-    "odds": "Final: Bills 14, Ravens 7"
+    "odds": "Final: Bills 14, Ravens 7",
+    "author": "Ian Davenport"
   },
   {
     "id": "final-preview",
@@ -77,7 +82,8 @@
       "Ravens",
       "Bills"
     ],
-    "odds": "Ravens 51% · Bills 49%"
+    "odds": "Ravens 51% · Bills 49%",
+    "author": "Ian Davenport"
   },
   {
     "id": "sfr-ravens-49ers",
@@ -93,7 +99,8 @@
       "Ravens",
       "49ers"
     ],
-    "odds": "Final: Ravens 35, 49ers 25"
+    "odds": "Final: Ravens 35, 49ers 25",
+    "author": "Ian Davenport"
   },
   {
     "id": "s4-draft",
@@ -104,7 +111,8 @@
     "image": "assets/news/s4-draft-v2.jpg",
     "label": "Draft Central",
     "season": "s4",
-    "group": "draft"
+    "group": "draft",
+    "author": "Ian Davenport"
   },
   {
     "id": "sfr-bills-titans",
@@ -120,7 +128,8 @@
       "Bills",
       "Titans"
     ],
-    "odds": "Final: Bills 27, Titans 16"
+    "odds": "Final: Bills 27, Titans 16",
+    "author": "Ian Davenport"
   },
   {
     "id": "qfr-49ers-chiefs",
@@ -136,7 +145,8 @@
       "49ers",
       "Chiefs"
     ],
-    "odds": "Final: 49ers 16, Chiefs 13"
+    "odds": "Final: 49ers 16, Chiefs 13",
+    "author": "Ian Davenport"
   },
   {
     "id": "qfr-bills-rams",
@@ -152,7 +162,8 @@
       "Bills",
       "Rams"
     ],
-    "odds": "Final: Bills 40, Rams 15"
+    "odds": "Final: Bills 40, Rams 15",
+    "author": "Ian Davenport"
   },
   {
     "id": "qfr-ravens-patriots",
@@ -168,7 +179,8 @@
       "Ravens",
       "Patriots"
     ],
-    "odds": "Final: Ravens 21, Patriots 10"
+    "odds": "Final: Ravens 21, Patriots 10",
+    "author": "Ian Davenport"
   },
   {
     "id": "qfr-titans-steelers",
@@ -184,7 +196,8 @@
       "Titans",
       "Steelers"
     ],
-    "odds": "Final: Titans 24, Steelers 7"
+    "odds": "Final: Titans 24, Steelers 7",
+    "author": "Ian Davenport"
   },
   {
     "id": "qf-bills-rams",
@@ -200,7 +213,8 @@
       "Bills",
       "Rams"
     ],
-    "odds": "Bills 57% · Rams 43%"
+    "odds": "Bills 57% · Rams 43%",
+    "author": "Ian Davenport"
   },
   {
     "id": "qf-chiefs-49ers",
@@ -216,7 +230,8 @@
       "Chiefs",
       "49ers"
     ],
-    "odds": "Chiefs 88% · 49ers 12%"
+    "odds": "Chiefs 88% · 49ers 12%",
+    "author": "Ian Davenport"
   },
   {
     "id": "qf-ravens-patriots",
@@ -232,7 +247,8 @@
       "Ravens",
       "Patriots"
     ],
-    "odds": "Ravens 69% · Patriots 31%"
+    "odds": "Ravens 69% · Patriots 31%",
+    "author": "Ian Davenport"
   },
   {
     "id": "qf-titans-steelers",
@@ -248,7 +264,8 @@
       "Titans",
       "Steelers"
     ],
-    "odds": "Titans 84% · Steelers 16%"
+    "odds": "Titans 84% · Steelers 16%",
+    "author": "Ian Davenport"
   },
   {
     "week": 10,
@@ -256,7 +273,8 @@
     "date": "2026-12-06",
     "image": "assets/news/s3-w10.jpg",
     "label": "League Report",
-    "season": "s3"
+    "season": "s3",
+    "author": "Ian Davenport"
   },
   {
     "week": 8,
@@ -264,6 +282,7 @@
     "date": "2026-12-01",
     "image": "assets/news/s3-w8.jpg",
     "label": "Weekly Recap",
-    "season": "s3"
+    "season": "s3",
+    "author": "Ian Davenport"
   }
 ]

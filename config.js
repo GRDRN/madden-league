@@ -2,6 +2,8 @@
 window.LEAGUE = {
   name: "Gridiron Madden League",
   short: "GML",
+  // Byline on every article, recap, coach and team write-up and award blurb
+  reporter: "Ian Davenport",
   // Link for the private score entry form (leave blank until it exists)
   adminUrl: "",
   // Same person, different names across seasons. Nickname or old gamertag -> current gamertag.
