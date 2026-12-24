@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-23T03:25:31Z",
+ "updated": "2026-12-24T18:24:12Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -185,7 +185,7 @@
    "fav": "Titans",
    "spread": 17.5,
    "total": 41,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Titans",
     "521044644906401792": "Titans",
