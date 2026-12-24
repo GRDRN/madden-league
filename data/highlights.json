@@ -344,7 +344,41 @@
    "bytes": 1381652,
    "posterBytes": 20130,
    "source": "https://discord.com/channels/1538868489299959971/1583981277068140789/1584386083720921201"
+  },
+  {
+   "id": "1585798846729035838_0",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Lions"
+   ],
+   "caption": "",
+   "by": "HellcatFin",
+   "posted": "2026-12-24T23:18:27Z",
+   "file": "highlights/s4/1585798846729035838_0.mp4",
+   "poster": "highlights/s4/1585798846729035838_0.jpg",
+   "seconds": 12.5,
+   "bytes": 1701382,
+   "posterBytes": 17506,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1585798846729035838"
+  },
+  {
+   "id": "1585798846729035838_1",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Lions"
+   ],
+   "caption": "",
+   "by": "HellcatFin",
+   "posted": "2026-12-24T23:18:27Z",
+   "file": "highlights/s4/1585798846729035838_1.mp4",
+   "poster": "highlights/s4/1585798846729035838_1.jpg",
+   "seconds": 6.0,
+   "bytes": 1188405,
+   "posterBytes": 25552,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1585798846729035838"
   }
  ],
- "totalMB": 30.8
+ "totalMB": 33.7
 }
