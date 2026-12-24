@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-24T21:23:18Z",
+ "updated": "2026-12-24T22:23:09Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -352,7 +352,7 @@
    "fav": "Bills",
    "spread": 3.5,
    "total": 51,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Bills",
     "762789771818565632": "Bills",
