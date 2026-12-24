@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-24T18:24:12Z",
+ "updated": "2026-12-24T18:25:49Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -86,7 +86,7 @@
    "fav": "Vikings",
    "spread": 3,
    "total": 41.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "1580008916031643729": "Vikings",
     "422409381611831306": "Jaguars",
@@ -226,6 +226,116 @@
     "1032296624799629404": "Falcons",
     "1399552769723076731": "Falcons"
    }
+  },
+  {
+   "wk": 5,
+   "away": "Packers",
+   "home": "Raiders",
+   "fav": "Packers",
+   "spread": 1,
+   "total": 50.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Patriots",
+   "home": "Cowboys",
+   "fav": "Patriots",
+   "spread": 29.5,
+   "total": 44,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Bears",
+   "home": "Vikings",
+   "fav": "Bears",
+   "spread": 1,
+   "total": 49,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Eagles",
+   "home": "Lions",
+   "fav": "Lions",
+   "spread": 8,
+   "total": 32.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Jaguars",
+   "home": "Ravens",
+   "fav": "Jaguars",
+   "spread": 1.5,
+   "total": 43.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Buccaneers",
+   "home": "49ers",
+   "fav": "Buccaneers",
+   "spread": 3,
+   "total": 41.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Rams",
+   "home": "Seahawks",
+   "fav": "Seahawks",
+   "spread": 1.5,
+   "total": 46.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Bills",
+   "home": "Commanders",
+   "fav": "Bills",
+   "spread": 3.5,
+   "total": 51,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Chiefs",
+   "home": "Steelers",
+   "fav": "Steelers",
+   "spread": 0.5,
+   "total": 47,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Titans",
+   "home": "Broncos",
+   "fav": "Titans",
+   "spread": 9.5,
+   "total": 49.5,
+   "status": "open",
+   "picks": {}
+  },
+  {
+   "wk": 5,
+   "away": "Falcons",
+   "home": "Texans",
+   "fav": "Texans",
+   "spread": 9.5,
+   "total": 41,
+   "status": "open",
+   "picks": {}
   }
  ]
 }
