@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-24T22:23:09Z",
+ "updated": "2026-12-24T23:23:53Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -294,7 +294,7 @@
    "fav": "Lions",
    "spread": 8,
    "total": 32.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "762789771818565632": "Eagles",
     "422409381611831306": "Lions",
@@ -384,7 +384,7 @@
    "fav": "Titans",
    "spread": 9.5,
    "total": 49.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Titans",
     "762789771818565632": "Titans",
