@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-25T04:22:56Z",
+ "updated": "2026-12-25T05:22:42Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -316,7 +316,7 @@
    "fav": "Jaguars",
    "spread": 1.5,
    "total": 43.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Jaguars",
     "1128083813726167110": "Jaguars",
