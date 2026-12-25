@@ -4,7 +4,7 @@
 
 Matt Gay's field goal as time expired gave the Raiders a 43-41 win at Soldier Field and took a zero off the Bears' record. It was one of three to go. Detroit lost in overtime in Foxborough and Atlanta lost at home to Denver, so the Patriots, Titans and Eagles are the only unbeaten teams left, all 4-0. Four underdogs won outright, the books split 5-5 with one push, and six of the eleven finished games went over the total.
 
-**Week 4 extension.** Vikings at Jaguars hasn't been played yet. The commissioner extended it through tonight (Thursday, Dec 24). If it isn't played by then, it counts as a missed game for both coaches. Minnesota is a 3-point favorite with a total of 41.5.
+**Unplayed.** Vikings at Jaguars was extended through Thursday night, Dec 24, and still wasn't played. It counts for nothing in the standings and goes down as a missed game for both coaches. Minnesota stays 0-3 and Jacksonville stays 2-1.
 
 **Concession.** The Steelers conceded in Tennessee. It counts as a 44-14 final.
 
@@ -60,4 +60,4 @@ People's Choice voting is open in Discord #peoples-choice for 48 hours. The Play
 
 ## Pick'em
 
-The first scored week was hard on everyone. xSHEFFx, BongR1P911 and FreeTisMs share the lead at 3-6-1, Luuda21 is 3-5, and nobody finished above .500. Vikings at Jaguars can still move the board if it's played. Week 5 picks go in Discord #pick-em, and the standings are on the Pick'em page.
+The first scored week was hard on everyone. xSHEFFx, BongR1P911 and FreeTisMs share the lead at 3-6-1, Luuda21 is 3-5, and nobody finished above .500. Vikings at Jaguars went unplayed, so picks on that game don't count. Week 5 picks go in Discord #pick-em, and the standings are on the Pick'em page.
