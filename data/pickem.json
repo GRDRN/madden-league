@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-25T23:22:41Z",
+ "updated": "2026-12-26T02:22:53Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -412,7 +412,7 @@
    "fav": "Texans",
    "spread": 9.5,
    "total": 41,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Falcons",
     "762789771818565632": "Falcons",
