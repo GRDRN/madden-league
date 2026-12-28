@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-28T03:22:42Z",
+ "updated": "2026-12-28T15:23:32Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -379,7 +379,7 @@
    "fav": "Steelers",
    "spread": 0.5,
    "total": 47,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "762789771818565632": "Chiefs",
     "838797775772581969": "Chiefs",
@@ -421,6 +421,139 @@
     "1137006868661813278": "Falcons",
     "1201260913529995414": "Texans"
    }
+  },
+  {
+   "wk": 6,
+   "away": "Patriots",
+   "home": "Packers",
+   "fav": "Patriots",
+   "spread": 23.5,
+   "total": 41.5,
+   "status": "open",
+   "picks": {
+    "739953257694363769": "Patriots",
+    "762789771818565632": "Patriots"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "Vikings",
+   "home": "Raiders",
+   "fav": "Vikings",
+   "spread": 8,
+   "total": 44,
+   "status": "open",
+   "picks": {
+    "762789771818565632": "Vikings",
+    "1580008916031643729": "Vikings",
+    "658861932043960331": "Raiders",
+    "739953257694363769": "Raiders"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "Cowboys",
+   "home": "Eagles",
+   "fav": "Eagles",
+   "spread": 17.5,
+   "total": 39.5,
+   "status": "open",
+   "picks": {
+    "739953257694363769": "Eagles",
+    "762789771818565632": "Eagles",
+    "1580008916031643729": "Eagles"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "Ravens",
+   "home": "Bears",
+   "fav": "Bears",
+   "spread": 3,
+   "total": 52,
+   "status": "locked",
+   "picks": {}
+  },
+  {
+   "wk": 6,
+   "away": "Lions",
+   "home": "Buccaneers",
+   "fav": "Lions",
+   "spread": 21,
+   "total": 34,
+   "status": "open",
+   "picks": {
+    "739953257694363769": "Lions",
+    "762789771818565632": "Lions",
+    "1580008916031643729": "Lions"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "Seahawks",
+   "home": "Jaguars",
+   "fav": "Seahawks",
+   "spread": 2.5,
+   "total": 54,
+   "status": "open",
+   "picks": {
+    "658861932043960331": "Seahawks",
+    "739953257694363769": "Seahawks",
+    "762789771818565632": "Seahawks",
+    "1580008916031643729": "Jaguars"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "49ers",
+   "home": "Bills",
+   "fav": "Bills",
+   "spread": 3.5,
+   "total": 53.5,
+   "status": "open",
+   "picks": {
+    "739953257694363769": "49ers",
+    "762789771818565632": "49ers",
+    "1580008916031643729": "Bills"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "Steelers",
+   "home": "Rams",
+   "fav": "Rams",
+   "spread": 1.5,
+   "total": 42.5,
+   "status": "open",
+   "picks": {
+    "739953257694363769": "Steelers",
+    "762789771818565632": "Rams",
+    "1580008916031643729": "Rams"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "Giants",
+   "home": "Falcons",
+   "fav": "Giants",
+   "spread": 2.5,
+   "total": 47,
+   "status": "open",
+   "picks": {
+    "739953257694363769": "Giants",
+    "762789771818565632": "Falcons",
+    "1580008916031643729": "Falcons"
+   }
+  },
+  {
+   "wk": 6,
+   "away": "Texans",
+   "home": "Titans",
+   "fav": "Titans",
+   "spread": 13,
+   "total": 40,
+   "status": "locked",
+   "picks": {}
   }
  ]
 }
