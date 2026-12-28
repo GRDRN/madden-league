@@ -446,7 +446,43 @@
    "bytes": 1710202,
    "posterBytes": 23234,
    "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1586942325442216047"
+  },
+  {
+   "id": "1586975305212366979_0",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Vikings",
+    "Bears"
+   ],
+   "caption": "Vikings vs bears highlights 4th Quarter",
+   "by": "xShefxBoyardeeX",
+   "posted": "2026-12-28T05:13:17Z",
+   "file": "highlights/s4/1586975305212366979_0.mp4",
+   "poster": "highlights/s4/1586975305212366979_0.jpg",
+   "seconds": 8.4,
+   "bytes": 578391,
+   "posterBytes": 21313,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1586975305212366979"
+  },
+  {
+   "id": "1586976997307842742_0",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Vikings",
+    "Bears"
+   ],
+   "caption": "Vikings vs bears highlights 4th Quarter",
+   "by": "xShefxBoyardeeX",
+   "posted": "2026-12-28T05:20:00Z",
+   "file": "highlights/s4/1586976997307842742_0.mp4",
+   "poster": "highlights/s4/1586976997307842742_0.jpg",
+   "seconds": 16.2,
+   "bytes": 1280502,
+   "posterBytes": 17473,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1586976997307842742"
   }
  ],
- "totalMB": 40.8
+ "totalMB": 42.7
 }
