@@ -500,7 +500,75 @@
    "bytes": 1432110,
    "posterBytes": 15208,
    "source": "https://discord.com/channels/1538868489299959971/1587116681891684453/1587117537588543529"
+  },
+  {
+   "id": "1587212632002396191_0",
+   "season": "s4",
+   "week": 6,
+   "teams": [
+    "Lions"
+   ],
+   "caption": "",
+   "by": "HellcatFin",
+   "posted": "2026-12-28T20:56:20Z",
+   "file": "highlights/s4/1587212632002396191_0.mp4",
+   "poster": "highlights/s4/1587212632002396191_0.jpg",
+   "seconds": 8.5,
+   "bytes": 1217453,
+   "posterBytes": 16401,
+   "source": "https://discord.com/channels/1538868489299959971/1587116681891684453/1587212632002396191"
+  },
+  {
+   "id": "1587212632002396191_1",
+   "season": "s4",
+   "week": 6,
+   "teams": [
+    "Lions"
+   ],
+   "caption": "",
+   "by": "HellcatFin",
+   "posted": "2026-12-28T20:56:20Z",
+   "file": "highlights/s4/1587212632002396191_1.mp4",
+   "poster": "highlights/s4/1587212632002396191_1.jpg",
+   "seconds": 8.5,
+   "bytes": 1441337,
+   "posterBytes": 23406,
+   "source": "https://discord.com/channels/1538868489299959971/1587116681891684453/1587212632002396191"
+  },
+  {
+   "id": "1587212632002396191_2",
+   "season": "s4",
+   "week": 6,
+   "teams": [
+    "Lions"
+   ],
+   "caption": "",
+   "by": "HellcatFin",
+   "posted": "2026-12-28T20:56:20Z",
+   "file": "highlights/s4/1587212632002396191_2.mp4",
+   "poster": "highlights/s4/1587212632002396191_2.jpg",
+   "seconds": 9.0,
+   "bytes": 1176563,
+   "posterBytes": 15709,
+   "source": "https://discord.com/channels/1538868489299959971/1587116681891684453/1587212632002396191"
+  },
+  {
+   "id": "1587212632002396191_3",
+   "season": "s4",
+   "week": 6,
+   "teams": [
+    "Lions"
+   ],
+   "caption": "",
+   "by": "HellcatFin",
+   "posted": "2026-12-28T20:56:20Z",
+   "file": "highlights/s4/1587212632002396191_3.mp4",
+   "poster": "highlights/s4/1587212632002396191_3.jpg",
+   "seconds": 18.0,
+   "bytes": 2914058,
+   "posterBytes": 21783,
+   "source": "https://discord.com/channels/1538868489299959971/1587116681891684453/1587212632002396191"
   }
  ],
- "totalMB": 44.2
+ "totalMB": 51.0
 }
