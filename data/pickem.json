@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-26T02:22:53Z",
+ "updated": "2026-12-28T03:22:42Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -287,7 +287,7 @@
    "fav": "Bears",
    "spread": 1,
    "total": 49,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "422409381611831306": "Bears",
     "838797775772581969": "Bears",
