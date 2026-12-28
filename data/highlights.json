@@ -378,7 +378,75 @@
    "bytes": 1188405,
    "posterBytes": 25552,
    "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1585798846729035838"
+  },
+  {
+   "id": "1586942325442216047_0",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Bears"
+   ],
+   "caption": "",
+   "by": "TKgotdatthangthangin",
+   "posted": "2026-12-28T03:02:14Z",
+   "file": "highlights/s4/1586942325442216047_0.mp4",
+   "poster": "highlights/s4/1586942325442216047_0.jpg",
+   "seconds": 14.8,
+   "bytes": 1749365,
+   "posterBytes": 17367,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1586942325442216047"
+  },
+  {
+   "id": "1586942325442216047_1",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Bears"
+   ],
+   "caption": "",
+   "by": "TKgotdatthangthangin",
+   "posted": "2026-12-28T03:02:14Z",
+   "file": "highlights/s4/1586942325442216047_1.mp4",
+   "poster": "highlights/s4/1586942325442216047_1.jpg",
+   "seconds": 14.8,
+   "bytes": 1584318,
+   "posterBytes": 23276,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1586942325442216047"
+  },
+  {
+   "id": "1586942325442216047_2",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Bears"
+   ],
+   "caption": "",
+   "by": "TKgotdatthangthangin",
+   "posted": "2026-12-28T03:02:14Z",
+   "file": "highlights/s4/1586942325442216047_2.mp4",
+   "poster": "highlights/s4/1586942325442216047_2.jpg",
+   "seconds": 14.8,
+   "bytes": 1992376,
+   "posterBytes": 26857,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1586942325442216047"
+  },
+  {
+   "id": "1586942325442216047_3",
+   "season": "s4",
+   "week": 5,
+   "teams": [
+    "Bears"
+   ],
+   "caption": "",
+   "by": "TKgotdatthangthangin",
+   "posted": "2026-12-28T03:02:14Z",
+   "file": "highlights/s4/1586942325442216047_3.mp4",
+   "poster": "highlights/s4/1586942325442216047_3.jpg",
+   "seconds": 14.7,
+   "bytes": 1710202,
+   "posterBytes": 23234,
+   "source": "https://discord.com/channels/1538868489299959971/1585683813604925635/1586942325442216047"
   }
  ],
- "totalMB": 33.7
+ "totalMB": 40.8
 }
