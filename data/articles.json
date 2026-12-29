@@ -1,5 +1,15 @@
 [
   {
+    "id": "s4-week05",
+    "week": 5,
+    "file": "articles/s4-week05.md",
+    "date": "2026-12-28",
+    "image": "assets/news/s4-w5-booth.jpg",
+    "label": "League Report",
+    "season": "s4",
+    "author": "Ian Davenport"
+  },
+  {
     "id": "s4-week04",
     "week": 4,
     "file": "articles/s4-week04.md",
