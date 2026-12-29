@@ -6,6 +6,8 @@ The Cowboys hadn't won a game and were getting 29.5 points from the Patriots. Th
 
 **Unplayed.** Chiefs at Steelers wasn't played. It counts for nothing in the standings and goes down as a missed game for both coaches. Both teams stay 2-2.
 
+**Week 4 update.** Vikings at Jaguars was played after its extension and counts. Jacksonville won 28-21, so the Jaguars are 3-2 through Week 5 and the Vikings are 1-4.
+
 **Kansas City needs a coach.** CrumbsterPlayz has left the league. The Chiefs are 2-2 and a replacement hasn't been named yet.
 
 ## The headliners
@@ -47,8 +49,8 @@ People's Choice voting is open in Discord #peoples-choice for 48 hours. The Play
 
 ## Week 6 Game of the Week
 
-**Ravens (3-1) at Bears (3-2).** curvecrusher0827 lost a debut in Tennessee and hasn't lost since. Tk_2Shiesty started 3-0 and has dropped the last two by a combined six points. Chicago is favored by 3 with a total of 52, and the coach ratings are 75 to 68 in the Bears' favor. Elsewhere, the Lions go to Tampa Bay, the Patriots go to Green Bay, and the Titans host a Houston team that has allowed 62 points in five games.
+**Ravens (3-1) at Bears (3-2).** curvecrusher0827 lost a debut in Tennessee and then won three straight. Tk_2Shiesty started 3-0 and then dropped two by a combined six points. Chicago was favored by 3 with a total of 52. It's already final: Bears 21, Ravens 14.
 
 ## Pick'em
 
-xSHEFFx and NWR_HellcatFin73 had the most correct picks in Week 5 at 5-3 each, and HitEmUpGunzZ had the best percentage at 4-2. xSHEFFx leads the season at 8-9-1, ahead of xShefxBoyardeeX (5-7-1) and NWR_HellcatFin73 (5-3). Chiefs at Steelers went unplayed, so picks on that game don't count. Week 6 picks are open in Discord #pick-em, and the standings are on the Pick'em page.
+xSHEFFx and NWR_HellcatFin73 had the most correct picks in Week 5 at 5-3 each, and HitEmUpGunzZ had the best percentage at 4-2. xSHEFFx leads the season at 9-9-1, ahead of xShefxBoyardeeX (5-7-1) and NWR_HellcatFin73 (5-3). Chiefs at Steelers went unplayed, so picks on that game don't count. Week 6 picks are open in Discord #pick-em, and the standings are on the Pick'em page.
