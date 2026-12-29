@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-29T03:23:11Z",
+ "updated": "2026-12-29T04:22:59Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -549,7 +549,7 @@
    "fav": "Rams",
    "spread": 1.5,
    "total": 42.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "739953257694363769": "Steelers",
     "762789771818565632": "Rams",
