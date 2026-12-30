@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-30T04:22:42Z",
+ "updated": "2026-12-30T22:23:45Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -433,7 +433,7 @@
    "fav": "Patriots",
    "spread": 23.5,
    "total": 41.5,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "739953257694363769": "Patriots",
     "762789771818565632": "Patriots",
