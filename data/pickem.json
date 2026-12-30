@@ -1,6 +1,6 @@
 {
  "season": "s4",
- "updated": "2026-12-29T04:22:59Z",
+ "updated": "2026-12-30T04:22:42Z",
  "rules": "ats",
  "players": {
   "422409381611831306": {
@@ -510,7 +510,7 @@
    "fav": "Seahawks",
    "spread": 2.5,
    "total": 54,
-   "status": "open",
+   "status": "locked",
    "picks": {
     "658861932043960331": "Seahawks",
     "739953257694363769": "Seahawks",
