@@ -556,6 +556,8 @@
           champs.push({ s, t: d.PO.champion, u, ru, ruu: ru ? userOf(ru) : '', g: finalG });
         } else champs.push({ s, t: '', u: '', live: true });
       }
+      // a season still being played has no finish yet
+      if (!regDone) Object.values(coaches).forEach(c => c.lines.forEach(l => { if (l.s === s) { l.live = true; l.left = userOf(l.team) !== c.c; } }));
       // coaches who handed a team over mid-season
       Object.entries(ov).forEach(([t, arr]) => arr.forEach(o => { const c = coaches[canon(o.user)]; const ln = c && c.lines.find(y => y.s === s && y.team === t); if (ln) ln.part = o.from === o.to ? `Week ${o.from}` : `Weeks ${o.from}-${o.to}`; }));
       Object.entries(ov).forEach(([t, arr]) => { const last = Math.max(...arr.map(o => o.to)); const u = userOf(t); const ln = coaches[u] && coaches[u].lines.find(y => y.s === s && y.team === t); if (ln && last < (s.regularSeasonWeeks || s.weeks || 99)) ln.part = `From week ${last + 1}`; });
@@ -714,7 +716,7 @@
       <a class=small href="#/coaches">How the rating works ›</a></div></div>`;
     h += trophyCase(c);
     h += `<h2 class=sec>Season by Season</h2><div class="card gl tblwrap"><table class=tbl><thead><tr><th class=l>Season</th><th class=l>Team</th><th>Record</th><th>Missed</th><th>Seed</th><th class=l>Playoffs</th><th class=l>Finish</th></tr></thead><tbody>
-      ${lines.map(l => `<tr class="${l.po === 'Champion' ? 'in' : ''}"><td class=l>${esc(l.s.name)} <span class=small>${esc(l.s.game || '')}</span></td><td class=l><a href="#/${l.s.id}/team/${encodeURIComponent(l.team)}" class=tl>${logo(l.team)} ${esc(l.team)}</a>${l.part ? ` <span class=small>(${esc(l.part)})</span>` : ''}</td><td class=big>${l.w}-${l.l}</td><td>${l.partial ? '–' : l.missed}</td><td>${l.seed ? '#' + l.seed : '–'}</td><td class=l>${l.pw + l.pl ? `${l.pw}-${l.pl}` : (l.made ? 'Made it' : '–')}</td><td class=l>${esc(l.po === 'Champion' ? 'Champion ★' : l.po || l.finish || (l.s.archive ? 'Missed playoffs' : l.made ? 'In the playoffs' : 'Missed playoffs'))}</td></tr>`).join('')}
+      ${lines.map(l => `<tr class="${l.po === 'Champion' ? 'in' : ''}"><td class=l>${esc(l.s.name)} <span class=small>${esc(l.s.game || '')}</span></td><td class=l><a href="#/${l.s.id}/team/${encodeURIComponent(l.team)}" class=tl>${logo(l.team)} ${esc(l.team)}</a>${l.part ? ` <span class=small>(${esc(l.part)})</span>` : ''}</td><td class=big>${l.w}-${l.l}</td><td>${l.partial ? '–' : l.missed}</td><td>${l.seed ? '#' + l.seed : '–'}</td><td class=l>${l.pw + l.pl ? `${l.pw}-${l.pl}` : (l.made ? 'Made it' : '–')}</td><td class=l>${esc(l.po === 'Champion' ? 'Champion ★' : l.po || l.finish || (l.made ? (l.s.archive ? 'Made the playoffs' : 'In the playoffs') : l.live ? (l.left ? 'Left mid-season' : 'In progress') : 'Missed playoffs'))}</td></tr>`).join('')}
       </tbody></table></div><div class=note>Missed = games this coach forfeited, plus Season 4 games that were never played. Forfeits and simulated games, won or lost, don't count in coach records or the rating, so a record here can differ from that season's standings. Season 1 forfeits weren't tracked.</div>`;
     // rivalries
     const opp = {};
